@@ -94,7 +94,7 @@ const DoctorDetailModal: React.FC<DoctorDetailModalProps> = ({
       <GlassCard isDark={false} hover={false} padding="p-0" className="relative w-full max-w-[1200px] max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-300">
         <div className="p-10 flex justify-between items-start" style={{ borderBottom: '1px solid var(--border-2)', background: 'var(--surface-3)' }}>
           <div>
-            <h3 className="text-3xl font-black uppercase tracking-tight" style={{ color: 'var(--text-1)' }}>{doctor.doctorName}</h3>
+            <h3 className="text-3xl font-black tracking-tight" style={{ color: 'var(--text-1)' }}>{doctor.doctorName}</h3>
             <div className="flex items-center gap-3 mt-1">
               <p className="text-sm font-bold uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>{doctor.branchName}</p>
               <div className="w-1.5 h-1.5 rounded-full" style={{ background: 'var(--surface-2)' }}></div>
@@ -110,7 +110,7 @@ const DoctorDetailModal: React.FC<DoctorDetailModalProps> = ({
 
         <div className="flex-1 overflow-y-auto p-10 space-y-12 custom-scrollbar">
           <div className="space-y-6">
-            <h4 className="text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
+            <h4 className="text-[11px] font-black tracking-[0.3em] flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
               <span className="w-2 h-2 bg-indigo-500 rounded-full"></span>
               Kapasite Kullanım Özeti
             </h4>
@@ -140,7 +140,7 @@ const DoctorDetailModal: React.FC<DoctorDetailModalProps> = ({
           </div>
 
           <div className="space-y-6">
-            <h4 className="text-[11px] font-black uppercase tracking-[0.3em] flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
+            <h4 className="text-[11px] font-black tracking-[0.3em] flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
               <span className="w-2 h-2 bg-emerald-500 rounded-full"></span>
               Aylık Faaliyet Analiz Raporu
             </h4>
@@ -271,7 +271,7 @@ const CapacityChartWidget: React.FC<CapacityChartWidgetProps> = ({
   return (
     <div className="h-full w-full p-8 flex flex-col" style={{ background: 'var(--surface-1)' }}>
       <div className="flex flex-col items-center mb-6 gap-4">
-        <h3 className="text-2xl font-black uppercase" style={{ color: 'var(--text-1)' }}>{month} {year} KAPASİTE KULLANIM GRAFİĞİ</h3>
+        <h3 className="text-2xl font-black" style={{ color: 'var(--text-1)' }}>{month} {year} Kapasite Kullanım Grafiği</h3>
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <label className="text-xs font-black uppercase" style={{ color: 'var(--text-muted)' }}>Branş:</label>
@@ -492,7 +492,7 @@ const PresentationModule: React.FC<PresentationModuleProps> = ({
                 <div className="absolute inset-0 bg-gradient-to-b from-[#2d4a6f] to-[#1e3a5f]"></div>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-white z-10 space-y-2 pt-12">
                   <h2 className="text-5xl font-black uppercase tracking-tight">T.C. SAĞLIK BAKANLIĞI</h2>
-                  <h3 className="text-4xl font-black uppercase tracking-wide">ŞANLIURFA</h3>
+                  <h3 className="text-4xl font-black tracking-wide">Şanlıurfa</h3>
                   <p className="text-2xl font-bold uppercase tracking-widest">İL SAĞLIK MÜDÜRLÜĞÜ</p>
                 </div>
               </div>
@@ -598,7 +598,7 @@ const PresentationModule: React.FC<PresentationModuleProps> = ({
               className="absolute inset-x-0 bottom-0 border-t-4 border-indigo-600 !rounded-b-none z-20"
             >
               <div className="flex items-center justify-between mb-4">
-                <h4 className="font-black uppercase text-sm" style={{ color: 'var(--text-1)' }}>Widget Ayarları</h4>
+                <h4 className="font-black text-sm" style={{ color: 'var(--text-1)' }}>Widget Ayarları</h4>
                 <button onClick={() => setEditingWidgetId(null)} style={{ color: 'var(--text-3)' }}>
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
@@ -717,7 +717,7 @@ const PresentationModule: React.FC<PresentationModuleProps> = ({
           )}
         </div>
         <GlassCard isDark={true} variant="elevated" hover={false} padding="p-10" className="lg:col-span-4 text-white min-h-[600px] flex flex-col" style={{ background: 'var(--bg-app)' }}>
-          <h3 className="text-xl font-black uppercase mb-8 italic">Slayt Akışı</h3>
+          <h3 className="text-xl font-black mb-8 italic">Slayt Akışı</h3>
           <div className="flex-1 space-y-4 overflow-auto custom-scrollbar">
             {slides.map((s, idx) => (
               <div
@@ -780,7 +780,7 @@ const PresentationModule: React.FC<PresentationModuleProps> = ({
             <div className="p-10" style={{ borderBottom: '1px solid var(--border-2)' }}>
               <div className="flex justify-between items-center">
                 <div>
-                  <h3 className="text-3xl font-black uppercase" style={{ color: 'var(--text-1)' }}>Widget Galerisi</h3>
+                  <h3 className="text-3xl font-black" style={{ color: 'var(--text-1)' }}>Widget Galerisi</h3>
                   <p className="font-bold mt-1" style={{ color: 'var(--text-muted)' }}>Slayta eklemek için bir widget seçin</p>
                 </div>
                 <button
@@ -797,7 +797,7 @@ const PresentationModule: React.FC<PresentationModuleProps> = ({
             <div className="p-10 max-h-[600px] overflow-y-auto custom-scrollbar">
               {['Genel', 'Verimlilik', 'Cetvel'].map(category => (
                 <div key={category} className="mb-10">
-                  <h4 className="text-xs font-black uppercase tracking-widest mb-4 flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
+                  <h4 className="text-xs font-black tracking-widest mb-4 flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
                     <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full"></span>
                     {category}
                   </h4>

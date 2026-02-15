@@ -142,8 +142,6 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
   const donutChartRef = useRef<HTMLDivElement>(null);
   const barChartRef = useRef<HTMLDivElement>(null);
 
-  // Hastane kartları için dinamik ref'ler
-  const hospitalCardRefs = useRef<Map<number, HTMLDivElement>>(new Map());
 
   // Kullanıcının yetkili olduğu hastaneler (kısa ad formatında)
   // Aktif Talep modülünde ek hastaneleri de dahil et
@@ -1077,29 +1075,6 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
     }
   };
 
-  // Hastane kartı PNG export (dinamik ref için)
-  const handleExportHospitalCard = async (idx: number, hospitalName: string) => {
-    const element = hospitalCardRefs.current.get(idx);
-    if (!element) return;
-
-    try {
-      const canvas = await html2canvas(element, {
-        backgroundColor: '#1e293b', // slate-800
-        scale: 2,
-        useCORS: true,
-      });
-
-      const safeName = hospitalName.replace(/[^a-zA-Z0-9ğüşöçıİĞÜŞÖÇ]/g, '-').toLowerCase();
-      const link = document.createElement('a');
-      link.download = `${safeName}-talep-${selectedDatesForDisplay.length === 1 ? selectedDatesForDisplay[0] : `${selectedDatesForDisplay.length}-tarih`}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('PNG indirildi', 'success');
-    } catch (error) {
-      console.error('PNG hatası:', error);
-      showToast('PNG indirme hatası', 'error');
-    }
-  };
 
   // Dropdown options
   const yearOptions: DropdownOption[] = useMemo(() =>
@@ -1154,7 +1129,7 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold status-highlight">Aktif Talep Analizi</h1>
+          <h1 className="text-sm font-semibold text-[var(--text-1)]">Aktif Talep Analizi</h1>
           <p style={{ color: 'var(--text-muted)' }} className="mt-1">Hastanelerin branş bazlı aktif talep verileri</p>
         </div>
         {summary && (
@@ -1193,7 +1168,7 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
       {/* Veri Yükleme Bölümü */}
       {canUpload && (
         <GlassCard isDark={isDark} hover={false} padding="p-6" overflowVisible>
-          <h3 style={{ color: 'var(--text-1)' }} className="text-lg font-semibold mb-4">Veri Yükleme</h3>
+          <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)] mb-4"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Veri Yükleme</h3>
           <div className="flex flex-wrap gap-4 items-end">
             {/* Hastane Seçimi - Custom Dropdown */}
             <div className="flex flex-col gap-1.5" ref={uploadDropdownRef}>
@@ -1423,17 +1398,6 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
           </div>
         </div>
 
-        {/* Hastane seçimi uyarısı */}
-        {allowedHospitals.length > 0 && selectedHospitals.length === 0 && (
-          <div className="mt-4 p-3 rounded-xl border" style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.3)' }}>
-            <p className="text-sm status-warning flex items-center gap-2">
-              <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-              Veri görüntülemek için en az bir hastane seçmelisiniz
-            </p>
-          </div>
-        )}
       </GlassCard>
 
       {/* Veri Yok Mesajı */}
@@ -1536,7 +1500,7 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
               </button>
-              <h3 style={{ color: 'var(--text-1)' }} className="text-lg font-semibold mb-4">Hastane Bazlı Talep Dağılımı</h3>
+              <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)] mb-4"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hastane Bazlı Talep Dağılımı</h3>
               <div className="flex items-center gap-4">
                 {/* Grafik - daha büyük */}
                 <div className="h-[320px] flex-1 min-w-0">
@@ -1593,7 +1557,7 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
                             <div style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)', boxShadow: 'var(--card-shadow)' }} className="border rounded-xl p-3 min-w-[200px]">
                               <div className="flex items-center gap-2 mb-2 pb-2 border-b" style={{ borderColor: 'var(--border-1)' }}>
                                 <div className="w-3 h-3 rounded" style={{ backgroundColor: color }} />
-                                <p className="font-semibold" style={{ color: 'var(--text-1)' }}>{hospitalName}</p>
+                                <p className="text-sm font-semibold text-[var(--text-1)]">{hospitalName}</p>
                               </div>
                               <p className="status-highlight font-bold mb-2">
                                 {totalDemand.toLocaleString('tr-TR')} talep
@@ -1652,7 +1616,7 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
                 </svg>
               </button>
-              <h3 style={{ color: 'var(--text-1)' }} className="text-lg font-semibold mb-4">Branş Bazlı Talep Dağılımı</h3>
+              <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)] mb-4"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Branş Bazlı Talep Dağılımı</h3>
               <div className="h-[320px]">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart
@@ -1722,7 +1686,7 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
           {/* SAYFA 2: Hastane Bazlı Detaylar */}
           <div ref={page2Ref} style={{ background: 'var(--bg-app)' }} className="space-y-4 p-4 rounded-2xl">
             <div className="flex items-center justify-between">
-              <h3 style={{ color: 'var(--text-1)' }} className="text-lg font-semibold">Hastane Bazlı Talep Detayları</h3>
+              <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)]"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hastane Bazlı Talep Detayları</h3>
               <p style={{ color: 'var(--text-muted)' }} className="text-sm">Tarih: {getDateRangeDisplay()}</p>
             </div>
 
@@ -1760,40 +1724,23 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
               {summary.hospitalSummaries
                 .sort((a, b) => b.totalDemand - a.totalDemand)
                 .map((hospital, idx) => (
-                <div
-                  key={idx}
-                  ref={(el) => {
-                    if (el) hospitalCardRefs.current.set(idx, el);
-                    else hospitalCardRefs.current.delete(idx);
-                  }}
-                >
-                  <GlassCard isDark={isDark} hover={false} padding="p-0" className="overflow-hidden relative group">
-                    {/* İndirme ikonu */}
-                    <button
-                      onClick={() => handleExportHospitalCard(idx, getShortName(hospital.hospitalName))}
-                      style={{ background: 'var(--surface-hover)' }}
-                      className="absolute top-2 right-2 w-6 h-6 hover:bg-orange-500 rounded-md flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-200 shadow-md z-10"
-                      title="PNG İndir"
-                    >
-                      <svg className="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                      </svg>
-                    </button>
+                <div key={idx}>
+                  <GlassCard isDark={isDark} hover={false} padding="p-0" className="overflow-hidden">
                     {/* Hastane Başlığı */}
                     <div className="px-4 py-3 border-b" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
                       <div className="flex items-center justify-between">
-                        <h4 className="font-semibold" style={{ color: 'var(--text-1)' }}>{getShortName(hospital.hospitalName)}</h4>
+                        <h4 className="text-[15px] font-semibold text-[var(--text-1)]">{getShortName(hospital.hospitalName)}</h4>
                         <span className="text-lg font-bold status-highlight">{hospital.totalDemand.toLocaleString('tr-TR')}</span>
                       </div>
                     </div>
 
                     {/* Branş Listesi */}
-                    <div className="p-3">
+                    <div className="p-3 relative z-10">
                       <table className="w-full">
                         <thead>
                           <tr>
-                            <th className="sticky top-0 backdrop-blur-xl text-left text-[10px] font-semibold uppercase tracking-wider pb-2 pt-1" style={{ color: 'var(--text-muted)', background: 'var(--surface-1)' }}>Branş</th>
-                            <th className="sticky top-0 backdrop-blur-xl text-right text-[10px] font-semibold uppercase tracking-wider pb-2 pt-1" style={{ color: 'var(--text-muted)', background: 'var(--surface-1)' }}>Talep</th>
+                            <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]" style={{ background: 'var(--surface-1)' }}>Branş</th>
+                            <th className="px-5 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]" style={{ background: 'var(--surface-1)' }}>Talep</th>
                           </tr>
                         </thead>
                         <tbody>
@@ -1801,8 +1748,8 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
                             .sort((a, b) => b.demandCount - a.demandCount)
                             .map((branch, bIdx) => (
                             <tr key={bIdx} className="min-h-[44px] border-b" style={{ background: bIdx % 2 === 0 ? 'var(--surface-2)' : 'transparent', borderColor: 'var(--border-1)' }}>
-                              <td className="py-2.5 px-2 text-sm rounded-l" style={{ color: 'var(--text-2)' }}>{branch.branchName}</td>
-                              <td className="py-2.5 px-2 text-sm text-right font-medium rounded-r" style={{ color: 'var(--text-1)' }}>{branch.demandCount.toLocaleString('tr-TR')}</td>
+                              <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] rounded-l">{branch.branchName}</td>
+                              <td className="px-5 py-3 text-[13px] text-right font-semibold text-[var(--text-1)] rounded-r">{branch.demandCount.toLocaleString('tr-TR')}</td>
                             </tr>
                           ))}
                         </tbody>

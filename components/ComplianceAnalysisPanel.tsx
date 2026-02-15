@@ -963,7 +963,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           {/* Regex'in Kaçırdığı Pattern'ler */}
           {auditResult.regexMissedPatterns.length > 0 && (
             <div>
-              <h4 className="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">AI'in Bulup Regex'in Kacirdigi Pattern'ler (Regex'e eklenecek)</h4>
+              <h4 className="text-xs font-bold text-cyan-400 mb-2">AI'in Bulup Regex'in Kaçırdığı Pattern'ler (Regex'e Eklenecek)</h4>
               <div className="space-y-1.5 max-h-[300px] overflow-y-auto custom-scrollbar-compliance">
                 {auditResult.regexMissedPatterns.slice(0, 20).map((p, i) => (
                   <div key={i} className="rounded-lg p-2.5 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
@@ -985,7 +985,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           {/* Çelişkiler (en önemli) */}
           {auditResult.entries.filter(e => e.status === 'conflict').length > 0 && (
             <div>
-              <h4 className="text-xs font-bold status-danger uppercase tracking-wider mb-2">Celiskiler — Regex ve AI farkli sonuc uretti ({auditResult.entries.filter(e => e.status === 'conflict').length} adet)</h4>
+              <h4 className="text-xs font-bold status-danger mb-2">Çelişkiler — Regex ve AI Farklı Sonuç Üretti ({auditResult.entries.filter(e => e.status === 'conflict').length} adet)</h4>
               <div className="space-y-1.5 max-h-[300px] overflow-y-auto custom-scrollbar-compliance">
                 {auditResult.entries.filter(e => e.status === 'conflict').slice(0, 30).map((entry, i) => (
                   <div key={i} className="bg-red-500/5 rounded-lg p-2.5 border border-red-500/20">
@@ -1007,7 +1007,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           {/* AI Fazladan Bulunanlar */}
           {auditResult.entries.filter(e => e.status === 'ai_only').length > 0 && (
             <div>
-              <h4 className="text-xs font-bold text-cyan-400 uppercase tracking-wider mb-2">AI Fazladan Buldugu Kurallar — Regex kaciyor ({auditResult.entries.filter(e => e.status === 'ai_only').length} adet)</h4>
+              <h4 className="text-xs font-bold text-cyan-400 mb-2">AI Fazladan Bulduğu Kurallar — Regex Kaçırıyor ({auditResult.entries.filter(e => e.status === 'ai_only').length} adet)</h4>
               <div className="space-y-1.5 max-h-[300px] overflow-y-auto custom-scrollbar-compliance">
                 {auditResult.entries.filter(e => e.status === 'ai_only').slice(0, 30).map((entry, i) => (
                   <div key={i} className="bg-cyan-500/5 rounded-lg p-2.5 border border-cyan-500/20">
@@ -1091,17 +1091,17 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
             </div>
           </GlassCard>
 
-          <div ref={tableRef} className="border overflow-auto max-h-[500px] custom-scrollbar-compliance" style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}>
+          <div ref={tableRef} className="relative z-10 border overflow-auto max-h-[500px] custom-scrollbar-compliance" style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}>
             <table className="w-full text-sm border-collapse">
               <thead className="sticky top-0 z-10 backdrop-blur-xl">
                 <tr className="border-b min-h-[44px]" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-warning uppercase tracking-wider w-[40px]">#</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-[40px]">#</th>
                   {TABLE_COLUMNS.map(col => {
                     const hasFilter = !!columnFilters[col.key];
                     const isActive = sortColumn === col.key || hasFilter;
 
                     return (
-                      <th key={col.key} className={`px-3 py-2.5 text-${col.align} text-[10px] font-bold uppercase tracking-wider min-w-[${col.minW}] ${isActive ? 'text-[var(--accent)]' : 'status-warning'}`}>
+                      <th key={col.key} className={`px-5 py-3 text-${col.align} text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)] min-w-[${col.minW}] ${isActive ? 'text-[var(--accent)]' : 'text-[var(--text-2)]'}`}>
                         <button
                           onClick={(e) => {
                             const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -1151,16 +1151,16 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                       onMouseEnter={e => { e.currentTarget.style.background = 'var(--surface-hover)'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = idx % 2 === 0 ? 'var(--surface-1)' : 'var(--surface-2)'; }}
                     >
-                      <td className="px-3 py-1.5 text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{globalIdx}</td>
-                      <td className="px-3 py-1.5"><span className={`text-[10px] font-black px-2 py-0.5 rounded ${st.color} ${st.bg} border ${st.border}`}>{st.label}</span></td>
-                      <td className="px-3 py-1.5 text-xs font-mono" style={{ color: 'var(--text-2)' }}>{row.gilKodu}</td>
-                      <td className="px-3 py-1.5 text-xs truncate max-w-[250px]" style={{ color: 'var(--text-3)' }}>{row.gilAdi}</td>
-                      <td className="px-3 py-1.5 text-xs truncate max-w-[160px]" style={{ color: 'var(--text-3)' }}>{row.doktor}</td>
-                      <td className="px-3 py-1.5 text-xs truncate max-w-[140px]" style={{ color: 'var(--text-muted)' }}>{row.uzmanlik}</td>
-                      <td className="px-3 py-1.5 text-xs text-center">{result.ihlaller.length > 0 ? <span className="status-danger font-bold">{result.ihlaller.length}</span> : <span style={{ color: 'var(--text-muted)' }}>0</span>}</td>
-                      <td className="px-3 py-1.5 text-[10px] font-bold" style={{ color: 'var(--text-muted)' }}>{result.eslesen_kural?.kaynak || '—'}</td>
-                      <td className="px-3 py-1.5" title={result.guvenNedeni || ''}><span className={`text-[10px] font-bold ${result.eslesme_guveni === 'Yüksek' ? 'status-success' : result.eslesme_guveni === 'Orta' ? 'status-warning' : 'status-danger'}`}>{result.eslesme_guveni}</span></td>
-                      <td className="px-3 py-1.5 text-xs truncate max-w-[250px]" style={{ color: 'var(--text-muted)' }}>
+                      <td className="px-5 py-3 text-[13px] font-mono font-semibold text-[var(--text-1)]">{globalIdx}</td>
+                      <td className="px-5 py-3"><span className={`text-[10px] font-black px-2 py-0.5 rounded ${st.color} ${st.bg} border ${st.border}`}>{st.label}</span></td>
+                      <td className="px-5 py-3 text-[13px] font-mono font-semibold text-[var(--text-1)]">{row.gilKodu}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[250px]">{row.gilAdi}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[160px]">{row.doktor}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[140px]">{row.uzmanlik}</td>
+                      <td className="px-5 py-3 text-[13px] text-center">{result.ihlaller.length > 0 ? <span className="status-danger font-bold">{result.ihlaller.length}</span> : <span className="text-[var(--text-2)]">0</span>}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)]">{result.eslesen_kural?.kaynak || '—'}</td>
+                      <td className="px-5 py-3" title={result.guvenNedeni || ''}><span className={`text-[13px] font-bold ${result.eslesme_guveni === 'Yüksek' ? 'status-success' : result.eslesme_guveni === 'Orta' ? 'status-warning' : 'status-danger'}`}>{result.eslesme_guveni}</span></td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] truncate max-w-[250px]">
                         {result.ihlaller.length > 0
                           ? result.ihlaller.map(i => `[${i.ihlal_kodu}] ${i.ihlal_aciklamasi}`).join(' | ').substring(0, 120) + (result.ihlaller.map(i => i.ihlal_aciklamasi).join('').length > 120 ? '...' : '')
                           : result.eslesmeDurumu === 'ESLESEMEDI' ? 'Kural eşleşmesi bulunamadı' : '—'
@@ -1171,7 +1171,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                 })}
                 {paginatedResults.length === 0 && (
                   <tr>
-                    <td colSpan={TABLE_COLUMNS.length + 1} className="px-4 py-8 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+                    <td colSpan={TABLE_COLUMNS.length + 1} className="px-5 py-8 text-center text-[13px] font-semibold text-[var(--text-2)]">
                       Filtre kriterlerine uygun sonuç bulunamadı.
                     </td>
                   </tr>
@@ -1221,7 +1221,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                   </svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-black status-danger uppercase tracking-wider">Hekim Bazlı Uygunsuz İşlemler</h3>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hekim Bazlı Uygunsuz İşlemler</h3>
                   <p className="text-[10px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
                     {uygunsuzIslemler.length.toLocaleString('tr-TR')} uygunsuz işlem · {doktorListesi.length} hekim
                   </p>
@@ -1272,21 +1272,21 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           </GlassCard>
 
           {/* Tablo */}
-          <div ref={uygunsuzTableRef} className="border border-red-500/20 border-t-0 overflow-auto max-h-[500px] custom-scrollbar-compliance" style={{ background: 'var(--surface-1)' }}>
+          <div ref={uygunsuzTableRef} className="relative z-10 border border-red-500/20 border-t-0 overflow-auto max-h-[500px] custom-scrollbar-compliance" style={{ background: 'var(--surface-1)' }}>
             <table className="w-full text-sm border-collapse">
               <thead className="sticky top-0 z-10 backdrop-blur-xl">
                 <tr className="border-b border-red-500/20 min-h-[44px]" style={{ background: 'var(--surface-2)' }}>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider w-[40px]">#</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[100px]">İşlem No</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[160px]">Hasta Adı Soyadı</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[110px]">Hasta TC</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[85px]">Tarih</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[55px]">Saat</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[140px]">Doktor Adı</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[120px]">Uzmanlık</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[80px]">GİL Kodu</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[200px]">GİL Adı</th>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-danger uppercase tracking-wider min-w-[250px]">İhlal Detayı</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-[40px]">#</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[100px]">İşlem No</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[160px]">Hasta Adı Soyadı</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[110px]">Hasta TC</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[85px]">Tarih</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[55px]">Saat</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[140px]">Doktor Adı</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[120px]">Uzmanlık</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[80px]">GİL Kodu</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[200px]">GİL Adı</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[250px]">İhlal Detayı</th>
                 </tr>
               </thead>
               <tbody>
@@ -1299,17 +1299,17 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                       className="border-b hover:bg-red-500/5 transition-colors cursor-pointer border-l-2 border-l-red-500 min-h-[44px]"
                       style={{ borderBottomColor: 'var(--border-1)', background: idx % 2 === 0 ? 'var(--surface-1)' : 'var(--surface-2)' }}
                     >
-                      <td className="px-3 py-1.5 text-xs font-mono" style={{ color: 'var(--text-muted)' }}>{globalIdx}</td>
-                      <td className="px-3 py-1.5 text-xs font-mono" style={{ color: 'var(--text-2)' }}>{item.row.islemNo}</td>
-                      <td className="px-3 py-1.5 text-xs" style={{ color: 'var(--text-2)' }}>{item.row.adiSoyadi}</td>
-                      <td className="px-3 py-1.5 text-xs font-mono" style={{ color: 'var(--text-3)' }}>{item.row.hastaTc}</td>
-                      <td className="px-3 py-1.5 text-xs" style={{ color: 'var(--text-3)' }}>{item.row.tarih}</td>
-                      <td className="px-3 py-1.5 text-xs" style={{ color: 'var(--text-muted)' }}>{item.row.saat}</td>
-                      <td className="px-3 py-1.5 text-xs truncate max-w-[160px]" style={{ color: 'var(--text-2)' }}>{item.row.doktor}</td>
-                      <td className="px-3 py-1.5 text-xs truncate max-w-[140px]" style={{ color: 'var(--text-muted)' }}>{item.row.uzmanlik}</td>
-                      <td className="px-3 py-1.5 text-xs font-mono" style={{ color: 'var(--text-2)' }}>{item.row.gilKodu}</td>
-                      <td className="px-3 py-1.5 text-xs truncate max-w-[250px]" style={{ color: 'var(--text-3)' }}>{item.row.gilAdi}</td>
-                      <td className="px-3 py-1.5 text-xs text-red-400/80 truncate max-w-[300px]" title={item.ihlalDetay}>
+                      <td className="px-5 py-3 text-[13px] font-mono font-semibold text-[var(--text-1)]">{globalIdx}</td>
+                      <td className="px-5 py-3 text-[13px] font-mono font-semibold text-[var(--text-1)]">{item.row.islemNo}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{item.row.adiSoyadi}</td>
+                      <td className="px-5 py-3 text-[13px] font-mono font-semibold text-[var(--text-1)]">{item.row.hastaTc}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{item.row.tarih}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)]">{item.row.saat}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[160px]">{item.row.doktor}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[140px]">{item.row.uzmanlik}</td>
+                      <td className="px-5 py-3 text-[13px] font-mono font-semibold text-[var(--text-1)]">{item.row.gilKodu}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[250px]">{item.row.gilAdi}</td>
+                      <td className="px-5 py-3 text-[13px] text-red-400/80 truncate max-w-[300px]" title={item.ihlalDetay}>
                         {item.ihlalDetay.length > 120 ? item.ihlalDetay.substring(0, 120) + '...' : item.ihlalDetay}
                       </td>
                     </tr>
@@ -1317,7 +1317,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                 })}
                 {paginatedUygunsuz.length === 0 && (
                   <tr>
-                    <td colSpan={11} className="px-4 py-8 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+                    <td colSpan={11} className="px-5 py-8 text-center text-[13px] font-semibold text-[var(--text-2)]">
                       Filtre kriterlerine uygun uygunsuz işlem bulunamadı.
                     </td>
                   </tr>
@@ -1355,7 +1355,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           {/* Doktor Bazlı Özet Kartları */}
           {doktorListesi.length > 0 && (
             <GlassCard isDark={isDark} hover={false} padding="p-5" className="border-red-500/20 mt-3">
-              <h4 className="text-xs font-bold status-danger uppercase tracking-wider mb-3">Hekimlere Göre Uygunsuz İşlem Dağılımı</h4>
+              <h4 className="text-xs font-bold status-danger mb-3">Hekimlere Göre Uygunsuz İşlem Dağılımı</h4>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
                 {doktorListesi.slice(0, 20).map(([dr, count]) => (
                   <button

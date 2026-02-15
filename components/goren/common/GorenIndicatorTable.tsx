@@ -171,40 +171,40 @@ export const GorenIndicatorTable: React.FC<GorenIndicatorTableProps> = ({
             <tr style={{ background: 'var(--surface-1)', backdropFilter: 'blur(16px)' }}>
               <th
                 onClick={() => handleSort('code')}
-                className="px-4 min-h-[44px] py-3 text-left text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider cursor-pointer hover:text-[var(--text-1)]"
+                className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
               >
                 <span className="flex items-center gap-1">
                   Kod
                   <SortIcon active={sortField === 'code'} direction={sortDirection} />
                 </span>
               </th>
-              <th className="px-4 py-3 min-h-[44px] text-left text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+              <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 Gösterge Adı
               </th>
-              <th className="px-4 py-3 min-h-[44px] text-center text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 A
               </th>
-              <th className="px-4 py-3 min-h-[44px] text-center text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 B
               </th>
-              <th className="px-4 py-3 min-h-[44px] text-center text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 GD
               </th>
               <th
                 onClick={() => handleSort('gp')}
-                className="px-4 py-3 min-h-[44px] text-center text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider cursor-pointer hover:text-[var(--text-1)]"
+                className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
               >
                 <span className="flex items-center justify-center gap-1">
                   GP
                   <SortIcon active={sortField === 'gp'} direction={sortDirection} />
                 </span>
               </th>
-              <th className="px-4 py-3 min-h-[44px] text-center text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider">
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 Maks
               </th>
               <th
                 onClick={() => handleSort('achievement')}
-                className="px-4 py-3 min-h-[44px] text-center text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider cursor-pointer hover:text-[var(--text-1)]"
+                className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
               >
                 <span className="flex items-center justify-center gap-1">
                   Durum
@@ -216,7 +216,7 @@ export const GorenIndicatorTable: React.FC<GorenIndicatorTableProps> = ({
           <tbody>
             {sortedResults.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-sm text-[var(--text-muted)]">
+                <td colSpan={8} className="px-5 py-8 text-center text-[13px] text-[var(--text-muted)]">
                   {filterStatus !== 'all'
                     ? 'Bu filtreye uygun gösterge bulunamadı.'
                     : 'Henüz hesaplama yapılmadı. Veri girin veya Excel yükleyin.'}
@@ -240,22 +240,22 @@ export const GorenIndicatorTable: React.FC<GorenIndicatorTableProps> = ({
                     onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.background = ''; }}
                   >
                     {/* Kod */}
-                    <td className="px-4 py-3">
-                      <span className="text-xs font-mono font-bold text-indigo-400">
+                    <td className="px-5 py-3">
+                      <span className="text-[13px] font-mono font-semibold text-[var(--text-1)]">
                         {result.code.replace('SYPG-', '')}
                       </span>
                     </td>
 
                     {/* Gösterge Adı */}
-                    <td className="px-4 py-3">
-                      <span className="text-sm text-[var(--text-1)] line-clamp-1">
+                    <td className="px-5 py-3">
+                      <span className="text-[13px] font-semibold text-[var(--text-1)] line-clamp-1">
                         {result.name}
                       </span>
                     </td>
 
                     {/* A */}
-                    <td className="px-4 py-3 text-center">
-                      <span className="text-sm text-[var(--text-2)]">
+                    <td className="px-5 py-3 text-center">
+                      <span className="text-[13px] font-semibold text-[var(--text-1)]">
                         {result.parameterValues['A'] !== null && result.parameterValues['A'] !== undefined
                           ? result.parameterValues['A'].toLocaleString('tr-TR')
                           : '-'}
@@ -263,8 +263,8 @@ export const GorenIndicatorTable: React.FC<GorenIndicatorTableProps> = ({
                     </td>
 
                     {/* B */}
-                    <td className="px-4 py-3 text-center">
-                      <span className="text-sm text-[var(--text-2)]">
+                    <td className="px-5 py-3 text-center">
+                      <span className="text-[13px] font-semibold text-[var(--text-1)]">
                         {result.parameterValues['B'] !== null && result.parameterValues['B'] !== undefined
                           ? result.parameterValues['B'].toLocaleString('tr-TR')
                           : '-'}
@@ -272,38 +272,38 @@ export const GorenIndicatorTable: React.FC<GorenIndicatorTableProps> = ({
                     </td>
 
                     {/* GD */}
-                    <td className="px-4 py-3 text-center">
-                      <span className={`text-sm font-medium ${
-                        result.status === 'success' ? 'text-[var(--text-1)]' : 'text-[var(--text-muted)]'
+                    <td className="px-5 py-3 text-center">
+                      <span className={`text-[13px] font-semibold ${
+                        result.status === 'success' ? 'text-[var(--text-1)]' : 'text-[var(--text-2)]'
                       }`}>
                         {result.gdFormatted}
                       </span>
                     </td>
 
                     {/* GP */}
-                    <td className="px-4 py-3 text-center">
-                      <span className={`text-sm font-bold ${
+                    <td className="px-5 py-3 text-center">
+                      <span className={`text-[13px] font-semibold text-[var(--text-1)] ${
                         result.status === 'success'
                           ? result.gp >= result.maxPoints * 0.7
                             ? 'text-emerald-400'
                             : result.gp >= result.maxPoints * 0.4
                               ? 'text-amber-400'
                               : 'text-rose-400'
-                          : 'text-[var(--text-muted)]'
+                          : 'text-[var(--text-2)]'
                       }`}>
                         {result.status === 'success' ? result.gp : '-'}
                       </span>
                     </td>
 
                     {/* Maks */}
-                    <td className="px-4 py-3 text-center">
-                      <span className="text-sm text-[var(--text-muted)]">
+                    <td className="px-5 py-3 text-center">
+                      <span className="text-[13px] font-semibold text-[var(--text-1)]">
                         {result.maxPoints}
                       </span>
                     </td>
 
                     {/* Durum */}
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-5 py-3 text-center">
                       <span className={`inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold rounded-full ${statusStyle.bg} ${statusStyle.text}`}>
                         {result.status === 'success' && (
                           <>

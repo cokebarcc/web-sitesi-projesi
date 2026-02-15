@@ -152,13 +152,6 @@ const DarkSidebar: React.FC<DarkSidebarProps> = ({
           view: 'welcome',
           hasAccess: true
         },
-        {
-          id: 'library',
-          label: 'Arşiv',
-          icon: <LibraryIcon />,
-          view: 'detailed-schedule',
-          hasAccess: hasModuleAccess('detailedSchedule')
-        }
       ]
     },
     {
@@ -194,16 +187,6 @@ const DarkSidebar: React.FC<DarkSidebarProps> = ({
         { id: 'emergency-service', label: 'Yeşil Alan Oranları', view: 'emergency-service', hasAccess: hasModuleAccess('emergencyService') }
       ]
     },
-    {
-      id: 'preparation',
-      label: 'Hazırlama',
-      icon: <PuzzleIcon />,
-      badge: 'BETA',
-      items: [
-        { id: 'analysis-module', label: 'Analiz Modülü', view: 'analysis-module', hasAccess: hasModuleAccess('analysisModule') },
-        { id: 'presentation', label: 'Sunum', view: 'presentation', hasAccess: hasModuleAccess('presentation') }
-      ]
-    }
   ];
 
   const supportItems = [

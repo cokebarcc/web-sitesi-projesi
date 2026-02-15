@@ -3,7 +3,7 @@ import React, { useState, useMemo } from 'react';
 import * as XLSX from 'xlsx';
 import { DetailedScheduleData, MuayeneMetrics } from '../types';
 import { MONTHS, YEARS } from '../constants';
-import { normalizeDoctorName, getPeriodKey } from '../utils/formatters';
+import { normalizeDoctorName, getPeriodKey, toTitleCaseTR } from '../utils/formatters';
 import { uploadMuayeneFile, uploadAmeliyatFile } from '../src/services/physicianDataStorage';
 import { auth } from '../firebase';
 import DataFilterPanel from './common/DataFilterPanel';
@@ -318,9 +318,9 @@ const PhysicianData: React.FC<PhysicianDataProps> = ({
 
       {rosterForPeriod.length > 0 ? (
         <GlassCard isDark={isDark} hover={false} padding="p-0">
-          <div className="px-6 py-5 flex justify-between items-center border-b border-[var(--border-1)]">
+          <div className="relative z-10 px-6 py-5 flex justify-between items-center border-b border-[var(--border-1)]">
             <div>
-              <h4 className="text-sm font-semibold text-[var(--text-1)]">Performans Listesi: {selectedMonth} {selectedYear}</h4>
+              <h4 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Performans Listesi: {selectedMonth} {selectedYear}</h4>
               <p className="text-[10px] mt-1 text-[var(--text-muted)]">Dönem hekim kadrosu detaylı cetvellerden otomatik oluşturulmuştur.</p>
             </div>
             <div className="flex gap-3">
@@ -334,24 +334,24 @@ const PhysicianData: React.FC<PhysicianDataProps> = ({
                </div>
             </div>
           </div>
-          <div className="overflow-x-auto">
+          <div className="relative z-10 overflow-auto max-h-[70vh]">
             <table className="w-full text-left" style={{ borderSpacing: 0 }}>
-              <thead className="sticky top-0 z-10 backdrop-blur-xl bg-[var(--surface-1)]/80">
+              <thead className="sticky top-0 z-10 backdrop-blur-xl" style={{ background: 'var(--surface-2)' }}>
                 <tr>
-                  <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider cursor-pointer transition-colors whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]" onClick={() => { setSortKey('name'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
+                  <th className="px-5 py-3 text-[13px] font-semibold cursor-pointer transition-colors whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]" onClick={() => { setSortKey('name'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
                     <div className="flex items-center gap-1.5">Hekim Ad Soyad {sortKey === 'name' && (sortOrder === 'asc' ? '↑' : '↓')}</div>
                   </th>
-                  <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]">Branş</th>
-                  <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-center cursor-pointer transition-colors whitespace-nowrap text-indigo-400 border-b border-[var(--table-separator)]" onClick={() => { setSortKey('mhrsMuayene'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
+                  <th className="px-5 py-3 text-[13px] font-semibold whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]">Branş</th>
+                  <th className="px-4 py-3 text-[13px] font-semibold text-center cursor-pointer transition-colors whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]" onClick={() => { setSortKey('mhrsMuayene'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
                      <div className="flex items-center justify-center gap-1.5">MHRS Muayene {sortKey === 'mhrsMuayene' && (sortOrder === 'asc' ? '↑' : '↓')}</div>
                   </th>
-                  <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-center cursor-pointer transition-colors whitespace-nowrap text-indigo-400 border-b border-[var(--table-separator)]" onClick={() => { setSortKey('ayaktanMuayene'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
+                  <th className="px-4 py-3 text-[13px] font-semibold text-center cursor-pointer transition-colors whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]" onClick={() => { setSortKey('ayaktanMuayene'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
                      <div className="flex items-center justify-center gap-1.5">Ayaktan Muayene {sortKey === 'ayaktanMuayene' && (sortOrder === 'asc' ? '↑' : '↓')}</div>
                   </th>
-                  <th className="px-4 py-3 text-[10px] font-semibold uppercase tracking-wider text-center cursor-pointer transition-colors whitespace-nowrap text-indigo-400 border-b border-[var(--table-separator)]" onClick={() => { setSortKey('toplamMuayene'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
+                  <th className="px-4 py-3 text-[13px] font-semibold text-center cursor-pointer transition-colors whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]" onClick={() => { setSortKey('toplamMuayene'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
                      <div className="flex items-center justify-center gap-1.5">Toplam Muayene {sortKey === 'toplamMuayene' && (sortOrder === 'asc' ? '↑' : '↓')}</div>
                   </th>
-                  <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center cursor-pointer transition-colors whitespace-nowrap text-emerald-400 border-b border-[var(--table-separator)]" onClick={() => { setSortKey('ameliyatCount'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
+                  <th className="px-5 py-3 text-[13px] font-semibold text-center cursor-pointer transition-colors whitespace-nowrap text-[var(--text-2)] border-b border-[var(--table-separator)]" onClick={() => { setSortKey('ameliyatCount'); setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc'); }}>
                     <div className="flex items-center justify-center gap-1.5">A+B+C Ameliyat {sortKey === 'ameliyatCount' && (sortOrder === 'asc' ? '↑' : '↓')}</div>
                   </th>
                 </tr>
@@ -361,40 +361,40 @@ const PhysicianData: React.FC<PhysicianDataProps> = ({
                   <tr key={idx} className={`transition-colors duration-150 min-h-[44px] border-b border-[var(--table-separator)] hover:bg-[var(--surface-hover)] ${
                     idx % 2 === 1 ? 'bg-[var(--table-zebra)]' : ''
                   }`}>
-                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{p.name}</td>
-                    <td className="px-5 py-3 text-[13px] text-[var(--text-2)]">{p.branch}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{toTitleCaseTR(p.name)}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{toTitleCaseTR(p.branch)}</td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`inline-block min-w-[50px] px-2.5 py-1 rounded-xl font-semibold text-xs ${
+                      <span className={`inline-block min-w-[50px] px-2.5 py-1 rounded-xl font-bold text-xs ${
                         p.mhrsMuayene > 0
-                          ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
-                          : 'bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border-1)]'
+                          ? 'bg-indigo-500/15 text-indigo-600 border border-indigo-500/25'
+                          : 'bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border-1)]'
                       }`}>
                         {p.mhrsMuayene.toLocaleString('tr-TR')}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`inline-block min-w-[50px] px-2.5 py-1 rounded-xl font-semibold text-xs ${
+                      <span className={`inline-block min-w-[50px] px-2.5 py-1 rounded-xl font-bold text-xs ${
                         p.ayaktanMuayene > 0
-                          ? 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/20'
-                          : 'bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border-1)]'
+                          ? 'bg-indigo-500/15 text-indigo-600 border border-indigo-500/25'
+                          : 'bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border-1)]'
                       }`}>
                         {p.ayaktanMuayene.toLocaleString('tr-TR')}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-center">
-                      <span className={`inline-block min-w-[50px] px-2.5 py-1 rounded-xl font-bold text-xs ${
+                      <span className={`inline-block min-w-[50px] px-2.5 py-1 rounded-xl font-black text-xs ${
                         p.toplamMuayene > 0
-                          ? 'bg-indigo-500/15 text-indigo-300 border border-indigo-500/25'
-                          : 'bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border-1)]'
+                          ? 'bg-indigo-500/20 text-indigo-700 border border-indigo-500/30'
+                          : 'bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border-1)]'
                       }`}>
                         {p.toplamMuayene.toLocaleString('tr-TR')}
                       </span>
                     </td>
                     <td className="px-5 py-3 text-center">
-                      <span className={`inline-block min-w-[60px] px-3 py-1.5 rounded-xl font-bold text-sm ${
+                      <span className={`inline-block min-w-[60px] px-3 py-1.5 rounded-xl font-black text-sm ${
                         p.ameliyatCount > 0
-                          ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20'
-                          : 'bg-[var(--surface-2)] text-[var(--text-muted)] border border-[var(--border-1)]'
+                          ? 'bg-emerald-500/15 text-emerald-600 border border-emerald-500/25'
+                          : 'bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border-1)]'
                       }`}>
                         {p.ameliyatCount.toLocaleString('tr-TR')}
                       </span>

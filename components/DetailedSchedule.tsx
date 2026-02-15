@@ -1,9 +1,10 @@
-
+﻿
 import React, { useState, useMemo, useEffect } from 'react';
 import { DetailedScheduleData } from '../types';
 import { MONTHS, YEARS } from '../constants';
 import DataFilterPanel from './common/DataFilterPanel';
 import { GlassCard, GlassSection } from './ui';
+import { toTitleCaseTR } from '../utils/formatters';
 
 interface DetailedScheduleProps {
   data: DetailedScheduleData[];
@@ -44,6 +45,7 @@ const DetailedSchedule: React.FC<DetailedScheduleProps> = ({ data, selectedBranc
   const [viewMode, setViewMode] = useState<'list' | 'summary'>('summary');
   const [lastUploadTarget, setLastUploadTarget] = useState<{hospital: string, month: string, year: number} | null>(null);
   const [isLoading, setIsLoading] = useState(false);
+
 
   // Uygulanmış filtreler için string formatı (veri yükleme için ilk seçili değer)
   const selectedMonth = appliedMonths.length > 0 ? MONTHS[appliedMonths[0] - 1] : '';
@@ -278,38 +280,38 @@ const DetailedSchedule: React.FC<DetailedScheduleProps> = ({ data, selectedBranc
       {viewMode === 'summary' ? (
         <GlassCard isDark={isDark} hover={false} padding="p-0">
           <div className="p-8 border-b border-[var(--table-separator)] bg-[var(--surface-2)]">
-            <h4 className="text-xl font-black text-[var(--text-1)] uppercase italic underline decoration-indigo-500 decoration-4 underline-offset-8 leading-relaxed">
-              {periodText} Analiz Raporu
+            <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2">
+              <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>{periodText} Analiz Raporu
             </h4>
-            <p className="text-[var(--text-muted)] text-[10px] font-bold uppercase tracking-widest mt-3">
+            <p className="text-[10px] mt-1 text-[var(--text-muted)]">
               YARIM GÜN (AM/PM) ESASLI: Sabah (08-12) ve Öğle (13-17) oturumları ayrı değerlendirilir.
             </p>
           </div>
-          <div className="overflow-x-auto">
+          <div className="overflow-auto max-h-[75vh] relative z-10">
             <table className="w-full text-left">
-              <thead className="sticky top-0 z-10">
+              <thead className="sticky top-0 z-20">
                 <tr className="bg-[var(--surface-2)] backdrop-blur-xl border-b border-[var(--table-separator)]">
-                  <th className="px-10 py-5 text-[11px] font-black text-[var(--text-2)] uppercase tracking-widest sticky left-0 bg-[var(--surface-2)] backdrop-blur-xl shadow-[2px_0_5px_rgba(0,0,0,0.1)]">Hekim Ad Soyad</th>
-                  <th className="px-10 py-5 text-[11px] font-black text-sky-500 uppercase tracking-widest text-center bg-sky-500/10">TOPLAM KAPASİTE</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] sticky left-0 z-30 bg-[var(--surface-2)] backdrop-blur-xl shadow-[2px_0_5px_rgba(0,0,0,0.1)] whitespace-nowrap">Hekim Ad Soyad</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-sky-500 border-b border-[var(--table-separator)] text-center bg-sky-500/10 whitespace-nowrap">Toplam Kapasite</th>
                   {activeActions.map(action => (
-                    <th key={action} className="px-10 py-5 text-[11px] font-black text-[var(--text-2)] uppercase tracking-widest text-center border-l border-[var(--table-separator)]">{action} (GÜN)</th>
+                    <th key={action} className="px-4 py-2.5 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center border-l border-[var(--table-separator)]">{toTitleCaseTR(action)} (Gün)</th>
                   ))}
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--table-separator)]">
                 {Object.entries(summaryData).length > 0 ? Object.entries(summaryData).map(([name, stats]: [string, DoctorSummary]) => (
                   <tr key={name} className="hover:bg-[var(--surface-hover)] transition-colors min-h-[44px]">
-                    <td className="px-10 py-5 sticky left-0 bg-[var(--surface-1)] z-10 shadow-[2px_0_5px_rgba(0,0,0,0.1)]">
-                      <p className="font-black text-[var(--text-1)] uppercase text-sm leading-normal">{name}</p>
-                      {stats.branch && <p className="text-[10px] font-medium text-[var(--text-muted)] mt-0.5">{stats.branch}</p>}
+                    <td className="px-5 py-3 text-[13px] sticky left-0 bg-[var(--surface-1)] z-[5] shadow-[2px_0_5px_rgba(0,0,0,0.1)]">
+                      <p className="font-semibold text-[var(--text-1)] leading-normal">{toTitleCaseTR(name)}</p>
+                      {stats.branch && <p className="text-[10px] font-medium text-[var(--text-muted)] mt-0.5">{toTitleCaseTR(stats.branch)}</p>}
                     </td>
-                    <td className="px-10 py-5 text-center">
+                    <td className="px-5 py-3 text-[13px] text-center">
                        <span className="bg-sky-500/20 px-4 py-1.5 rounded-xl font-black text-xs border border-sky-400/30" style={{ color: 'var(--text-1)' }}>{stats.totalCapacity.toLocaleString('tr-TR')}</span>
                     </td>
                     {activeActions.map(action => {
                       const dayCount = stats.actionDays[action] || 0;
                       return (
-                        <td key={action} className={`px-10 py-5 text-center font-black border-l border-[var(--table-separator)] ${dayCount > 0 ? 'text-[var(--text-1)]' : 'text-[var(--text-muted)]'}`}>
+                        <td key={action} className={`px-5 py-3 text-[13px] text-center font-semibold border-l border-[var(--table-separator)] ${dayCount > 0 ? 'text-[var(--text-1)]' : 'text-[var(--text-muted)]'}`}>
                           {dayCount % 1 === 0 ? dayCount : dayCount.toFixed(1)}
                         </td>
                       );
@@ -317,7 +319,7 @@ const DetailedSchedule: React.FC<DetailedScheduleProps> = ({ data, selectedBranc
                   </tr>
                 )) : (
                   <tr>
-                    <td colSpan={activeActions.length + 2} className="px-10 py-32 text-center text-[var(--text-muted)] uppercase font-black tracking-widest">Seçili dönem için veri bulunamadı</td>
+                    <td colSpan={activeActions.length + 2} className="px-5 py-32 text-center text-[var(--text-muted)] uppercase font-semibold tracking-widest">Seçili dönem için veri bulunamadı</td>
                   </tr>
                 )}
               </tbody>
@@ -326,32 +328,32 @@ const DetailedSchedule: React.FC<DetailedScheduleProps> = ({ data, selectedBranc
         </GlassCard>
       ) : (
         <GlassCard isDark={isDark} hover={false} padding="p-0">
-          <div className="overflow-x-auto">
+          <div className="overflow-auto max-h-[75vh] relative z-10">
             <table className="w-full text-left">
               <thead className="sticky top-0 z-10">
                 <tr className="bg-[var(--surface-2)] backdrop-blur-xl border-b border-[var(--table-separator)]">
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest">Aksiyon Tarihi</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest">Hekim Ad Soyad</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest">Aksiyon</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest text-center">Başlangıç / Bitiş (Süre)</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-sky-300 uppercase tracking-widest text-center">Kapasite</th>
-                  <th className="px-8 py-5 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest text-center">İşlem</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap">Aksiyon Tarihi</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap">Hekim Ad Soyad</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap">Aksiyon</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center whitespace-nowrap">Başlangıç / Bitiş (Süre)</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-sky-400 border-b border-[var(--table-separator)] text-center whitespace-nowrap">Kapasite</th>
+                  <th className="px-4 py-2.5 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center whitespace-nowrap">İşlem</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--table-separator)]">
                 {filteredData.length > 0 ? filteredData.slice(0, 1000).map((item) => (
                   <tr key={item.id} className="hover:bg-[var(--surface-hover)] transition-colors group min-h-[44px]">
-                    <td className="px-8 py-4 font-bold text-[var(--text-3)] text-xs">{item.startDate}</td>
-                    <td className="px-8 py-4 font-black text-[var(--text-1)] uppercase text-xs">{item.doctorName}</td>
-                    <td className="px-8 py-4">
-                      <span className="text-[10px] font-black uppercase text-[var(--text-2)] bg-[var(--surface-2)] px-3 py-1 rounded-xl border border-[var(--border-1)]">{item.action}</span>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{item.startDate}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{toTitleCaseTR(item.doctorName)}</td>
+                    <td className="px-5 py-3 text-[13px]">
+                      <span className="text-[10px] font-semibold uppercase text-[var(--text-1)] bg-[var(--surface-2)] px-3 py-1 rounded-xl border border-[var(--border-1)]">{item.action}</span>
                     </td>
-                    <td className="px-8 py-4 text-center text-xs font-bold text-[var(--text-muted)]">
+                    <td className="px-5 py-3 text-[13px] text-center font-semibold text-[var(--text-1)]">
                       {item.startTime} - {item.endTime}
                       <span className="ml-2 text-indigo-400 font-black">({item.duration} dk)</span>
                     </td>
-                    <td className="px-8 py-4 text-center"><span className="font-black text-sky-200 text-sm">{item.capacity || '-'}</span></td>
-                    <td className="px-8 py-4 text-center">
+                    <td className="px-5 py-3 text-[13px] text-center"><span className="font-semibold text-sky-200 text-sm">{item.capacity || '-'}</span></td>
+                    <td className="px-5 py-3 text-[13px] text-center">
                       <button onClick={() => onDelete(item.id)} className="text-rose-400/50 hover:text-rose-400 p-2 rounded-xl transition-all">
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                       </button>
@@ -359,7 +361,7 @@ const DetailedSchedule: React.FC<DetailedScheduleProps> = ({ data, selectedBranc
                   </tr>
                 )) : (
                   <tr>
-                    <td colSpan={6} className="px-10 py-32 text-center text-[var(--text-muted)] uppercase font-black tracking-widest">Seçili dönem için veri bulunamadı</td>
+                    <td colSpan={6} className="px-5 py-32 text-center text-[var(--text-muted)] uppercase font-semibold tracking-widest">Seçili dönem için veri bulunamadı</td>
                   </tr>
                 )}
               </tbody>

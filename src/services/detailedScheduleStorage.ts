@@ -4,6 +4,15 @@ import { storage, db } from '../../firebase';
 import * as XLSX from 'xlsx';
 import { DetailedScheduleData } from '../../types';
 
+/** Her kelimenin ilk harfini büyük, geri kalanını küçük yapar (Türkçe uyumlu) */
+const toTitleCaseTR = (str: string): string =>
+  str
+    .toLocaleLowerCase('tr-TR')
+    .split(' ')
+    .filter(Boolean)
+    .map(w => w.charAt(0).toLocaleUpperCase('tr-TR') + w.slice(1))
+    .join(' ');
+
 export interface DetailedScheduleFile {
   id: string;
   hospital: string;
@@ -236,8 +245,8 @@ export async function loadDetailedScheduleData(
 
         allData.push({
           id: `ds-${Date.now()}-${sheetName}-${idx}-${Math.random()}`,
-          specialty: String(specialtyRaw || sheetName || 'Bilinmiyor').toUpperCase().trim(),
-          doctorName: String(doctorNameRaw).trim().toUpperCase(),
+          specialty: toTitleCaseTR(String(specialtyRaw || sheetName || 'Bilinmiyor').trim()),
+          doctorName: toTitleCaseTR(String(doctorNameRaw).trim()),
           hospital,
           startDate: dateStr,
           startTime: startTimeRaw ? (typeof startTimeRaw === 'string' ? startTimeRaw : formatTime(startMins)) : '',

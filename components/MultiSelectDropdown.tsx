@@ -36,7 +36,7 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
   const [isOpen, setIsOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
   const [focusedIndex, setFocusedIndex] = useState(-1);
-  const [dropdownPos, setDropdownPos] = useState<{ top: number; left: number; width: number }>({ top: 0, left: 0, width: 0 });
+  const [dropdownPos, setDropdownPos] = useState<{ top: number; left: number; width: number; openUpward: boolean }>({ top: 0, left: 0, width: 0, openUpward: false });
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -48,14 +48,20 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
     opt.label.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
-  // Dropdown pozisyonunu hesapla
+  // Dropdown pozisyonunu hesapla (aşağıda yer yoksa yukarı aç)
   const updateDropdownPosition = useCallback(() => {
     if (triggerRef.current) {
       const rect = triggerRef.current.getBoundingClientRect();
+      const dropdownMaxHeight = 320;
+      const spaceBelow = window.innerHeight - rect.bottom;
+      const spaceAbove = rect.top;
+      const openUpward = spaceBelow < dropdownMaxHeight && spaceAbove > spaceBelow;
+
       setDropdownPos({
-        top: rect.bottom + 4,
+        top: openUpward ? 0 : rect.bottom + 4,
         left: rect.left,
-        width: Math.max(rect.width, 200)
+        width: Math.max(rect.width, 200),
+        openUpward
       });
     }
   }, []);
@@ -253,16 +259,25 @@ const MultiSelectDropdown: React.FC<MultiSelectDropdownProps> = ({
   const renderDropdown = () => {
     if (!isOpen) return null;
 
-    const dropdown = (
-      <div
-        ref={dropdownRef}
-        className="fixed z-[9999] min-w-[200px] w-max max-w-[480px] border border-[var(--glass-border-light)] rounded-xl shadow-2xl overflow-hidden"
-        style={{
+    const posStyle: React.CSSProperties = dropdownPos.openUpward
+      ? {
+          background: 'var(--bg-app)',
+          bottom: window.innerHeight - (triggerRef.current?.getBoundingClientRect().top ?? 0) + 4,
+          left: dropdownPos.left,
+          minWidth: dropdownPos.width,
+        }
+      : {
           background: 'var(--bg-app)',
           top: dropdownPos.top,
           left: dropdownPos.left,
           minWidth: dropdownPos.width,
-        }}
+        };
+
+    const dropdown = (
+      <div
+        ref={dropdownRef}
+        className="fixed z-[9999] min-w-[200px] w-max max-w-[480px] border border-[var(--glass-border-light)] rounded-xl shadow-2xl overflow-hidden"
+        style={posStyle}
         role="listbox"
         aria-multiselectable="true"
       >

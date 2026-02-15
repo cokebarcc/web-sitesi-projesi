@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { HBYSData, DetailedScheduleData } from '../types';
 import { MONTHS, YEARS } from '../constants';
+import { toTitleCaseTR } from '../utils/formatters';
 import DataFilterPanel from './common/DataFilterPanel';
 import { GlassCard } from './ui';
 
@@ -152,45 +153,45 @@ const HBYSPerformance: React.FC<HBYSPerformanceProps> = ({ data, detailedSchedul
       <GlassCard isDark={isDark} hover={false} padding="p-0" className="overflow-hidden">
         <div className="p-10 border-b border-[var(--border-1)] flex flex-col sm:flex-row justify-between items-start sm:items-center bg-[var(--surface-2)] gap-4">
           <div>
-            <h4 className="text-2xl font-black text-[var(--text-1)] tracking-tight uppercase">Hekim Verileri: {periodText}</h4>
+            <h4 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)]"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hekim Verileri: {periodText}</h4>
             <p className="text-[var(--text-muted)] text-sm mt-1 font-medium tracking-wide">Excel'deki veriler mevcut cetveldeki hekimlerle otomatik eşleştirilir.</p>
           </div>
           <div className="bg-[var(--surface-1)] text-[var(--text-1)] border border-[var(--border-2)] px-6 py-2.5 rounded-2xl text-[10px] font-black uppercase shadow-lg tracking-widest">{mergedPerformanceData.length} HEKİM TAKİPTE</div>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto relative z-10">
           <table className="w-full text-left">
             <thead className="bg-[var(--table-header-bg)] border-b border-[var(--border-1)]">
               <tr>
-                <th className="px-10 py-6 text-[11px] font-black text-[var(--text-muted)] uppercase tracking-widest">Hekim Adı Soyadı</th>
-                <th className="px-10 py-6 text-[11px] font-black text-[var(--text-muted)] uppercase tracking-widest text-center">Toplam Muayene</th>
-                <th className="px-10 py-6 text-[11px] font-black text-[var(--text-muted)] uppercase tracking-widest text-center">A+B+C Ameliyat</th>
-                <th className="px-10 py-6 text-[11px] font-black text-[var(--text-muted)] uppercase tracking-widest text-center">İşlem</th>
+                <th className="px-5 py-3 text-[10px] font-semibold text-[var(--text-2)] uppercase tracking-wider border-b border-[var(--table-separator)]">Hekim Adı Soyadı</th>
+                <th className="px-5 py-3 text-[10px] font-semibold text-[var(--text-2)] uppercase tracking-wider text-center border-b border-[var(--table-separator)]">Toplam Muayene</th>
+                <th className="px-5 py-3 text-[10px] font-semibold text-[var(--text-2)] uppercase tracking-wider text-center border-b border-[var(--table-separator)]">A+B+C Ameliyat</th>
+                <th className="px-5 py-3 text-[10px] font-semibold text-[var(--text-2)] uppercase tracking-wider text-center border-b border-[var(--table-separator)]">İşlem</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--border-1)]">
               {mergedPerformanceData.length > 0 ? mergedPerformanceData.map((item) => (
                 <tr key={item.id} className="hover:bg-[var(--surface-hover)] transition-colors group">
-                  <td className="px-10 py-6">
-                    <p className="font-black text-[var(--text-1)] uppercase text-sm">{item.doctorName}</p>
-                    <p className="text-[10px] text-[var(--text-muted)] font-bold uppercase tracking-tight mt-1">{item.specialty}</p>
+                  <td className="px-5 py-3">
+                    <p className="font-semibold text-[var(--text-1)] text-[13px]">{toTitleCaseTR(item.doctorName)}</p>
+                    <p className="text-[10px] text-[var(--text-2)] font-semibold uppercase tracking-tight mt-1">{toTitleCaseTR(item.specialty)}</p>
                   </td>
-                  <td className="px-10 py-6 text-center">
-                    <span className={`text-lg font-black ${item.totalExams > 0 ? 'text-blue-400' : 'text-[var(--text-muted)]'}`}>
+                  <td className="px-5 py-3 text-center">
+                    <span className={`text-[13px] font-semibold ${item.totalExams > 0 ? 'text-blue-400' : 'text-[var(--text-2)]'}`}>
                       {item.totalExams > 0 ? item.totalExams.toLocaleString('tr-TR') : '0'}
                     </span>
                   </td>
-                  <td className="px-10 py-6 text-center">
-                    <span className={`text-lg font-black ${item.surgeryABC > 0 ? 'text-emerald-400' : 'text-[var(--text-muted)]'}`}>
+                  <td className="px-5 py-3 text-center">
+                    <span className={`text-[13px] font-semibold ${item.surgeryABC > 0 ? 'text-emerald-400' : 'text-[var(--text-2)]'}`}>
                       {item.surgeryABC > 0 ? item.surgeryABC.toLocaleString('tr-TR') : '0'}
                     </span>
                   </td>
-                  <td className="px-10 py-6 text-center">
+                  <td className="px-5 py-3 text-center">
                     {!item.isTemp ? (
-                      <button onClick={() => onDelete(item.id)} className="p-3 text-[var(--text-muted)] hover:text-rose-400 hover:bg-rose-500/10 rounded-2xl transition-all border border-transparent hover:border-rose-500/30 shadow-sm">
+                      <button onClick={() => onDelete(item.id)} className="p-3 text-[var(--text-2)] hover:text-rose-400 hover:bg-rose-500/10 rounded-2xl transition-all border border-transparent hover:border-rose-500/30 shadow-sm">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                       </button>
                     ) : (
-                      <span className="text-[9px] font-black text-[var(--text-muted)] uppercase tracking-tighter">Veri Bekleniyor</span>
+                      <span className="text-[9px] font-black text-[var(--text-2)] uppercase tracking-tighter">Veri Bekleniyor</span>
                     )}
                   </td>
                 </tr>

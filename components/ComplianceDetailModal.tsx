@@ -50,7 +50,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
               {status.label}
             </span>
             <div>
-              <h3 className="font-bold text-lg" style={{ color: 'var(--text-1)' }}>{row.gilKodu}</h3>
+              <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-1)' }}>{row.gilKodu}</h3>
               <p className="text-sm" style={{ color: 'var(--text-3)' }}>{row.gilAdi}</p>
             </div>
           </div>
@@ -66,7 +66,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
 
           {/* İşlem Bilgileri */}
           <section>
-            <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
               İşlem Bilgileri
             </h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -98,7 +98,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
 
           {/* Eşleşme & Güven */}
           <section>
-            <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
               Eşleşme Bilgileri
             </h4>
             <div className="grid grid-cols-3 gap-3">
@@ -132,7 +132,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* Puan Karşılaştırması */}
           {kural && kural.islem_puani > 0 && (
             <section>
-              <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
                 Puan Karşılaştırması
               </h4>
               {(() => {
@@ -168,7 +168,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* İhlaller */}
           {result.ihlaller.length > 0 && (
             <section>
-              <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
                 İhlaller ({result.ihlaller.length})
               </h4>
               <div className="space-y-2">
@@ -277,7 +277,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* Bölüm Başlığı (Miras) */}
           {kural?.section_header && (
             <section>
-              <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
                 Bölüm Başlığı Kuralı
               </h4>
               <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl px-4 py-3">
@@ -289,7 +289,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* Mevzuat Açıklaması */}
           {kural?.aciklama_raw && (
             <section>
-              <h4 className="text-xs font-bold uppercase tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
                 Mevzuat Açıklaması (Ham Metin)
               </h4>
               <div className="rounded-xl px-4 py-3" style={{ background: 'var(--surface-2)' }}>

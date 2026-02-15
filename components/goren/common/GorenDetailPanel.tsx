@@ -223,10 +223,10 @@ export const GorenDetailPanel: React.FC<GorenDetailPanelProps> = ({
                 <table className="w-full">
                   <thead>
                     <tr className="bg-[var(--surface-2)] sticky top-0 backdrop-blur-xl">
-                      <th className="px-4 py-2 text-left text-[10px] font-bold text-[var(--text-muted)] uppercase">
+                      <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                         Koşul
                       </th>
-                      <th className="px-4 py-2 text-right text-[10px] font-bold text-[var(--text-muted)] uppercase">
+                      <th className="px-5 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                         Puan
                       </th>
                     </tr>
@@ -241,16 +241,16 @@ export const GorenDetailPanel: React.FC<GorenDetailPanelProps> = ({
                             isMatched ? 'bg-indigo-500/10' : ''
                           }`}
                         >
-                          <td className="px-4 py-2">
-                            <span className={`text-sm ${isMatched ? 'text-indigo-400 font-bold' : 'text-[var(--text-2)]'}`}>
+                          <td className="px-5 py-3">
+                            <span className={`text-[13px] ${isMatched ? 'text-indigo-400 font-black text-[var(--text-1)]' : 'font-semibold text-[var(--text-1)]'}`}>
                               {rule.condition}
                             </span>
                             {isMatched && (
                               <span className="ml-2 text-[10px] text-indigo-400">← Aktif</span>
                             )}
                           </td>
-                          <td className="px-4 py-2 text-right">
-                            <span className={`text-sm font-bold ${
+                          <td className="px-5 py-3 text-right">
+                            <span className={`text-[13px] font-semibold text-[var(--text-1)] ${
                               rule.points >= definition.maxPoints * 0.7
                                 ? 'text-emerald-400'
                                 : rule.points >= definition.maxPoints * 0.4

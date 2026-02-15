@@ -8,6 +8,7 @@ import {
   SessionActionStats
 } from '../types';
 import { MONTHS, YEARS } from '../constants';
+import { toTitleCaseTR } from '../utils/formatters';
 import { GlassCard } from './ui';
 
 interface PastScheduleChangesProps {
@@ -355,8 +356,8 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
         <div className="relative z-10 grid grid-cols-1 xl:grid-cols-12 gap-8 items-center">
           <div className="xl:col-span-4 space-y-6">
             <div>
-              <h2 className="text-3xl font-black tracking-tighter uppercase leading-tight" style={{ color: 'var(--text-1)' }}>CETVEL KIYASLAMA MERKEZİ</h2>
-              <p className="text-[10px] font-black uppercase tracking-widest mt-1" style={{ color: 'var(--text-3)' }}>Sürümler Arası Net Kapasite Değişimi</p>
+              <h2 className="text-sm font-semibold text-[var(--text-1)] uppercase">CETVEL KIYASLAMA MERKEZİ</h2>
+              <p className="text-[10px] mt-1 text-[var(--text-muted)] uppercase">Sürümler Arası Net Kapasite Değişimi</p>
             </div>
             <div className="flex gap-2">
               <select value={selectedMonth} onChange={(e) => setSelectedMonth(e.target.value)} className="flex-1 border rounded-2xl px-4 py-3.5 font-black text-xs outline-none cursor-pointer uppercase transition-colors hover:border-indigo-200" style={{ background: 'var(--input-bg)', borderColor: 'var(--input-border)', color: 'var(--input-text)' }}>
@@ -418,7 +419,7 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
              <div className="w-20 h-20 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin absolute top-0 left-0 shadow-lg shadow-indigo-200"></div>
            </div>
            <div className="text-center space-y-2">
-             <p className="font-black text-xl uppercase tracking-tight italic" style={{ color: 'var(--text-1)' }}>Dosya Analiz Ediliyor...</p>
+             <p className="text-sm font-semibold" style={{ color: 'var(--text-1)' }}>Dosya Analiz Ediliyor...</p>
              <p className="font-bold text-sm" style={{ color: 'var(--text-3)' }}>Hekim bazlı kapasite ve aksiyon verileri işleniyor.</p>
            </div>
         </GlassCard>
@@ -432,7 +433,7 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                 <div className="text-center md:text-left">
                   <p className="font-black text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: 'var(--text-3)' }}>BAŞLANGIÇ KAPASİTESİ</p>
                   <h3 className="text-5xl font-black">{comparison.totalBaseCap.toLocaleString('tr-TR')}</h3>
-                  <p className="text-xs font-bold mt-2 italic" style={{ color: 'var(--text-muted)' }}>{baselineLabel}</p>
+                  <p className="text-xs font-bold mt-2 italic" style={{ color: 'var(--text-2)' }}>{baselineLabel}</p>
                 </div>
                 <div className="flex items-center justify-center">
                    <div className={`px-10 py-6 rounded-[32px] border-2 text-center min-w-[220px] transition-all hover:scale-105 ${ (comparison.totalUpdCap - comparison.totalBaseCap) >= 0 ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' : 'bg-rose-500/10 border-rose-500/30 text-rose-400 shadow-rose-900/20 shadow-xl'}`}>
@@ -443,14 +444,14 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                 <div className="text-center md:text-right">
                   <p className="text-rose-400 font-black text-[10px] uppercase tracking-[0.3em] mb-4">GÜNCEL KAPASİTE</p>
                   <h3 className="text-5xl font-black">{comparison.totalUpdCap.toLocaleString('tr-TR')}</h3>
-                  <p className="text-xs font-bold mt-2 italic" style={{ color: 'var(--text-muted)' }}>{updatedLabel}</p>
+                  <p className="text-xs font-bold mt-2 italic" style={{ color: 'var(--text-2)' }}>{updatedLabel}</p>
                 </div>
              </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
              <GlassCard isDark={isDark} hover={false} padding="p-10">
-                <h3 className="text-lg font-black uppercase mb-8 flex items-center gap-3" style={{ color: 'var(--text-1)' }}>
+                <h3 className="text-[15px] font-semibold text-[var(--text-1)] mb-8 flex items-center gap-3">
                   <div className="w-2.5 h-6 bg-indigo-600 rounded-full"></div>
                   En Çok Etkilenen Branşlar
                 </h3>
@@ -460,7 +461,7 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                        <span className="w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs" style={{ background: 'var(--surface-3)', color: 'var(--text-3)' }}>{idx+1}</span>
                        <div className="flex-1">
                           <div className="flex justify-between mb-2">
-                             <span className="text-[11px] font-black uppercase" style={{ color: 'var(--text-1)' }}>{br.name}</span>
+                             <span className="text-[11px] font-black uppercase" style={{ color: 'var(--text-1)' }}>{toTitleCaseTR(br.name)}</span>
                              <span className={`text-[11px] font-black ${br.delta > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                                 {br.delta > 0 ? '+' : ''}{br.delta} (%{br.share.toFixed(1)})
                              </span>
@@ -475,7 +476,7 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
              </GlassCard>
 
              <GlassCard isDark={isDark} hover={false} padding="p-10" className="relative">
-                <h3 className="text-lg font-black uppercase mb-8 flex items-center gap-3" style={{ color: 'var(--text-1)' }}>
+                <h3 className="text-[15px] font-semibold text-[var(--text-1)] mb-8 flex items-center gap-3">
                   <div className="w-2.5 h-6 bg-rose-600 rounded-full"></div>
                   Kapasite Değişim Driverları
                 </h3>
@@ -487,12 +488,12 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                           <span className="w-10 h-10 rounded-2xl bg-white shadow-sm flex items-center justify-center font-black text-xs" style={{ color: 'var(--text-3)' }}>{idx+1}</span>
                           <div className="flex-1">
                             <div className="flex justify-between mb-1">
-                                <span className="text-[12px] font-black uppercase" style={{ color: 'var(--text-1)' }}>{res.physician_name_display}</span>
+                                <span className="text-[12px] font-black uppercase" style={{ color: 'var(--text-1)' }}>{toTitleCaseTR(res.physician_name_display)}</span>
                                 <span className={`text-[11px] font-black ${res.capacity_delta > 0 ? 'text-emerald-600' : 'text-rose-600'}`}>
                                   {res.capacity_delta > 0 ? '+' : ''}{res.capacity_delta}
                                 </span>
                             </div>
-                            <p className="text-[9px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>{res.branch_display}</p>
+                            <p className="text-[9px] font-bold uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>{toTitleCaseTR(res.branch_display)}</p>
                             <div className="mt-3 flex flex-wrap gap-2">
                                 <span className="text-[8px] px-2 py-1 rounded text-white font-black uppercase shadow-sm" style={{ background: 'var(--bg-app)' }}>{res.change_type}</span>
                                 {res.has_action_change && (
@@ -511,20 +512,20 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
           <GlassCard isDark={isDark} variant="elevated" hover={false} padding="p-0">
             <div className="p-10 border-b flex justify-between items-center" style={{ borderColor: 'var(--border-2)', background: 'var(--surface-3)' }}>
                <div>
-                  <h4 className="text-xl font-black uppercase italic" style={{ color: 'var(--text-1)' }}>Hekim Bazlı Değişim Detayları</h4>
-                  <p className="text-[10px] font-black uppercase tracking-widest mt-2" style={{ color: 'var(--text-3)' }}>Toplam {comparison.phys_compare.length} hekimde anlamlı değişim bulundu</p>
+                  <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hekim Bazlı Değişim Detayları</h4>
+                  <p className="text-[10px] mt-1 text-[var(--text-muted)] uppercase">Toplam {comparison.phys_compare.length} hekimde anlamlı değişim bulundu</p>
                </div>
             </div>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto relative z-10">
                <table className="w-full text-left">
                  <thead style={{ background: 'var(--surface-3)' }}>
                    <tr>
-                     <th className="px-8 py-5 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>Hekim & Branş</th>
-                     <th className="px-8 py-5 text-[11px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-3)' }}>Eski Kap</th>
-                     <th className="px-8 py-5 text-[11px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-3)' }}>Yeni Kap</th>
-                     <th className="px-8 py-5 text-[11px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-3)' }}>Fark</th>
-                     <th className="px-8 py-5 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>Aksiyon Farkları (Gün)</th>
-                     <th className="px-8 py-5"></th>
+                     <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Hekim & Branş</th>
+                     <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center text-[var(--text-2)] border-b border-[var(--table-separator)]">Eski Kap</th>
+                     <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center text-[var(--text-2)] border-b border-[var(--table-separator)]">Yeni Kap</th>
+                     <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center text-[var(--text-2)] border-b border-[var(--table-separator)]">Fark</th>
+                     <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Aksiyon Farkları (Gün)</th>
+                     <th className="px-5 py-3 border-b border-[var(--table-separator)]"></th>
                    </tr>
                  </thead>
                  <tbody className="divide-y" style={{ '--tw-divide-color': 'var(--border-2)' } as React.CSSProperties}>
@@ -534,27 +535,27 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                          onMouseEnter={e => { if (expandedDoc !== p.physician_id) e.currentTarget.style.background = 'var(--table-row-hover)'; }}
                          onMouseLeave={e => { if (expandedDoc !== p.physician_id) e.currentTarget.style.background = ''; }}
                          onClick={() => setExpandedDoc(expandedDoc === p.physician_id ? null : p.physician_id)}>
-                         <td className="px-8 py-6">
-                            <p className="font-black uppercase text-xs" style={{ color: 'var(--text-1)' }}>{p.physician_name_display}</p>
-                            <p className="text-[10px] font-bold uppercase tracking-tighter mt-1" style={{ color: 'var(--text-3)' }}>{p.branch_display}</p>
+                         <td className="px-5 py-3">
+                            <p className="font-semibold text-[13px]" style={{ color: 'var(--text-1)' }}>{toTitleCaseTR(p.physician_name_display)}</p>
+                            <p className="text-[10px] font-semibold uppercase tracking-tighter mt-1" style={{ color: 'var(--text-2)' }}>{toTitleCaseTR(p.branch_display)}</p>
                          </td>
-                         <td className="px-8 py-6 text-center text-xs font-bold" style={{ color: 'var(--text-2)' }}>{p.baseline_capacity}</td>
-                         <td className="px-8 py-6 text-center text-xs font-black" style={{ color: 'var(--text-1)' }}>{p.updated_capacity}</td>
-                         <td className="px-8 py-6 text-center">
+                         <td className="px-5 py-3 text-center text-[13px] font-semibold" style={{ color: 'var(--text-2)' }}>{p.baseline_capacity}</td>
+                         <td className="px-5 py-3 text-center text-[13px] font-semibold" style={{ color: 'var(--text-1)' }}>{p.updated_capacity}</td>
+                         <td className="px-5 py-3 text-center">
                             <span className={`px-3 py-1 rounded-full font-black text-[10px] ${p.capacity_delta >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'}`}>
                               {p.capacity_delta > 0 ? '+' : ''}{p.capacity_delta}
                             </span>
                          </td>
-                         <td className="px-8 py-6">
+                         <td className="px-5 py-3">
                             <div className="flex flex-wrap gap-2">
                                {Object.entries(p.action_deltas).length > 0 ? Object.entries(p.action_deltas).map(([a, d]: [string, any]) => (
                                  <div key={a} className={`text-[9px] font-black px-2 py-1 rounded-md border ${d > 0 ? 'bg-emerald-50 text-emerald-600 border-emerald-100' : 'bg-rose-50 text-rose-600 border-rose-100'}`}>
                                     {a}: {d > 0 ? '+' : ''}{d}
                                  </div>
-                               )) : <span className="text-[9px] font-bold italic" style={{ color: 'var(--text-2)' }}>Değişim Yok</span>}
+                               )) : <span className="text-[9px] font-semibold italic" style={{ color: 'var(--text-2)' }}>Değişim Yok</span>}
                             </div>
                          </td>
-                         <td className="px-8 py-6 text-right">
+                         <td className="px-5 py-3 text-right">
                            <div className={`p-2 rounded-full transition-transform ${expandedDoc === p.physician_id ? 'rotate-180' : ''}`} style={{ background: 'var(--surface-3)' }}>
                              <svg className="w-4 h-4" style={{ color: 'var(--text-3)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"/></svg>
                            </div>
@@ -565,7 +566,7 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                            <td colSpan={6} className="px-12 py-10">
                               <div className="bg-white rounded-[32px] p-8 shadow-inner border" style={{ borderColor: 'var(--border-2)' }}>
                                  <div className="flex justify-between items-center mb-8 border-b pb-4">
-                                   <h5 className="text-sm font-black uppercase" style={{ color: 'var(--text-1)' }}>Detaylı Denetim İzi</h5>
+                                   <h5 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Detaylı Denetim İzi</h5>
                                    <span className="text-[9px] font-black px-3 py-1 rounded text-white uppercase" style={{ background: 'var(--bg-app)' }}>{p.change_type}</span>
                                  </div>
                                  <div className="grid grid-cols-1 xl:grid-cols-2 gap-10">
@@ -573,16 +574,16 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                                        <p className="text-[10px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>{baselineLabel} ({p.baseline_raw?.rawRows?.length || 0} Satır)</p>
                                        <div className="max-h-[300px] overflow-y-auto custom-scrollbar border rounded-2xl">
                                           <table className="w-full text-[10px]">
-                                             <thead className="sticky top-0" style={{ background: 'var(--surface-3)' }}><tr><th className="p-3 text-left">Tarih</th><th className="p-3 text-left">Saat</th><th className="p-3 text-left">Aksiyon</th><th className="p-3 text-center">Kap.</th></tr></thead>
+                                             <thead className="sticky top-0" style={{ background: 'var(--surface-3)' }}><tr><th className="p-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Tarih</th><th className="p-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Saat</th><th className="p-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Aksiyon</th><th className="p-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Kap.</th></tr></thead>
                                              <tbody className="divide-y" style={{ '--tw-divide-color': 'var(--border-2)' } as React.CSSProperties}>
                                                {p.baseline_raw?.rawRows?.map((r: any, idx: number) => (
                                                  <tr key={idx}
                                                    onMouseEnter={e => { e.currentTarget.style.background = 'var(--table-row-hover)'; }}
                                                    onMouseLeave={e => { e.currentTarget.style.background = ''; }}>
-                                                    <td className="p-3 font-bold" style={{ color: 'var(--text-1)' }}>{r.startDate}</td>
-                                                    <td className="p-3" style={{ color: 'var(--text-3)' }}>{r.startTime}</td>
-                                                    <td className="p-3 uppercase font-bold" style={{ color: 'var(--text-1)' }}>{r.action}</td>
-                                                    <td className="p-3 text-center font-black text-indigo-600">{r.capacity}</td>
+                                                    <td className="p-3 text-[13px] font-semibold" style={{ color: 'var(--text-1)' }}>{r.startDate}</td>
+                                                    <td className="p-3 text-[13px] font-semibold" style={{ color: 'var(--text-2)' }}>{r.startTime}</td>
+                                                    <td className="p-3 text-[13px] uppercase font-semibold" style={{ color: 'var(--text-1)' }}>{r.action}</td>
+                                                    <td className="p-3 text-[13px] text-center font-semibold text-indigo-600">{r.capacity}</td>
                                                  </tr>
                                                ))}
                                              </tbody>
@@ -593,16 +594,16 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
                                        <p className="text-[10px] font-black text-rose-400 uppercase tracking-widest">{updatedLabel} ({p.updated_raw?.rawRows?.length || 0} Satır)</p>
                                        <div className="max-h-[300px] overflow-y-auto custom-scrollbar border rounded-2xl">
                                           <table className="w-full text-[10px]">
-                                             <thead className="bg-rose-50/50 sticky top-0"><tr><th className="p-3 text-left">Tarih</th><th className="p-3 text-left">Saat</th><th className="p-3 text-left">Aksiyon</th><th className="p-3 text-center">Kap.</th></tr></thead>
+                                             <thead className="bg-rose-50/50 sticky top-0"><tr><th className="p-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Tarih</th><th className="p-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Saat</th><th className="p-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Aksiyon</th><th className="p-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Kap.</th></tr></thead>
                                              <tbody className="divide-y" style={{ '--tw-divide-color': 'var(--border-2)' } as React.CSSProperties}>
                                                {p.updated_raw?.rawRows?.map((r: any, idx: number) => (
                                                  <tr key={idx}
                                                    onMouseEnter={e => { e.currentTarget.style.background = 'var(--table-row-hover)'; }}
                                                    onMouseLeave={e => { e.currentTarget.style.background = ''; }}>
-                                                    <td className="p-3 font-bold" style={{ color: 'var(--text-1)' }}>{r.startDate}</td>
-                                                    <td className="p-3" style={{ color: 'var(--text-3)' }}>{r.startTime}</td>
-                                                    <td className="p-3 uppercase font-bold" style={{ color: 'var(--text-1)' }}>{r.action}</td>
-                                                    <td className="p-3 text-center font-black text-indigo-600">{r.capacity}</td>
+                                                    <td className="p-3 text-[13px] font-semibold" style={{ color: 'var(--text-1)' }}>{r.startDate}</td>
+                                                    <td className="p-3 text-[13px] font-semibold" style={{ color: 'var(--text-2)' }}>{r.startTime}</td>
+                                                    <td className="p-3 text-[13px] uppercase font-semibold" style={{ color: 'var(--text-1)' }}>{r.action}</td>
+                                                    <td className="p-3 text-[13px] text-center font-semibold text-indigo-600">{r.capacity}</td>
                                                  </tr>
                                                ))}
                                              </tbody>
@@ -629,7 +630,7 @@ const PastScheduleChanges: React.FC<PastScheduleChangesProps> = ({ versions, set
              <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
            </div>
            <div>
-             <h4 className="text-2xl font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>KIYASLANACAK VERİ BULUNAMADI</h4>
+             <h4 className="text-[15px] font-semibold text-[var(--text-3)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Kıyaslanacak Veri Bulunamadı</h4>
              <p className="font-medium max-w-md mx-auto mt-2 italic" style={{ color: 'var(--text-3)' }}>Lütfen sağ taraftaki butondan "Sürüm 1" ve "Sürüm 2" olarak iki farklı cetvel yükleyiniz.</p>
            </div>
         </GlassCard>

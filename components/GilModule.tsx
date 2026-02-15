@@ -171,7 +171,7 @@ const GilModule: React.FC<GilModuleProps> = ({ canUpload = false, theme = 'dark'
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>GİL</h1>
+              <h1 className="text-sm font-semibold text-[var(--text-1)]">GİL</h1>
               <p className="text-sm" style={{ color: 'var(--text-3)' }}>Veriler yükleniyor...</p>
             </div>
           </div>
@@ -194,7 +194,7 @@ const GilModule: React.FC<GilModuleProps> = ({ canUpload = false, theme = 'dark'
             </svg>
           </div>
           <div>
-            <h1 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>GİL</h1>
+            <h1 className="text-sm font-semibold text-[var(--text-1)]">GİL</h1>
             <p className="text-sm" style={{ color: 'var(--text-3)' }}>Genel Tıbbi İşlemler Listesi</p>
           </div>
         </div>
@@ -215,7 +215,7 @@ const GilModule: React.FC<GilModuleProps> = ({ canUpload = false, theme = 'dark'
                     </svg>
                   )}
                 </div>
-                <h3 className="text-lg font-semibold group-hover:text-lime-300 transition-colors mb-1" style={{ color: 'var(--text-1)' }}>
+                <h3 className="text-[15px] font-semibold group-hover:text-lime-300 transition-colors mb-1" style={{ color: 'var(--text-1)' }}>
                   {loading ? 'Dosya İşleniyor...' : 'GİL Excel Dosyasını Yükleyin'}
                 </h3>
                 <p className="text-sm text-center max-w-md" style={{ color: 'var(--text-3)' }}>
@@ -241,7 +241,7 @@ const GilModule: React.FC<GilModuleProps> = ({ canUpload = false, theme = 'dark'
                 </svg>
               </div>
               <div>
-                <h3 className="text-sm font-bold" style={{ color: 'var(--text-1)' }}>GENEL TIBBİ İŞLEMLER LİSTESİ</h3>
+                <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>GENEL TIBBİ İŞLEMLER LİSTESİ</h3>
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{data.fileName}</p>
               </div>
             </div>
@@ -263,13 +263,13 @@ const GilModule: React.FC<GilModuleProps> = ({ canUpload = false, theme = 'dark'
 
           {/* Tablo */}
           <GlassCard isDark={isDark} hover={false} padding="p-0">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto relative z-10">
               <table className="w-full border-collapse">
                 <thead className="sticky top-0 z-10">
                   <tr className="backdrop-blur-xl" style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--table-separator)' }}>
-                    <th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-12" style={{ color: 'var(--text-2)', borderRight: '1px solid var(--table-separator)' }}>#</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-12" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>
                     {data.headers.map((header, i) => (
-                      <th key={i} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap" style={{ color: 'var(--text-2)', borderRight: '1px solid var(--table-separator)' }}>
+                      <th key={i} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap" style={{ borderRight: '1px solid var(--table-separator)' }}>
                         {header}
                       </th>
                     ))}
@@ -280,9 +280,9 @@ const GilModule: React.FC<GilModuleProps> = ({ canUpload = false, theme = 'dark'
                     const isHeaderRow = String(row[0] || '').trim() === '' && String(row[3] || '').trim() === '';
                     return (
                       <tr key={rowIdx} className={isHeaderRow ? '' : 'transition-colors'} style={{ ...(isHeaderRow ? { background: 'var(--surface-2)' } : {}), minHeight: '44px' }} onMouseEnter={e => { if (!isHeaderRow) e.currentTarget.style.background = 'var(--surface-hover)'; }} onMouseLeave={e => { if (!isHeaderRow) e.currentTarget.style.background = ''; }}>
-                        <td className="px-4 py-2.5 text-xs font-mono" style={{ color: 'var(--text-muted)', borderRight: '1px solid var(--table-separator)' }}>{rowIdx + 1}</td>
+                        <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] font-mono" style={{ borderRight: '1px solid var(--table-separator)' }}>{rowIdx + 1}</td>
                         {data.headers.map((_, colIdx) => (
-                          <td key={colIdx} className={`px-4 py-2.5 text-xs ${isHeaderRow ? 'font-bold' : ''}`} style={{ borderRight: '1px solid var(--table-separator)', color: isHeaderRow ? 'var(--accent-lime)' : 'var(--text-2)' }}>
+                          <td key={colIdx} className={`px-5 py-3 text-[13px] ${isHeaderRow ? 'font-black text-[var(--accent-lime)]' : 'font-semibold text-[var(--text-1)]'}`} style={{ borderRight: '1px solid var(--table-separator)' }}>
                             {row[colIdx] !== null && row[colIdx] !== undefined ? String(row[colIdx]) : ''}
                           </td>
                         ))}

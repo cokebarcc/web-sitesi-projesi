@@ -52,7 +52,7 @@ const AppendixModal: React.FC<{
       >
         {/* Başlık */}
         <div className="sticky top-0 flex items-center justify-between px-6 py-4 border-b backdrop-blur-xl" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
-          <h3 className="text-lg font-bold" style={{ color: 'var(--text-1)' }}>{appendix.title}</h3>
+          <h3 className="text-[15px] font-semibold flex items-center gap-2" style={{ color: 'var(--text-1)' }}><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>{appendix.title}</h3>
           <button
             onClick={onClose}
             className="p-2 rounded-xl hover:bg-[var(--surface-hover)] transition-colors"
@@ -194,22 +194,22 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
           {/* Başlık */}
           <thead>
             <tr className="bg-[var(--g-accent,#4472C4)] text-white sticky top-0 z-10 backdrop-blur-xl">
-              <th className="px-3 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-12">#</th>
-              <th className="px-4 py-3 text-left text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)]">Gösterge Adı</th>
-              <th className="px-4 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Birim</th>
-              <th className="px-4 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-28">A</th>
-              <th className="px-4 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-28">B</th>
-              <th className="px-4 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Dönem İçi</th>
-              <th className="px-4 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">TR Rol Ort.</th>
-              <th className="px-4 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Fark</th>
-              <th className="px-4 py-3 text-center text-base font-medium border-r border-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Dönem İçi Puan</th>
-              <th className="px-4 py-3 text-center text-base font-medium w-20">Muaf</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-12">#</th>
+              <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)]">Gösterge Adı</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Birim</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28">A</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28">B</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Dönem İçi</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">TR Rol Ort.</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Fark</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Dönem İçi Puan</th>
+              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] w-20">Muaf</th>
             </tr>
           </thead>
           <tbody>
             {data.length === 0 ? (
               <tr>
-                <td colSpan={10} className="px-4 py-12 text-center text-sm text-[var(--text-muted)]">
+                <td colSpan={10} className="px-5 py-12 text-center text-[13px] text-[var(--text-muted)]">
                   <div className="flex flex-col items-center gap-2">
                     <svg className="w-10 h-10 text-[var(--text-muted)]/50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -287,7 +287,7 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
                       } ${isExpanded ? 'bg-indigo-500/10' : ''}`}
                     >
                       {/* Sıra */}
-                      <td className="px-3 py-3 text-center border-r border-[var(--border-1)]">
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
                         <div className="flex items-center justify-center gap-1">
                           <svg
                             className={`w-4 h-4 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
@@ -298,49 +298,49 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
                           >
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                           </svg>
-                          <span className="text-base text-[var(--text-1)]">{row.sira}</span>
+                          <span className="text-[13px] font-semibold text-[var(--text-1)]">{row.sira}</span>
                         </div>
                       </td>
 
                       {/* Gösterge Adı */}
-                      <td className="px-4 py-3 border-r border-[var(--border-1)]">
-                        <span className="text-base text-[var(--text-1)]">{row.gostergeAdi}</span>
+                      <td className="px-5 py-3 border-r border-[var(--border-1)]">
+                        <span className="text-[13px] font-semibold text-[var(--text-1)]">{row.gostergeAdi}</span>
                       </td>
 
                       {/* Birim */}
-                      <td className="px-4 py-3 text-center border-r border-[var(--border-1)] whitespace-nowrap">
-                        <span className="text-base text-[var(--text-1)]">{row.birim || '-'}</span>
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)] whitespace-nowrap">
+                        <span className="text-[13px] font-semibold text-[var(--text-1)]">{row.birim || '-'}</span>
                       </td>
 
                       {/* A */}
-                      <td className="px-4 py-3 text-center border-r border-[var(--border-1)]">
-                        <span className="text-base text-[var(--text-1)]">{formatValue(row.a)}</span>
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
+                        <span className="text-[13px] font-semibold text-[var(--text-1)]">{formatValue(row.a)}</span>
                       </td>
 
                       {/* B */}
-                      <td className="px-4 py-3 text-center border-r border-[var(--border-1)]">
-                        <span className="text-base text-[var(--text-1)]">{formatValue(row.b)}</span>
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
+                        <span className="text-[13px] font-semibold text-[var(--text-1)]">{formatValue(row.b)}</span>
                       </td>
 
                       {/* Dönem İçi */}
-                      <td className="px-4 py-3 text-center border-r border-[var(--border-1)]">
-                        <span className="text-base text-[var(--text-1)]">{formatValue(row.donemIci)}</span>
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
+                        <span className="text-[13px] font-semibold text-[var(--text-1)]">{formatValue(row.donemIci)}</span>
                       </td>
 
                       {/* TR Rol Ortalama */}
-                      <td className="px-4 py-3 text-center border-r border-[var(--border-1)]">
-                        <span className="text-base text-[var(--text-1)]">{formatValue(row.trRolOrtalama)}</span>
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
+                        <span className="text-[13px] font-semibold text-[var(--text-1)]">{formatValue(row.trRolOrtalama)}</span>
                       </td>
 
                       {/* Fark (Dönem İçi - TR Rol Ort.) */}
-                      <td className="px-4 py-3 text-center border-r border-[var(--border-1)]">
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
                         {(() => {
                           const donemIciVal = typeof row.donemIci === 'number' ? row.donemIci : parseFloat(String(row.donemIci));
                           const trRolVal = typeof row.trRolOrtalama === 'number' ? row.trRolOrtalama : parseFloat(String(row.trRolOrtalama));
-                          if (isNaN(donemIciVal) || isNaN(trRolVal)) return <span className="text-base" style={{ color: 'var(--text-muted)' }}>-</span>;
+                          if (isNaN(donemIciVal) || isNaN(trRolVal)) return <span className="text-[13px] font-semibold" style={{ color: 'var(--text-2)' }}>-</span>;
                           const fark = donemIciVal - trRolVal;
                           return (
-                            <span className="text-base text-[var(--text-1)]">
+                            <span className="text-[13px] font-semibold text-[var(--text-1)]">
                               {fark > 0 ? '+' : ''}{fark.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
                             </span>
                           );
@@ -348,12 +348,12 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
                       </td>
 
                       {/* Dönem İçi Puan */}
-                      <td className="px-4 py-3 text-center border-r border-[var(--border-1)]">
+                      <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
                         {getPuanBadge()}
                       </td>
 
                       {/* Muaf */}
-                      <td className="px-4 py-3 text-center">
+                      <td className="px-5 py-3 text-center">
                         {getMuafBadge()}
                       </td>
                     </tr>
@@ -590,15 +590,15 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
           {data.length > 0 && (
             <tfoot>
               <tr className="bg-[var(--g-accent,#4472C4)] text-white font-medium">
-                <td colSpan={8} className="px-4 py-3 text-right border-r border-[var(--g-accent-hover,#3563b5)]">
-                  <span className="text-base">TOPLAM PUAN</span>
+                <td colSpan={8} className="px-5 py-3 text-right border-r border-[var(--g-accent-hover,#3563b5)]">
+                  <span className="text-[13px] font-semibold text-white">TOPLAM PUAN</span>
                 </td>
-                <td className="px-4 py-3 text-center border-r border-[var(--g-accent-hover,#3563b5)]">
-                  <span className="text-lg font-bold">
+                <td className="px-5 py-3 text-center border-r border-[var(--g-accent-hover,#3563b5)]">
+                  <span className="text-lg font-semibold">
                     {Math.round(totalGP)}
                   </span>
                 </td>
-                <td className="px-4 py-3"></td>
+                <td className="px-5 py-3"></td>
               </tr>
             </tfoot>
           )}

@@ -42,7 +42,7 @@ const AISuggestions: React.FC<AISuggestionsProps> = ({ data, hbysData, report, s
   if (data.length === 0 && hbysData.length === 0) {
     return (
       <div className="p-20 rounded-[40px] border-2 border-dashed text-center" style={{ background: 'var(--surface-1)', borderColor: 'var(--border-2)' }}>
-        <h3 className="text-2xl font-black tracking-tight" style={{ color: 'var(--text-1)' }}>AI Stratejik Analiz</h3>
+        <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-1)' }}>AI Stratejik Analiz</h3>
         <p className="mt-2 max-w-sm mx-auto" style={{ color: 'var(--text-muted)' }}>Verimlilik ve kapasite analizi için lütfen Cetvel (Plan) ve HBYS (Gerçekleşen) verilerini yükleyiniz.</p>
       </div>
     );
@@ -56,7 +56,7 @@ const AISuggestions: React.FC<AISuggestionsProps> = ({ data, hbysData, report, s
           <div className="w-16 h-16 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin absolute top-0 left-0"></div>
         </div>
         <div className="text-center">
-          <p className="font-black text-lg uppercase tracking-tighter" style={{ color: 'var(--text-1)' }}>AI Çapraz Veri Analizi Yapılıyor...</p>
+          <p className="text-sm font-semibold" style={{ color: 'var(--text-1)' }}>AI Çapraz Veri Analizi Yapılıyor...</p>
           <p className="text-sm font-medium" style={{ color: 'var(--text-muted)' }}>Ameliyat Verimliliği, Kapasite Boşlukları ve Plan Hataları sorgulanıyor.</p>
         </div>
       </div>
@@ -92,7 +92,7 @@ const AISuggestions: React.FC<AISuggestionsProps> = ({ data, hbysData, report, s
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 relative z-10">
           <GlassCard isDark={isDark} variant="flat" hover={false} padding="p-8" className="lg:col-span-8">
-            <h3 className="text-[10px] font-black uppercase tracking-widest mb-6 border-b pb-4" style={{ color: 'var(--text-3)' }}>Yönetici Özeti ve Kritik Tespitler</h3>
+            <h3 className="text-[10px] font-black tracking-widest mb-6 border-b pb-4" style={{ color: 'var(--text-3)' }}>Yönetici Özeti ve Kritik Tespitler</h3>
             <div className="prose max-w-none prose-p:font-medium prose-p:leading-relaxed" style={{ color: 'var(--text-2)' }}>
               {report ? report.split('\n').map((line, lineIdx) => (
                 <div key={lineIdx} className={`flex gap-3 mb-4 last:mb-0 ${line.includes('!') || line.toLowerCase().includes('kritik') ? 'bg-rose-50/50 p-3 rounded-xl border border-rose-100' : ''}`}>
@@ -106,7 +106,7 @@ const AISuggestions: React.FC<AISuggestionsProps> = ({ data, hbysData, report, s
           </GlassCard>
 
           <div className="lg:col-span-4 space-y-4">
-            <h3 className="text-[10px] font-black uppercase tracking-widest mb-2" style={{ color: 'var(--text-3)' }}>Analiz Kapsamı</h3>
+            <h3 className="text-[10px] font-black tracking-widest mb-2" style={{ color: 'var(--text-3)' }}>Analiz Kapsamı</h3>
             <AnalysisTag label="Verimlilik (80-60-40)" active={true} />
             <AnalysisTag label="Kapasite Boşluk Analizi" active={true} />
             <AnalysisTag label="Plan Dışı Cerrahi Potansiyel" active={true} />
@@ -135,7 +135,7 @@ const AISuggestions: React.FC<AISuggestionsProps> = ({ data, hbysData, report, s
                 </div>
                 <span className="text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: 'var(--text-2)' }}>{sug.category}</span>
               </div>
-              <h4 className="text-xl font-black mb-4 tracking-tight group-hover:text-blue-600 transition-colors" style={{ color: 'var(--text-1)' }}>{sug.title}</h4>
+              <h4 className="text-[15px] font-semibold mb-4 group-hover:text-blue-600 transition-colors" style={{ color: 'var(--text-1)' }}>{sug.title}</h4>
               <GlassCard isDark={isDark} variant="flat" hover={false} padding="p-5">
                  <p className="text-sm leading-relaxed font-bold" style={{ color: 'var(--text-2)' }}>{sug.description}</p>
               </GlassCard>

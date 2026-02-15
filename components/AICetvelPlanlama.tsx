@@ -4,7 +4,7 @@ import * as XLSX from 'xlsx';
 import pptxgen from 'pptxgenjs';
 import { DetailedScheduleData } from '../types';
 import { MONTHS, YEARS, HOSPITALS } from '../constants';
-import { getPeriodKey, normalizeDoctorName } from '../utils/formatters';
+import { getPeriodKey, normalizeDoctorName, toTitleCaseTR } from '../utils/formatters';
 import DataFilterPanel from './common/DataFilterPanel';
 import { GlassCard } from './ui';
 import { KURUM_LISTESI } from './HekimIslemListesiModule';
@@ -759,7 +759,7 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
 
   const SortHeader: React.FC<{ column: string; label: string; className?: string }> = ({ column, label, className = '' }) => (
     <th
-      className={`px-4 py-3.5 text-[11px] font-black uppercase tracking-wider cursor-pointer hover:text-[var(--accent-1)] transition-colors select-none ${className}`}
+      className={`px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] cursor-pointer hover:text-[var(--accent-1)] transition-colors select-none border-b border-[var(--table-separator)] ${className}`}
       onClick={() => handleSort(column)}
     >
       <span className="flex items-center justify-center gap-1.5">
@@ -890,8 +890,8 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-6 !rounded-[20px]">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
           <div>
-            <h3 className="text-xl font-black text-[var(--text-1)] uppercase">
-              Cerrahi Verimlilik Tablosu
+            <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2">
+              <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Cerrahi Verimlilik Tablosu
             </h3>
             <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase">
               Hekim bazlı ameliyat verimliliği - Eşik altı hekimler kırmızı ile vurgulanır
@@ -930,7 +930,7 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
             <p className="text-[var(--text-muted)] text-sm font-medium">Seçilen dönemde ameliyat verisi bulunamadı</p>
           </div>
         ) : (
-          <div className="overflow-x-auto -mx-4">
+          <div className="overflow-x-auto -mx-4 relative z-10">
             <table className="w-full border-collapse border-spacing-0">
               <thead className="sticky top-0 z-10">
                 <tr className="bg-[var(--surface-2)]/80 backdrop-blur-xl border-b border-[var(--table-separator)]">
@@ -941,7 +941,7 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
                   <SortHeader column="performedABC" label="ABC Ameliyat" />
                   <SortHeader column="efficiency" label="Verimlilik" />
                   <SortHeader column="branchAvg" label="Branş Ort." />
-                  <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">
+                  <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
                     <RoleGroupTooltip
                       roleGroup={currentRoleGroup}
                       hospitals={sameGroupHospitals}
@@ -965,23 +965,23 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
                         : idx % 2 === 0 ? 'bg-[var(--table-zebra)] hover:bg-[var(--surface-hover)]' : 'hover:bg-[var(--surface-hover)]'
                     }`}
                   >
-                    <td className="px-4 py-3 text-[13px] font-semibold text-[var(--text-1)] whitespace-nowrap">{doc.doctorName}</td>
-                    <td className="px-4 py-3 text-[12px] font-medium text-[var(--text-muted)] whitespace-nowrap">{doc.branchName}</td>
-                    <td className="px-4 py-3 text-[14px] font-bold text-center text-[var(--text-1)]">{doc.plannedDays}</td>
-                    <td className="px-4 py-3 text-[14px] font-bold text-center text-amber-300">{doc.hedefPlannedDays}</td>
-                    <td className="px-4 py-3 text-[14px] font-bold text-center text-[var(--text-1)]">{doc.performedABC}</td>
-                    <td className={`px-4 py-3 text-[14px] font-black text-center ${
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] whitespace-nowrap">{toTitleCaseTR(doc.doctorName)}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] whitespace-nowrap">{toTitleCaseTR(doc.branchName)}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-[var(--text-1)]">{doc.plannedDays}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-amber-300">{doc.hedefPlannedDays}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-[var(--text-1)]">{doc.performedABC}</td>
+                    <td className={`px-5 py-3 text-[13px] font-semibold text-center ${
                       doc.status === 'low' ? 'text-red-400' : doc.status === 'high' ? 'text-emerald-400' : 'text-[var(--text-1)]'
                     }`}>
                       {formatNum(doc.efficiency)}
                     </td>
-                    <td className="px-4 py-3 text-[13px] font-semibold text-center text-[var(--text-muted)]">
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-[var(--text-2)]">
                       {formatNum(doc.branchAvg)}
                     </td>
-                    <td className="px-4 py-3 text-[13px] font-semibold text-center text-indigo-400">
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-indigo-400">
                       {doc.roleGroupBranchAvg !== null ? formatNum(doc.roleGroupBranchAvg) : '-'}
                     </td>
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-5 py-3 text-center">
                       <span className={`inline-flex items-center justify-center min-w-[70px] px-3 py-1 rounded-lg text-[10px] font-black uppercase tracking-wide ${
                         doc.status === 'low'
                           ? 'bg-red-500/20 text-red-400 border border-red-500/30'
@@ -1007,8 +1007,8 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
         <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-6 !rounded-[20px]">
           <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-4">
             <div>
-              <h3 className="text-xl font-black text-[var(--text-1)] uppercase">
-                Cetvel Değişiklik Önerileri
+              <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2">
+                <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Cetvel Değişiklik Önerileri
               </h3>
               <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase">
                 Verimlilik eşiği altındaki hekimler - Ameliyat günlerinin azaltılması önerilir
@@ -1026,18 +1026,18 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
             </div>
           </div>
 
-          <div className="overflow-x-auto -mx-4">
+          <div className="overflow-x-auto -mx-4 relative z-10">
             <table className="w-full border-collapse border-spacing-0">
               <thead className="sticky top-0 z-10">
                 <tr className="bg-[var(--surface-2)]/80 backdrop-blur-xl border-b border-[var(--table-separator)]">
-                  <th className="px-4 py-3.5 text-left text-[11px] font-black uppercase tracking-wider">Hekim</th>
-                  <th className="px-4 py-3.5 text-left text-[11px] font-black uppercase tracking-wider">Branş</th>
-                  <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">Mevcut Gün {hedefMonth}</th>
-                  <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">Önerilen Gün</th>
-                  <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">Azaltım</th>
-                  <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">Verimlilik</th>
-                  <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">Hedef Ort.</th>
-                  <th className="px-4 py-3.5 text-center text-[11px] font-black uppercase tracking-wider">Kapasite Kazanımı</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Hekim</th>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Branş</th>
+                  <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Mevcut Gün {hedefMonth}</th>
+                  <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Önerilen Gün</th>
+                  <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Azaltım</th>
+                  <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Verimlilik</th>
+                  <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Hedef Ort.</th>
+                  <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Kapasite Kazanımı</th>
                 </tr>
               </thead>
               <tbody>
@@ -1045,22 +1045,22 @@ const AICetvelPlanlama: React.FC<AICetvelPlanlamaProps> = ({
                   <tr key={idx} className={`transition-colors min-h-[44px] border-b border-[var(--table-separator)] ${
                     idx % 2 === 0 ? 'bg-red-500/[0.12] hover:bg-red-500/[0.18]' : 'bg-amber-500/[0.08] hover:bg-amber-500/[0.14]'
                   }`}>
-                    <td className="px-4 py-3 text-[13px] font-semibold text-[var(--text-1)] whitespace-nowrap">{p.doctorName}</td>
-                    <td className="px-4 py-3 text-[12px] font-medium text-[var(--text-muted)] whitespace-nowrap">{p.branchName}</td>
-                    <td className="px-4 py-3 text-[14px] font-bold text-center text-[var(--text-1)]">{p.currentDays}</td>
-                    <td className="px-4 py-3 text-center">
-                      <span className="inline-flex items-center justify-center min-w-[36px] px-2.5 py-1 rounded-lg text-[14px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] whitespace-nowrap">{toTitleCaseTR(p.doctorName)}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] whitespace-nowrap">{toTitleCaseTR(p.branchName)}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-[var(--text-1)]">{p.currentDays}</td>
+                    <td className="px-5 py-3 text-center">
+                      <span className="inline-flex items-center justify-center min-w-[36px] px-2.5 py-1 rounded-lg text-[13px] font-black bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                         {p.proposedDays}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-5 py-3 text-center">
                       <span className="inline-flex items-center justify-center min-w-[36px] px-2.5 py-1 rounded-lg text-[13px] font-black bg-red-500/15 text-red-400 border border-red-500/25">
                         -{p.reduction}
                       </span>
                     </td>
-                    <td className="px-4 py-3 text-[13px] font-bold text-center text-red-400">{formatNum(p.efficiency)}</td>
-                    <td className="px-4 py-3 text-[13px] font-bold text-center text-indigo-400">{formatNum(p.targetEfficiency)}</td>
-                    <td className="px-4 py-3 text-center">
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-red-400">{formatNum(p.efficiency)}</td>
+                    <td className="px-5 py-3 text-[13px] font-semibold text-center text-indigo-400">{formatNum(p.targetEfficiency)}</td>
+                    <td className="px-5 py-3 text-center">
                       <span className="inline-flex items-center justify-center min-w-[60px] px-3 py-1 rounded-lg text-[13px] font-black bg-amber-500/15 text-amber-400 border border-amber-500/25">
                         +{p.estimatedCapacityGain}
                       </span>
