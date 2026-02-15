@@ -10,6 +10,7 @@ import {
 } from '../types';
 import { MONTHS, YEARS } from '../constants';
 import { saveVersionAsJson, loadAllChangeAnalysisVersions, loadSingleVersionData, saveExcelFileToStorage } from '../src/services/changeAnalysisStorage';
+import { toTitleCaseTR } from '../utils/formatters';
 import { auth } from '../firebase';
 import DataFilterPanel from './common/DataFilterPanel';
 import { GlassCard, GlassSection } from './ui';
@@ -687,42 +688,42 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
           <div className="p-12 rounded-[20px] shadow-[0_8px_32px_rgba(0,0,0,0.12)] backdrop-blur-xl flex flex-col md:flex-row justify-between items-center gap-10 relative overflow-hidden" style={{ backgroundColor: 'var(--surface-1)', color: 'var(--text-1)', border: '1px solid var(--border-1)' }}>
             <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full -mr-48 -mt-48 blur-3xl"></div>
             <div className="text-center md:text-left relative z-10">
-              <p className="font-black text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: 'var(--text-muted)' }}>BAŞLANGIÇ TOPLAMI ({baselineLabel})</p>
-              <h3 className="text-5xl font-black tracking-tighter" style={{ color: 'var(--text-1)' }}>{Number(comparison.totalBaseCap).toLocaleString('tr-TR')}</h3>
+              <p className="text-[13px] font-semibold mb-4 text-[var(--text-2)]">Başlangıç Toplamı</p>
+              <h3 className="text-4xl font-black tracking-tight text-[var(--text-1)]">{Number(comparison.totalBaseCap).toLocaleString('tr-TR')}</h3>
             </div>
             <div className="text-center relative z-10">
               {/* Fix: Ensured number type for subtraction using Number() for robustness. */}
               <div className={`px-10 py-6 rounded-[20px] border-2 ${(Number(comparison.totalUpdCap) - Number(comparison.totalBaseCap)) >= 0 ? 'bg-emerald-500/10 border-emerald-500/30 status-success' : 'bg-rose-500/10 border-rose-500/30 status-danger'}`}>
-                <p className="font-black text-[10px] uppercase tracking-widest mb-1" style={{ color: 'var(--text-3)' }}>NET FARK</p>
-                <h3 className="text-5xl font-black tracking-tighter" style={{ color: 'inherit' }}>
+                <p className="text-[13px] font-semibold mb-1 text-[var(--text-2)]">Net Fark</p>
+                <h3 className="text-4xl font-black tracking-tight" style={{ color: 'inherit' }}>
                   {(Number(comparison.totalUpdCap) - Number(comparison.totalBaseCap)) > 0 ? '+' : ''}{(Number(comparison.totalUpdCap) - Number(comparison.totalBaseCap)).toLocaleString('tr-TR')}
                 </h3>
               </div>
             </div>
             <div className="text-center md:text-right relative z-10">
-              <p className="font-black text-[10px] uppercase tracking-[0.3em] mb-4" style={{ color: 'var(--text-muted)' }}>GÜNCEL TOPLAM ({updatedLabel})</p>
-              <h3 className="text-5xl font-black tracking-tighter" style={{ color: 'var(--text-1)' }}>{Number(comparison.totalUpdCap).toLocaleString('tr-TR')}</h3>
+              <p className="text-[13px] font-semibold mb-4 text-[var(--text-2)]">Güncel Toplam</p>
+              <h3 className="text-4xl font-black tracking-tight text-[var(--text-1)]">{Number(comparison.totalUpdCap).toLocaleString('tr-TR')}</h3>
             </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             <GlassCard isDark={isDark} hover={false} padding="p-6" className="flex flex-col">
-              <div className="flex items-center justify-between mb-6 px-2">
-                <h3 className="text-sm font-black text-[var(--text-1)] uppercase tracking-tighter flex items-center gap-2">
+              <div className="relative z-10 flex items-center justify-between mb-6 px-2">
+                <h3 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2">
                   <div className="w-1.5 h-4 bg-indigo-500 rounded-full"></div>
-                  BRANŞ BAZLI KAPASİTE DEĞİŞİMİ
+                  Branş Bazlı Kapasite Değişimi
                 </h3>
                 <span className="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">TOP 5</span>
               </div>
-              <div className="space-y-2.5">
+              <div className="relative z-10 space-y-2.5">
                 {comparison.topBranchChanges.map((br: any, idx: number) => (
                   <div key={br.name} className="bg-[var(--surface-2)] border border-[var(--border-1)] rounded-2xl p-3.5 flex flex-col gap-2 hover:bg-[var(--surface-hover)] transition-all group">
                     <div className="flex items-center gap-4">
-                      <div className="w-7 h-7 rounded-lg flex items-center justify-center text-[10px] font-black shrink-0" style={{ backgroundColor: 'var(--surface-3)', color: 'var(--text-1)' }}>{idx + 1}</div>
-                      <div className="flex-1 min-w-0"><p className="text-[11px] font-bold uppercase text-[var(--text-1)] leading-tight break-words">{br.name}</p></div>
+                      <div className="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-black shrink-0" style={{ backgroundColor: 'var(--surface-3)', color: 'var(--text-1)' }}>{idx + 1}</div>
+                      <div className="flex-1 min-w-0"><p className="text-sm font-semibold text-[var(--text-1)] leading-tight break-words">{toTitleCaseTR(br.name)}</p></div>
                       <div className="text-right shrink-0">
-                        <p className={`text-[12px] font-black leading-none ${br.delta >= 0 ? 'status-success' : 'status-danger'}`}>{br.delta > 0 ? '+' : ''}{br.delta.toLocaleString('tr-TR')}</p>
-                        <p className="text-[10px] font-bold text-[var(--text-muted)] mt-1 uppercase leading-none">{formatPct(br.pct)}</p>
+                        <p className={`text-sm font-black leading-none ${br.delta >= 0 ? 'status-success' : 'status-danger'}`}>{br.delta > 0 ? '+' : ''}{br.delta.toLocaleString('tr-TR')}</p>
+                        <p className="text-[11px] font-bold text-[var(--text-2)] mt-1 uppercase leading-none">{formatPct(br.pct)}</p>
                       </div>
                     </div>
                     <div className="w-full bg-[var(--surface-3)] h-1 rounded-full overflow-hidden">
@@ -734,25 +735,25 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
             </GlassCard>
 
             <GlassCard isDark={isDark} hover={false} padding="p-6" className="flex flex-col">
-              <div className="flex items-center justify-between mb-6 px-2">
-                <h3 className="text-sm font-black text-[var(--text-1)] uppercase tracking-tighter flex items-center gap-2">
+              <div className="relative z-10 flex items-center justify-between mb-6 px-2">
+                <h3 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2">
                   <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
-                  EN BÜYÜK HEKİM DRIVERLARI
+                  En Büyük Hekim Driverları
                 </h3>
                 <span className="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">TOP 5</span>
               </div>
-              <div className="space-y-2.5">
+              <div className="relative z-10 space-y-2.5">
                 {comparison.topDoctorDrivers.map((doc: any, idx: number) => (
                   <div key={idx} className="bg-[var(--surface-2)] border border-[var(--border-1)] rounded-2xl p-3.5 flex flex-col gap-2 hover:bg-[var(--surface-hover)] transition-all group">
                     <div className="flex items-center gap-4">
-                      <div className="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-[10px] font-black shrink-0">{idx + 1}</div>
-                      <div className="flex-1 min-0">
-                        <p className="text-[11px] font-bold uppercase text-[var(--text-1)] leading-tight truncate">{doc.name}</p>
-                        <p className="text-[9px] font-bold text-[var(--text-muted)] uppercase tracking-tighter mt-0.5 truncate">{doc.branch}</p>
+                      <div className="w-7 h-7 rounded-lg bg-rose-600 text-white flex items-center justify-center text-xs font-black shrink-0">{idx + 1}</div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold text-[var(--text-1)] leading-tight truncate">{toTitleCaseTR(doc.name)}</p>
+                        <p className="text-[10px] font-medium text-[var(--text-2)] mt-0.5 truncate">{toTitleCaseTR(doc.branch)}</p>
                       </div>
                       <div className="text-right shrink-0">
-                        <p className="text-[12px] font-black text-rose-400 leading-none">{doc.delta.toLocaleString('tr-TR')}</p>
-                        <p className="text-[10px] font-bold text-rose-400/70 mt-1 uppercase leading-none">{formatPct(doc.pct)}</p>
+                        <p className="text-sm font-black text-rose-500 leading-none">{doc.delta.toLocaleString('tr-TR')}</p>
+                        <p className="text-[11px] font-bold text-rose-500/80 mt-1 uppercase leading-none">{formatPct(doc.pct)}</p>
                       </div>
                     </div>
                     <div className="w-full bg-[var(--surface-3)] h-1 rounded-full overflow-hidden">
@@ -766,22 +767,22 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
 
           <GlassCard isDark={isDark} hover={false} padding="p-0" className="overflow-hidden">
             <div className="p-8 border-b border-[var(--border-1)] flex justify-between items-center bg-[var(--surface-2)]">
-               <h4 className="text-xl font-black text-[var(--text-1)] uppercase italic">Hekim Bazlı Değişim Detayları</h4>
+               <h4 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hekim Bazlı Değişim Detayları</h4>
                <div className="px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest" style={{ backgroundColor: 'var(--surface-3)', color: 'var(--text-1)' }}>{comparison.phys_compare.length} HEKİMDE DEĞİŞİM</div>
             </div>
-            <div className="overflow-x-auto">
+            <div className="relative z-10 overflow-x-auto">
               <table className="w-full text-left">
                 <thead className="sticky top-0 z-10 backdrop-blur-xl bg-[var(--table-header-bg)] border-b border-[var(--border-1)]">
                   <tr>
-                    <th className="px-10 py-4 min-h-[44px] text-[11px] font-black text-[var(--text-2)] uppercase tracking-widest">Hekim & Branş</th>
-                    <th className="px-10 py-4 min-h-[44px] text-[11px] font-black text-[var(--text-2)] uppercase tracking-widest text-center">Eski Kap</th>
-                    <th className="px-10 py-4 min-h-[44px] text-[11px] font-black text-[var(--text-2)] uppercase tracking-widest text-center">Yeni Kap</th>
-                    <th className="px-10 py-4 min-h-[44px] text-[11px] font-black text-[var(--text-2)] uppercase tracking-widest text-center">Fark</th>
-                    <th className="px-10 py-4 min-h-[44px] text-[11px] font-black text-[var(--text-2)] uppercase tracking-widest">Aksiyon Değişimleri (GÜN)</th>
-                    <th className="px-10 py-4 min-h-[44px]"></th>
+                    <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)]">Hekim & Branş</th>
+                    <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center">Eski Kap</th>
+                    <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center">Yeni Kap</th>
+                    <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center">Fark</th>
+                    <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)]">Aksiyon Değişimleri (Gün)</th>
+                    <th className="px-5 py-3 border-b border-[var(--table-separator)]"></th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[var(--table-border)]">
+                <tbody className="divide-y divide-[var(--table-separator)]">
                   {comparison.phys_compare.map((p: any, pIdx: number) => {
                     const sortedDeltas = Object.entries(p.action_deltas).sort((a, b) => Math.abs(Number(b[1])) - Math.abs(Number(a[1])));
                     const displayedDeltas = sortedDeltas.slice(0, 3);
@@ -789,33 +790,33 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
 
                     return (
                       <React.Fragment key={p.id}>
-                        <tr className={`min-h-[44px] hover:bg-[var(--table-row-hover)] cursor-pointer transition-colors group ${expandedDoc === p.id ? 'bg-indigo-500/10' : pIdx % 2 === 1 ? 'bg-[var(--surface-2)]' : ''}`} onClick={() => setExpandedDoc(expandedDoc === p.id ? null : p.id)}>
-                          <td className="px-10 py-6">
-                            <p className="font-black text-[var(--text-1)] uppercase text-xs tracking-tight">{p.name}</p>
-                            <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase mt-1 tracking-tighter">{p.branch}</p>
+                        <tr className={`min-h-[44px] hover:bg-[var(--surface-hover)] cursor-pointer transition-colors group ${expandedDoc === p.id ? 'bg-indigo-500/10' : pIdx % 2 === 1 ? 'bg-[var(--table-zebra)]' : ''}`} onClick={() => setExpandedDoc(expandedDoc === p.id ? null : p.id)}>
+                          <td className="px-5 py-3">
+                            <p className="font-semibold text-sm text-[var(--text-1)]">{toTitleCaseTR(p.name)}</p>
+                            <p className="text-[10px] font-medium text-[var(--text-2)] mt-0.5">{toTitleCaseTR(p.branch)}</p>
                           </td>
-                          <td className="px-10 py-6 text-center text-xs font-bold text-[var(--text-muted)]">{p.baseline_capacity}</td>
-                          <td className="px-10 py-6 text-center text-xs font-black text-[var(--text-1)]">{p.updated_capacity}</td>
-                          <td className="px-10 py-6 text-center">
-                            <span className={`px-4 py-1.5 rounded-full font-black text-[11px] border ${p.capacity_delta >= 0 ? 'bg-emerald-500/20 status-success border-emerald-500/30' : 'bg-rose-500/20 status-danger border-rose-500/30'}`}>
+                          <td className="px-5 py-3 text-center text-sm font-semibold text-[var(--text-2)]">{p.baseline_capacity}</td>
+                          <td className="px-5 py-3 text-center text-sm font-semibold text-[var(--text-1)]">{p.updated_capacity}</td>
+                          <td className="px-5 py-3 text-center">
+                            <span className={`px-4 py-1.5 rounded-full font-black text-sm border ${p.capacity_delta >= 0 ? 'bg-emerald-500/20 status-success border-emerald-500/30' : 'bg-rose-500/20 status-danger border-rose-500/30'}`}>
                               {p.capacity_delta > 0 ? '+' : ''}{p.capacity_delta}
                             </span>
                           </td>
-                          <td className="px-10 py-6">
+                          <td className="px-5 py-3">
                             <div className="flex flex-wrap gap-1.5">
                               {sortedDeltas.length > 0 ? (
                                 <>
                                   {displayedDeltas.map(([act, d]) => (
-                                    <span key={act} className={`text-[9px] font-black px-2 py-0.5 rounded-md border ${Number(d) > 0 ? 'bg-emerald-500/20 status-success border-emerald-500/30' : 'bg-rose-500/20 status-danger border-rose-500/30'}`}>
+                                    <span key={act} className={`text-[11px] font-black px-2 py-0.5 rounded-md border ${Number(d) > 0 ? 'bg-emerald-500/20 status-success border-emerald-500/30' : 'bg-rose-500/20 status-danger border-rose-500/30'}`}>
                                       {act} {Number(d) > 0 ? '+' : ''}{d.toString().replace('.', ',')}
                                     </span>
                                   ))}
-                                  {remainingCount > 0 && <span className="text-[9px] font-black text-[var(--text-muted)] px-1 py-0.5">+{remainingCount} daha...</span>}
+                                  {remainingCount > 0 && <span className="text-[11px] font-bold text-[var(--text-2)] px-1 py-0.5">+{remainingCount} daha...</span>}
                                 </>
-                              ) : <span className="text-[10px] text-[var(--text-muted)] font-bold italic">Aksiyon gün dağılımı değişmedi</span>}
+                              ) : <span className="text-[13px] text-[var(--text-2)] font-semibold italic">Aksiyon gün dağılımı değişmedi</span>}
                             </div>
                           </td>
-                          <td className="px-10 py-6 text-right">
+                          <td className="px-5 py-3 text-right">
                              <div className={`p-2 rounded-full bg-[var(--surface-3)] text-[var(--text-muted)] transition-transform ${expandedDoc === p.id ? 'rotate-180' : ''}`}>
                                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M19 9l-7 7-7-7"/></svg>
                              </div>
@@ -826,7 +827,7 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
                             <td colSpan={6} className="px-12 py-10">
                               <div className="space-y-8">
                                 <div className="bg-[var(--surface-1)] p-8 rounded-[20px] border border-[var(--border-1)]">
-                                  <h5 className="text-[11px] font-black text-[var(--text-1)] uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                                  <h5 className="text-[11px] font-black text-[var(--text-1)] tracking-[0.2em] mb-6 flex items-center gap-2">
                                     <div className="w-1 h-3 bg-indigo-500 rounded-full"></div>
                                     Aksiyon Kıyas Tablosu
                                   </h5>
@@ -863,7 +864,7 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
                                 </div>
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
                                   <div className="p-8 rounded-[20px] shadow-sm" style={{ backgroundColor: 'var(--surface-2)', border: '1px solid var(--border-1)' }}>
-                                    <p className="text-[10px] font-black uppercase mb-4 tracking-widest text-[var(--text-muted)]">BAŞLANGIÇ OTURUMLARI ({baselineLabel})</p>
+                                    <p className="text-[10px] font-black uppercase mb-4 tracking-widest text-[var(--text-muted)]">Başlangıç Oturumları</p>
                                     <div className="max-h-56 overflow-y-auto custom-scrollbar rounded-xl" style={{ border: '1px solid var(--border-1)' }}>
                                       <table className="w-full text-[10px] text-left">
                                         <thead className="sticky top-0 z-10 backdrop-blur-xl bg-[var(--table-header-bg)]"><tr><th className="p-3 text-[var(--text-2)] font-black">TARİH</th><th className="p-3 text-[var(--text-2)] font-black">AKSİYON</th><th className="p-3 text-center text-[var(--text-2)] font-black">KAP</th></tr></thead>
@@ -874,7 +875,7 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
                                     </div>
                                   </div>
                                   <div className="p-8 rounded-[20px] shadow-sm" style={{ backgroundColor: 'var(--surface-2)', border: '1px solid var(--border-1)' }}>
-                                    <p className="text-[10px] font-black status-danger uppercase mb-4 tracking-widest">GÜNCEL OTURUMLAR ({updatedLabel})</p>
+                                    <p className="text-[10px] font-black status-danger uppercase mb-4 tracking-widest">Güncel Oturumlar</p>
                                     <div className="max-h-56 overflow-y-auto custom-scrollbar rounded-xl" style={{ border: '1px solid var(--border-1)' }}>
                                       <table className="w-full text-[10px] text-left">
                                         <thead className="sticky top-0 z-10 backdrop-blur-xl bg-[var(--table-header-bg)]"><tr><th className="p-3 text-[var(--text-2)] font-black">TARİH</th><th className="p-3 text-[var(--text-2)] font-black">AKSİYON</th><th className="p-3 text-center text-[var(--text-2)] font-black">KAP</th></tr></thead>
@@ -905,7 +906,7 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
              <svg className="w-12 h-12 transition-transform group-hover:scale-110" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
            </div>
            <div>
-             <h4 className="text-2xl font-black text-[var(--text-2)] uppercase tracking-[0.2em]">KIYASLANACAK VERİ BULUNAMADI</h4>
+             <h4 className="text-[15px] font-semibold text-[var(--text-1)]">KIYASLANACAK VERİ BULUNAMADI</h4>
              <p className="text-[var(--text-muted)] font-medium max-w-md mx-auto mt-3 italic">Lütfen önce hastane, yıl ve ay seçip "Yükle" butonuna tıklayın, ardından eski ve yeni sürüm seçin.</p>
            </div>
         </GlassCard>

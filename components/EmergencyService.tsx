@@ -836,7 +836,7 @@ const EmergencyService: React.FC<EmergencyServiceProps> = ({
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold status-success">Yeşil Alan Oranları</h1>
+          <h1 className="text-sm font-semibold text-[var(--text-1)]">Yeşil Alan Oranları</h1>
           <p style={{ color: 'var(--text-3)' }} className="mt-1">Acil servise başvuran hastaların yeşil alan oranları</p>
         </div>
       </div>
@@ -844,7 +844,7 @@ const EmergencyService: React.FC<EmergencyServiceProps> = ({
       {/* Veri Yükleme Bölümü - Sadece yükleme izni varsa göster */}
       {canUpload && (
         <GlassCard isDark={isDark} hover={false} padding="p-6">
-          <h3 style={{ color: 'var(--text-1)' }} className="text-lg font-semibold mb-4">Veri Yükleme</h3>
+          <h3 className="text-base font-semibold text-[var(--text-1)] mb-4 flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Veri Yükleme</h3>
           <div className="flex flex-wrap gap-4 items-end">
             {/* Yükleme için Tarih Picker */}
             <div className="flex flex-col gap-2">
@@ -1024,17 +1024,6 @@ const EmergencyService: React.FC<EmergencyServiceProps> = ({
           </div>
         </div>
 
-        {/* Hastane seçimi uyarısı */}
-        {allowedHospitals.length > 0 && selectedHospitals.length === 0 && (
-          <div className="mt-4 p-3 bg-status-warning border border-status-warning rounded-xl">
-            <p className="text-sm status-warning flex items-center gap-2">
-              <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-              </svg>
-              Veri görüntülemek için en az bir hastane seçmelisiniz
-            </p>
-          </div>
-        )}
       </GlassCard>
 
       {/* No Data Message */}
@@ -1078,19 +1067,12 @@ const EmergencyService: React.FC<EmergencyServiceProps> = ({
           <GlassCard isDark={isDark} hover={false} padding="p-8">
             {/* Header for PNG */}
             <div style={{ borderColor: 'var(--border-2)' }} className="flex items-center justify-between mb-8 pb-4 border-b">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-status-success rounded-xl flex items-center justify-center">
-                  <svg className="w-6 h-6 status-success" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                  </svg>
-                </div>
-                <div>
-                  <h2 style={{ color: 'var(--text-1)' }} className="text-2xl font-bold">Acil Servis Yeşil Alan Oranları</h2>
-                  <p style={{ color: 'var(--text-3)' }}>Şanlıurfa İl Sağlık Müdürlüğü</p>
-                </div>
+              <div>
+                <h2 style={{ color: 'var(--text-1)' }} className="text-base font-semibold flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Acil Servis Yeşil Alan Oranları</h2>
+                <p style={{ color: 'var(--text-3)' }} className="text-xs mt-1">Şanlıurfa İl Sağlık Müdürlüğü</p>
               </div>
               <div className="text-right">
-                <p style={{ color: 'var(--text-1)' }} className="text-xl font-bold">{getDateRangeDisplay()}</p>
+                <p style={{ color: 'var(--text-1)' }} className="text-sm font-semibold">{getDateRangeDisplay()}</p>
               </div>
             </div>
 
@@ -1147,7 +1129,7 @@ const EmergencyService: React.FC<EmergencyServiceProps> = ({
                   Yeşil Alan Oranı Hesaplama Formülü: <span className="status-success">Yeşil Alan Hasta Sayısı / Acil Servise Başvuran Toplam Hasta Sayısı X 100</span>
                 </p>
                 {ilGeneli && hasAllHospitalsAccess && (
-                  <p style={{ color: 'var(--text-muted)' }} className="text-sm mt-2">
+                  <p style={{ color: 'var(--text-2)' }} className="text-sm mt-2">
                     Yeşil Alan Oranı Hesaplama Formülü: <span style={{ color: 'var(--text-1)' }} className="font-semibold">{ilGeneli.greenAreaCount.toLocaleString('tr-TR')} / {ilGeneli.totalCount.toLocaleString('tr-TR')} x 100 = %{ilGeneli.greenAreaRate.toFixed(1)}</span>
                   </p>
                 )}
@@ -1256,17 +1238,6 @@ const EmergencyService: React.FC<EmergencyServiceProps> = ({
             </button>
           </div>
 
-          {/* Hastane seçimi uyarısı */}
-          {allowedHospitals.length > 0 && tableSelectedHospitals.length === 0 && (
-            <div className="mt-2 p-3 bg-status-warning border border-status-warning rounded-xl">
-              <p className="text-sm status-warning flex items-center gap-2">
-                <svg className="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
-                </svg>
-                Tablo verisi görüntülemek için en az bir hastane seçmelisiniz
-              </p>
-            </div>
-          )}
         </div>
 
         {/* Tablo */}
@@ -1393,29 +1364,29 @@ const HospitalCard: React.FC<HospitalCardProps> = ({ data, isIlGeneli, dailyDeta
           </button>
 
           {isExpanded && (
-            <div className="mt-3 -mx-2 overflow-x-auto">
+            <div className="mt-3 -mx-2 overflow-x-auto relative z-10">
               <table className="w-full text-xs">
                 <thead className="sticky top-0 z-10 backdrop-blur-xl">
                   <tr style={{ background: 'var(--surface-3)' }}>
-                    <th style={{ background: 'var(--surface-3)', color: 'var(--text-2)' }} className="sticky left-0 z-20 px-2 py-1.5 text-left text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap">Tarih</th>
-                    <th style={{ color: 'var(--text-2)' }} className="px-2 py-1.5 text-right text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap">Yeşil Alan</th>
-                    <th style={{ color: 'var(--text-2)' }} className="px-2 py-1.5 text-right text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap">Toplam</th>
-                    <th style={{ color: 'var(--text-2)' }} className="px-2 py-1.5 text-right text-[10px] font-semibold uppercase tracking-wider whitespace-nowrap">Oran</th>
+                    <th style={{ background: 'var(--surface-3)' }} className="sticky left-0 z-20 px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap">Tarih</th>
+                    <th className="px-5 py-3 text-right text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap">Yeşil Alan</th>
+                    <th className="px-5 py-3 text-right text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap">Toplam</th>
+                    <th className="px-5 py-3 text-right text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap">Oran</th>
                   </tr>
                 </thead>
                 <tbody>
                   {sortedDetails.map((detail, idx) => (
                     <tr key={detail.date} className="min-h-[44px]" style={{ background: idx % 2 === 0 ? 'var(--table-row-alt-bg)' : 'transparent', borderBottom: '1px solid var(--border-1)' }}>
-                      <td style={{ color: 'var(--text-2)' }} className="sticky left-0 bg-inherit px-2 py-2 font-medium whitespace-nowrap">
+                      <td className="sticky left-0 bg-inherit px-5 py-3 text-[13px] font-black text-[var(--text-1)] whitespace-nowrap">
                         {formatDate(detail.date)}
                       </td>
-                      <td style={{ color: 'var(--text-3)' }} className="px-2 py-2 text-right whitespace-nowrap">
+                      <td className="px-5 py-3 text-[13px] text-right font-semibold text-[var(--text-1)] whitespace-nowrap">
                         {detail.greenAreaCount.toLocaleString('tr-TR')}
                       </td>
-                      <td style={{ color: 'var(--text-3)' }} className="px-2 py-2 text-right whitespace-nowrap">
+                      <td className="px-5 py-3 text-[13px] text-right font-semibold text-[var(--text-1)] whitespace-nowrap">
                         {detail.totalCount.toLocaleString('tr-TR')}
                       </td>
-                      <td className="px-2 py-2 text-right whitespace-nowrap">
+                      <td className="px-5 py-3 text-[13px] text-right whitespace-nowrap">
                         <span className={`inline-block px-1.5 py-0.5 rounded-full text-xs font-medium ${getRateColor(detail.greenAreaRate)}`}>
                           %{detail.greenAreaRate.toFixed(1)}
                         </span>

@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Cell, ComposedChart, Line, LabelList } from 'recharts';
 import { DetailedScheduleData, MuayeneMetrics, ScheduleVersion, ProcessedPhysicianSummary } from '../types';
 import { MONTHS, YEARS } from '../constants';
-import { getPeriodKey, normalizeDoctorName } from '../utils/formatters';
+import { getPeriodKey, normalizeDoctorName, toTitleCaseTR } from '../utils/formatters';
 import DataFilterPanel from './common/DataFilterPanel';
 import EmptyStateCommon from './common/EmptyState';
 import pptxgen from 'pptxgenjs';
@@ -667,7 +667,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-xl font-black text-[var(--text-1)] uppercase">KAPASİTE KULLANIM GRAFİĞİ</h3><p className="text-[10px] font-bold text-[var(--text-muted)] uppercase">Hekim bazında kapasite ve muayene karşılaştırması</p></div>
+          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Kapasite Kullanım Grafiği</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Hekim bazında kapasite ve muayene karşılaştırması</p></div>
           {isPeriodSelected && <LocalFilters value={chartBranchFilter} onChange={setChartBranchFilter} limit={viewLimit} onLimitChange={setViewLimit} currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} branches={availableBranches} />}
         </div>
         {!isPeriodSelected ? <EmptyState /> : <CapacityUsageChart data={paginatedChartData} onClick={handleBarClick} />}
@@ -675,7 +675,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-xl font-black text-[var(--text-1)] uppercase">CERRAHİ VERİMLİLİK GRAFİĞİ</h3><p className="text-[10px] font-bold text-[var(--text-muted)] uppercase">Planlanan ameliyat günleri ve gerçekleşen vaka sayısı</p></div>
+          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Cerrahi Verimlilik Grafiği</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Planlanan ameliyat günleri ve gerçekleşen vaka sayısı</p></div>
           {isPeriodSelected && <LocalFilters value={surgBranchFilter} onChange={setSurgBranchFilter} limit={surgViewLimit} onLimitChange={setSurgViewLimit} currentPage={surgCurrentPage} totalPages={totalSurgPages} onPageChange={setSurgCurrentPage} branches={eligibleSurgicalBranches} />}
         </div>
         {!isPeriodSelected ? <EmptyState /> : <SurgicalEfficiencyChart data={paginatedSurgData} />}
@@ -683,7 +683,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-xl font-black text-[var(--text-1)] uppercase">AMELİYAT BAŞINA DÜŞEN CETVEL SÜRESİ</h3><p className="text-[10px] font-bold text-[var(--text-muted)] uppercase">Vaka başına düşen ortalama cetvel saati</p></div>
+          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Ameliyat Başına Düşen Cetvel Süresi</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Vaka başına düşen ortalama cetvel saati</p></div>
           {isPeriodSelected && <LocalFilters value={hoursBranchFilter} onChange={setHoursBranchFilter} limit={hoursViewLimit} onLimitChange={setHoursViewLimit} currentPage={hoursCurrentPage} totalPages={totalHoursPages} onPageChange={setHoursCurrentPage} branches={availableBranches} />}
         </div>
         {!isPeriodSelected ? <EmptyState /> : <SurgHoursChart data={paginatedHoursData} />}
@@ -691,7 +691,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-xl font-black text-[var(--text-1)] uppercase">AKSİYON GÜN DAĞILIMI</h3><p className="text-[10px] font-bold text-[var(--text-muted)] uppercase">Hastane genelinde aksiyonların toplam gün sayısı (AM/PM yarım gün esaslı)</p></div>
+          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Aksiyon Gün Dağılımı</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Hastane genelinde aksiyonların toplam gün sayısı (AM/PM yarım gün esaslı)</p></div>
           {isPeriodSelected && (
             <div className="flex flex-wrap items-center gap-3 bg-[var(--surface-2)] p-2 rounded-2xl border border-[var(--border-1)]">
               <div className="flex items-center gap-2 px-3"><span className="text-[9px] font-black text-[var(--text-muted)] uppercase">BRANŞ:</span><select value={actionDaysBranchFilter} onChange={(e) => setActionDaysBranchFilter(e.target.value)} className="bg-[var(--surface-2)] border border-[var(--border-1)] text-[var(--text-1)] rounded-xl px-3 py-1.5 text-[10px] font-black outline-none min-w-[140px]"><option value="ALL">Tüm Hastane</option>{availableBranches.map((br:string) => <option key={br} value={br}>{br}</option>)}</select></div>
@@ -761,7 +761,7 @@ export const CapacityUsageChart = ({ data, onClick }: any) => {
   return (
   <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
     <div className="flex items-center justify-between mb-4">
-      <h3 className="text-sm font-black text-[var(--text-1)] uppercase tracking-wide">Kapasite Kullanım Grafiği</h3>
+      <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Kapasite Kullanım Grafiği</h3>
       <div className="flex items-center gap-4">
         <LegendItem color="#818cf8" label="Randevu Kapasitesi" />
         <LegendItem color="#10b981" label="Gerçekleşen (Hedef Üstü)" />
@@ -779,7 +779,7 @@ export const CapacityUsageChart = ({ data, onClick }: any) => {
             if (active && payload && payload.length) {
               const d = payload[0].payload;
               const f = d.capacity > 0 ? (d.totalExam - d.capacity) : null;
-              return <TooltipCard name={d.doctorName} branch={d.branchName} metrics={[{label:'Planlanan', val: d.capacity > 0 ? d.capacity.toLocaleString('tr-TR') : 'Tanımsız', color:'text-indigo-400'}, {label:'Gerçekleşen', val: d.totalExam.toLocaleString('tr-TR'), color:d.status==='UNDER'?'status-danger':'text-emerald-400'}, {label:'Verim', val: d.usageRatePct !== null ? `%${formatMetric(d.usageRatePct)}` : '-', color:'status-info'}]} footerLabel="FARK" footer={f === null ? 'Tanımsız' : (f >= 0 ? `+${f.toLocaleString('tr-TR')}` : f.toLocaleString('tr-TR'))} />;
+              return <TooltipCard name={d.doctorName} branch={d.branchName} metrics={[{label:'Planlanan', val: d.capacity > 0 ? d.capacity.toLocaleString('tr-TR') : 'Tanımsız', color:'text-indigo-600'}, {label:'Gerçekleşen', val: d.totalExam.toLocaleString('tr-TR'), color:d.status==='UNDER'?'status-danger':'text-emerald-600'}, {label:'Verim', val: d.usageRatePct !== null ? `%${formatMetric(d.usageRatePct)}` : '-', color:'status-info'}]} footerLabel="FARK" footer={f === null ? 'Tanımsız' : (f >= 0 ? `+${f.toLocaleString('tr-TR')}` : f.toLocaleString('tr-TR'))} />;
             }
             return null;
           }} />
@@ -797,7 +797,7 @@ export const CapacityUsageChart = ({ data, onClick }: any) => {
 export const SurgicalEfficiencyChart = ({ data }: any) => (
   <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
     <div className="flex items-center justify-between mb-4">
-      <h3 className="text-sm font-black text-[var(--text-1)] uppercase tracking-wide">Cerrahi Verimlilik Grafiği</h3>
+      <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Cerrahi Verimlilik Grafiği</h3>
       <div className="flex items-center gap-4">
         <LegendItem color="#818cf8" label="Planlanan Gün" />
         <LegendItem color="#10b981" label="A+B+C Vaka Sayısı" />
@@ -816,7 +816,7 @@ export const SurgicalEfficiencyChart = ({ data }: any) => (
         <Tooltip cursor={{fill: 'rgba(59, 130, 246, 0.1)'}} content={({ active, payload }) => {
           if (active && payload && payload.length) {
             const d = payload[0].payload;
-            return <TooltipCard name={d.doctorName} branch={d.branchName} metrics={[{label:'Planlanan Gün', val: formatMetric(d.plannedDays), color:'text-indigo-400'}, {label:'A+B+C Vaka', val: formatMetric(d.performedABC), color:'text-emerald-400'}]} footerLabel="Verimlilik" footer={formatMetric(d.efficiencyVal)} footerColor="status-danger" />;
+            return <TooltipCard name={d.doctorName} branch={d.branchName} metrics={[{label:'Planlanan Gün', val: formatMetric(d.plannedDays), color:'text-indigo-600'}, {label:'A+B+C Vaka', val: formatMetric(d.performedABC), color:'text-emerald-600'}]} footerLabel="Verimlilik" footer={formatMetric(d.efficiencyVal)} footerColor="status-danger" />;
           }
           return null;
         }} />
@@ -831,7 +831,7 @@ export const SurgicalEfficiencyChart = ({ data }: any) => (
 export const SurgHoursChart = ({ data }: any) => (
   <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
     <div className="flex items-center justify-between mb-4">
-      <h3 className="text-sm font-black text-[var(--text-1)] uppercase tracking-wide">Cerrahi Süre Grafiği</h3>
+      <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Cerrahi Süre Grafiği</h3>
       <div className="flex items-center gap-4">
         <LegendItem color="#6366f1" label="Ortalama Cerrahi Süresi (Saat/Vaka)" />
       </div>
@@ -844,7 +844,7 @@ export const SurgHoursChart = ({ data }: any) => (
         <Tooltip cursor={{fill: 'rgba(59, 130, 246, 0.1)'}} content={({ active, payload }) => {
           if (active && payload && payload.length) {
             const d = payload[0].payload;
-            return <TooltipCard name={d.doctorName} branch={d.branchName} metrics={[{label:'Cerrahi Süre', val:`${formatMetric(d.totalSurgHours)} Saat`, color:'text-indigo-400'}, {label:'Vaka Sayısı', val:formatMetric(d.surgCaseCount), color:'text-emerald-400'}]} footerLabel="Ortalama" footer={`${formatMetric(d.avgHoursPerCase)} S/V`} />;
+            return <TooltipCard name={d.doctorName} branch={d.branchName} metrics={[{label:'Cerrahi Süre', val:`${formatMetric(d.totalSurgHours)} Saat`, color:'text-indigo-600'}, {label:'Vaka Sayısı', val:formatMetric(d.surgCaseCount), color:'text-emerald-600'}]} footerLabel="Ortalama" footer={`${formatMetric(d.avgHoursPerCase)} S/V`} />;
           }
           return null;
         }} />
@@ -879,7 +879,7 @@ export const ActionDaysChart = ({ data, hasPrevData }: { data: { action: string;
   return (
     <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="text-sm font-black text-[var(--text-1)] uppercase tracking-wide">Aksiyon Gün Dağılımı</h3>
+        <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Aksiyon Gün Dağılımı</h3>
         <div className="flex items-center gap-4">
           {hasPrevData && <>
             <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-red-500 action-days-pulse-legend"></div><span className="text-[9px] font-black text-[var(--text-muted)] uppercase whitespace-nowrap">Önemli Değişim</span></div>
@@ -894,12 +894,12 @@ export const ActionDaysChart = ({ data, hasPrevData }: { data: { action: string;
           <Tooltip cursor={{ fill: 'rgba(59, 130, 246, 0.1)' }} content={({ active, payload }) => {
             if (active && payload && payload.length) {
               const d = payload[0].payload;
-              const metrics: any[] = [{ label: 'Bu Ay', val: `${formatMetric(d.days)} gün`, color: 'text-indigo-400' }];
+              const metrics: any[] = [{ label: 'Bu Ay', val: `${formatMetric(d.days)} gün`, color: 'text-indigo-600' }];
               if (d.prevDays !== null) metrics.push({ label: 'Önceki Ay', val: `${formatMetric(d.prevDays)} gün`, color: 'text-[var(--text-3)]' });
               return <TooltipCard name={d.action} branch="" metrics={metrics}
                 footerLabel={d.delta !== null ? "Değişim" : "Toplam"}
                 footer={d.delta !== null ? `${d.delta > 0 ? '+' : ''}${formatMetric(d.delta)} gün (${d.deltaPct !== null ? `${d.deltaPct > 0 ? '+' : ''}${(d.deltaPct * 100).toFixed(0)}%` : '—'})` : `${formatMetric(d.days)} gün`}
-                footerColor={d.delta !== null ? (d.delta > 0 ? 'text-emerald-400' : d.delta < 0 ? 'status-danger' : 'text-[var(--text-3)]') : 'text-indigo-400'} />;
+                footerColor={d.delta !== null ? (d.delta > 0 ? 'text-emerald-600' : d.delta < 0 ? 'status-danger' : 'text-[var(--text-3)]') : 'text-indigo-600'} />;
             }
             return null;
           }} />
@@ -929,7 +929,7 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
     <div className="bg-[var(--surface-2)] p-6 rounded-[20px] border border-[var(--border-1)] mt-6">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h4 className="text-sm font-black text-[var(--text-1)] uppercase tracking-wide">{title}</h4>
+          <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>{title}</h4>
           <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase mt-0.5">{subtitle}</p>
         </div>
         <div className="flex items-center gap-3">
@@ -939,20 +939,20 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
           </>}
         </div>
       </div>
-      <div className="overflow-x-auto custom-scrollbar">
+      <div className="overflow-x-auto custom-scrollbar relative z-10">
         <table className="w-full text-left min-w-[600px]">
           <thead className="sticky top-0 z-20 backdrop-blur-xl">
             <tr className="border-b border-[var(--table-separator)]">
-              <th className="py-3 px-3 text-[9px] font-black text-[var(--text-2)] uppercase tracking-widest sticky left-0 bg-[var(--surface-2)] z-10 min-w-[160px] min-h-[44px]">
+              <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] sticky left-0 bg-[var(--surface-2)] z-10 min-w-[160px] min-h-[44px]">
                 {labelKey === 'branch' ? 'BRANŞ' : 'HEKİM'}
               </th>
-              {labelKey === 'doctorName' && <th className="py-3 px-2 text-[9px] font-black text-[var(--text-2)] uppercase tracking-widest min-w-[120px] min-h-[44px]">BRANŞ</th>}
+              {labelKey === 'doctorName' && <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[120px] min-h-[44px]">BRANŞ</th>}
               {allActions.map(act => (
-                <th key={act} className="py-3 px-2 text-[9px] font-black text-[var(--text-2)] uppercase tracking-widest text-center min-w-[80px] min-h-[44px]">
+                <th key={act} className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-w-[80px] min-h-[44px]">
                   <span className="block truncate max-w-[80px]" title={act}>{act.length > 12 ? act.substring(0, 10) + '…' : act}</span>
                 </th>
               ))}
-              <th className="py-3 px-3 text-[9px] font-black text-[var(--text-2)] uppercase tracking-widest text-center min-w-[80px] bg-[var(--surface-2)] min-h-[44px]">TOPLAM</th>
+              <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-w-[80px] bg-[var(--surface-2)] min-h-[44px]">TOPLAM</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--table-separator)]">
@@ -962,52 +962,52 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
               return (
                 <React.Fragment key={idx}>
                   <tr className={`hover:bg-[var(--surface-hover)] transition-colors cursor-pointer group min-h-[44px] ${idx % 2 === 1 ? 'bg-[var(--table-zebra)]' : ''}`} onClick={() => hasPrevData && toggleRow(idx)}>
-                    <td className={`py-2.5 px-3 sticky left-0 z-10 ${idx % 2 === 1 ? 'bg-[var(--table-zebra)]' : 'bg-[var(--surface-2)]'} group-hover:bg-[var(--surface-hover)]`}>
+                    <td className={`px-5 py-3 text-[13px] sticky left-0 z-10 ${idx % 2 === 1 ? 'bg-[var(--table-zebra)]' : 'bg-[var(--surface-2)]'} group-hover:bg-[var(--surface-hover)]`}>
                       <div className="flex items-center gap-2">
                         {hasPrevData && (
-                          <svg className={`w-3 h-3 text-[var(--text-muted)] transition-transform ${isExpanded ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7"/></svg>
+                          <svg className={`w-3 h-3 text-[var(--text-2)] transition-transform ${isExpanded ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M9 5l7 7-7 7"/></svg>
                         )}
-                        <span className="text-[10px] font-black text-[var(--text-1)] uppercase truncate" title={label}>{label}</span>
+                        <span className="text-[13px] font-semibold text-[var(--text-1)] truncate" title={label}>{toTitleCaseTR(label)}</span>
                       </div>
                     </td>
-                    {labelKey === 'doctorName' && <td className="py-2.5 px-2 text-[9px] font-bold text-[var(--text-muted)] uppercase">{row.branch}</td>}
+                    {labelKey === 'doctorName' && <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] uppercase">{toTitleCaseTR(row.branch)}</td>}
                     {allActions.map(act => {
                       const cell = row.actions[act];
                       const val = cell?.current || 0;
                       const delta = cell?.delta || 0;
                       return (
-                        <td key={act} className="py-2.5 px-2 text-center">
-                          <span className="text-[10px] font-black text-[var(--text-1)]">{fmtDay(val)}</span>
+                        <td key={act} className="px-5 py-3 text-[13px] text-center">
+                          <span className="text-[13px] font-semibold text-[var(--text-1)]">{fmtDay(val)}</span>
                           {hasPrevData && delta !== 0 && (
-                            <span className={`block text-[8px] font-black ${delta > 0 ? 'text-emerald-400' : 'status-danger'}`}>{fmtDelta(delta)}</span>
+                            <span className={`block text-[10px] font-black ${delta > 0 ? 'text-emerald-600' : 'status-danger'}`}>{fmtDelta(delta)}</span>
                           )}
                         </td>
                       );
                     })}
-                    <td className={`py-2.5 px-3 text-center ${idx % 2 === 1 ? 'bg-[var(--table-zebra)]' : 'bg-[var(--surface-2)]'} group-hover:bg-[var(--surface-hover)]`}>
-                      <span className="text-[10px] font-black text-indigo-400">{fmtDay(row.totalCurrent)}</span>
+                    <td className={`px-5 py-3 text-[13px] text-center ${idx % 2 === 1 ? 'bg-[var(--table-zebra)]' : 'bg-[var(--surface-2)]'} group-hover:bg-[var(--surface-hover)]`}>
+                      <span className="text-[13px] font-semibold text-indigo-600">{fmtDay(row.totalCurrent)}</span>
                       {hasPrevData && row.totalDelta !== 0 && (
-                        <span className={`block text-[8px] font-black ${row.totalDelta > 0 ? 'text-emerald-400' : 'status-danger'}`}>{fmtDelta(row.totalDelta)}</span>
+                        <span className={`block text-[10px] font-black ${row.totalDelta > 0 ? 'text-emerald-600' : 'status-danger'}`}>{fmtDelta(row.totalDelta)}</span>
                       )}
                     </td>
                   </tr>
                   {isExpanded && hasPrevData && (
                     <tr className="bg-[var(--surface-1)]">
-                      <td className="py-2 px-3 sticky left-0 bg-[var(--surface-1)] z-10">
-                        <span className="text-[9px] font-bold text-[var(--text-muted)] uppercase pl-5 italic">↳ Önceki Ay</span>
+                      <td className="px-5 py-3 text-[13px] sticky left-0 bg-[var(--surface-1)] z-10">
+                        <span className="text-[13px] font-semibold text-[var(--text-2)] uppercase pl-5 italic">↳ Önceki Ay</span>
                       </td>
-                      {labelKey === 'doctorName' && <td className="py-2 px-2"></td>}
+                      {labelKey === 'doctorName' && <td className="px-5 py-3 text-[13px]"></td>}
                       {allActions.map(act => {
                         const cell = row.actions[act];
                         const prev = cell?.prev || 0;
                         return (
-                          <td key={act} className="py-2 px-2 text-center">
-                            <span className="text-[9px] font-bold text-[var(--text-muted)]">{fmtDay(prev)}</span>
+                          <td key={act} className="px-5 py-3 text-[13px] text-center">
+                            <span className="text-[13px] font-semibold text-[var(--text-2)]">{fmtDay(prev)}</span>
                           </td>
                         );
                       })}
-                      <td className="py-2 px-3 text-center bg-[var(--surface-1)]">
-                        <span className="text-[9px] font-bold text-[var(--text-muted)]">{fmtDay(row.totalPrev)}</span>
+                      <td className="px-5 py-3 text-[13px] text-center bg-[var(--surface-1)]">
+                        <span className="text-[13px] font-semibold text-[var(--text-2)]">{fmtDay(row.totalPrev)}</span>
                       </td>
                     </tr>
                   )}
@@ -1018,23 +1018,23 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
           {rows.length > 1 && (
             <tfoot>
               <tr className="border-t border-[var(--table-separator)] bg-[var(--surface-2)]">
-                <td className="py-3 px-3 sticky left-0 bg-[var(--surface-2)] z-10 text-[10px] font-black text-[var(--text-1)] uppercase min-h-[44px]" colSpan={labelKey === 'doctorName' ? 2 : 1}>TOPLAM</td>
+                <td className="px-5 py-3 sticky left-0 bg-[var(--surface-2)] z-10 text-[13px] font-semibold text-[var(--text-1)] min-h-[44px]" colSpan={labelKey === 'doctorName' ? 2 : 1}>TOPLAM</td>
                 {allActions.map(act => {
                   const total = rows.reduce((s, r) => s + (r.actions[act]?.current || 0), 0);
                   const totalDelta = rows.reduce((s, r) => s + (r.actions[act]?.delta || 0), 0);
                   return (
-                    <td key={act} className="py-3 px-2 text-center">
-                      <span className="text-[10px] font-black text-[var(--text-1)]">{fmtDay(total)}</span>
+                    <td key={act} className="px-5 py-3 text-[13px] text-center">
+                      <span className="text-[13px] font-semibold text-[var(--text-1)]">{fmtDay(total)}</span>
                       {hasPrevData && totalDelta !== 0 && (
-                        <span className={`block text-[8px] font-black ${totalDelta > 0 ? 'text-emerald-400' : 'status-danger'}`}>{fmtDelta(totalDelta)}</span>
+                        <span className={`block text-[10px] font-black ${totalDelta > 0 ? 'text-emerald-600' : 'status-danger'}`}>{fmtDelta(totalDelta)}</span>
                       )}
                     </td>
                   );
                 })}
-                <td className="py-3 px-3 text-center">
-                  <span className="text-[10px] font-black text-indigo-400">{fmtDay(rows.reduce((s, r) => s + r.totalCurrent, 0))}</span>
+                <td className="px-5 py-3 text-[13px] text-center">
+                  <span className="text-[13px] font-semibold text-indigo-600">{fmtDay(rows.reduce((s, r) => s + r.totalCurrent, 0))}</span>
                   {hasPrevData && (
-                    <span className={`block text-[8px] font-black ${rows.reduce((s, r) => s + r.totalDelta, 0) > 0 ? 'text-emerald-400' : rows.reduce((s, r) => s + r.totalDelta, 0) < 0 ? 'status-danger' : 'text-[var(--text-muted)]'}`}>{fmtDelta(rows.reduce((s, r) => s + r.totalDelta, 0))}</span>
+                    <span className={`block text-[10px] font-black ${rows.reduce((s, r) => s + r.totalDelta, 0) > 0 ? 'text-emerald-600' : rows.reduce((s, r) => s + r.totalDelta, 0) < 0 ? 'status-danger' : 'text-[var(--text-2)]'}`}>{fmtDelta(rows.reduce((s, r) => s + r.totalDelta, 0))}</span>
                   )}
                 </td>
               </tr>
@@ -1063,7 +1063,7 @@ const KpiCard = ({ title, value, subtitle, source, accent, isEmpty, isWarning, w
   };
   const p = colorMap[accent] || colorMap.capacity;
   const [b, t, d] = p.split(' ');
-  return <GlassCard isDark={isDark} hover={true} padding="p-6" className={`border-t-[3px] ${b} flex flex-col justify-between h-[180px] group`}><div className="space-y-3 relative z-10"><div className="flex justify-between items-center"><span className="text-[11px] font-semibold text-[var(--text-2)] uppercase tracking-wide leading-tight">{title}</span>{isWarning && <div className="flex items-center gap-1.5 bg-rose-500/20 px-2 py-0.5 rounded-full border border-rose-500/30"><div className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></div><span className="text-[8px] font-black status-danger uppercase tracking-tighter">{warningText}</span></div>}</div><div><h3 className={`text-3xl lg:text-4xl font-extrabold tabular-nums tracking-tight truncate ${t}`}>{isEmpty || value === null ? '—' : (typeof value === 'number' ? value.toLocaleString('tr-TR') : value)}</h3>{subtitle && <p className="text-[11px] font-medium text-[var(--text-muted)] mt-1 italic uppercase tracking-tighter leading-tight">{subtitle}</p>}</div></div><div className="border-t border-[var(--border-1)] pt-3 relative z-10"><span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-tight">KAYNAK: {source}</span></div><div className={`absolute -bottom-6 -right-6 w-24 h-24 rounded-full ${d} opacity-[0.08] group-hover:opacity-[0.15] transition-opacity blur-2xl`}></div></GlassCard>;
+  return <GlassCard isDark={isDark} hover={true} padding="p-6" className={`border-t-[3px] ${b} flex flex-col justify-between h-[180px] group`}><div className="space-y-3 relative z-10"><div className="flex justify-between items-center"><span className="text-[11px] font-semibold text-[var(--text-2)] tracking-wide leading-tight">{title}</span>{isWarning && <div className="flex items-center gap-1.5 bg-rose-500/20 px-2 py-0.5 rounded-full border border-rose-500/30"><div className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></div><span className="text-[8px] font-black status-danger uppercase tracking-tighter">{warningText}</span></div>}</div><div><h3 className={`text-3xl lg:text-4xl font-extrabold tabular-nums tracking-tight truncate ${t}`}>{isEmpty || value === null ? '—' : (typeof value === 'number' ? value.toLocaleString('tr-TR') : value)}</h3>{subtitle && <p className="text-[11px] font-medium text-[var(--text-muted)] mt-1 italic uppercase tracking-tighter leading-tight">{subtitle}</p>}</div></div><div className="border-t border-[var(--border-1)] pt-3 relative z-10"><span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-tight">KAYNAK: {source}</span></div><div className={`absolute -bottom-6 -right-6 w-24 h-24 rounded-full ${d} opacity-[0.08] group-hover:opacity-[0.15] transition-opacity blur-2xl`}></div></GlassCard>;
 };
 
 const LocalFilters = ({ value, onChange, limit, onLimitChange, currentPage, totalPages, onPageChange, branches }: any) => (
@@ -1211,11 +1211,11 @@ const DoctorDetailModal = ({
       <GlassCard isDark={true} hover={false} padding="p-0" variant="elevated" className="relative z-10 w-full max-w-[1200px] max-h-[90vh] flex flex-col overflow-hidden">
         <div className="p-10 border-b border-[var(--border-1)] flex justify-between items-start bg-[var(--surface-2)]">
           <div>
-            <h3 className="text-3xl font-black uppercase text-[var(--text-1)] tracking-tight">{doctor.doctorName}</h3>
+            <h3 className="text-[15px] font-semibold text-[var(--text-1)]">{toTitleCaseTR(doctor.doctorName)}</h3>
             <div className="flex items-center gap-3 mt-1">
-              <p className="text-sm font-bold text-[var(--text-muted)] uppercase tracking-widest">{doctor.branchName}</p>
+              <p className="text-sm font-bold text-[var(--text-muted)] uppercase tracking-widest">{toTitleCaseTR(doctor.branchName)}</p>
               <div className="w-1.5 h-1.5 rounded-full bg-[var(--border-2)]"></div>
-              <p className="text-sm font-black text-indigo-400 uppercase tracking-widest">{periodMonth} {periodYear}</p>
+              <p className="text-sm font-black text-indigo-600 uppercase tracking-widest">{periodMonth} {periodYear}</p>
             </div>
           </div>
           <button onClick={onClose} className="p-4 bg-[var(--surface-3)] border border-[var(--border-2)] rounded-full hover:bg-[var(--surface-hover)] transition-all shadow-[0_2px_8px_rgba(0,0,0,0.08)] group">
@@ -1231,13 +1231,13 @@ const DoctorDetailModal = ({
             </h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-indigo-500/10 border border-indigo-500/30 rounded-[32px] p-8">
-                <p className="text-[10px] font-black text-indigo-400 uppercase tracking-widest mb-2">RANDEVU KAPASİTESİ</p>
-                <h5 className="text-4xl font-black text-indigo-400">{plannedCapacity.toLocaleString('tr-TR')}</h5>
+                <p className="text-[10px] font-black text-indigo-600 uppercase tracking-widest mb-2">RANDEVU KAPASİTESİ</p>
+                <h5 className="text-4xl font-black text-indigo-600">{plannedCapacity.toLocaleString('tr-TR')}</h5>
                 <p className="text-[11px] font-bold text-indigo-500/70 mt-2">DÖNEMLİK TOPLAM SLOT</p>
               </div>
               <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-[32px] p-8">
-                <p className="text-[10px] font-black text-emerald-400 uppercase tracking-widest mb-2">GERÇEKLEŞEN MUAYENE</p>
-                <h5 className="text-4xl font-black text-emerald-400">{muayeneMetrics.toplam.toLocaleString('tr-TR')}</h5>
+                <p className="text-[10px] font-black text-emerald-600 uppercase tracking-widest mb-2">GERÇEKLEŞEN MUAYENE</p>
+                <h5 className="text-4xl font-black text-emerald-600">{muayeneMetrics.toplam.toLocaleString('tr-TR')}</h5>
                 <p className="text-[11px] font-bold text-emerald-500/70 mt-2">
                   MHRS: {muayeneMetrics.mhrs} • AYAKTAN: {muayeneMetrics.ayaktan}
                 </p>
@@ -1287,7 +1287,7 @@ const DoctorDetailModal = ({
                     <p className="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">
                       İLK CETVEL → SON CETVEL
                     </p>
-                    <span className={`px-4 py-1.5 rounded-full font-black text-[11px] border ${physicianChangeData.capacity_delta >= 0 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/20 text-rose-400 border-rose-500/30'}`}>
+                    <span className={`px-4 py-1.5 rounded-full font-black text-[11px] border ${physicianChangeData.capacity_delta >= 0 ? 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30' : 'bg-rose-500/20 text-rose-400 border-rose-500/30'}`}>
                       {physicianChangeData.capacity_delta > 0 ? '+' : ''}{physicianChangeData.capacity_delta} SLOT
                     </span>
                   </div>
@@ -1301,8 +1301,8 @@ const DoctorDetailModal = ({
                       <p className="text-2xl font-black text-[var(--text-1)]">{physicianChangeData.updated_capacity}</p>
                     </div>
                     <div className={`rounded-2xl p-4 text-center border ${physicianChangeData.capacity_delta >= 0 ? 'bg-emerald-500/10 border-emerald-500/30' : 'bg-rose-500/10 border-rose-500/30'}`}>
-                      <p className={`text-[9px] font-black uppercase mb-1 ${physicianChangeData.capacity_delta >= 0 ? 'text-emerald-400' : 'status-danger'}`}>FARK</p>
-                      <p className={`text-2xl font-black ${physicianChangeData.capacity_delta >= 0 ? 'text-emerald-400' : 'status-danger'}`}>
+                      <p className={`text-[9px] font-black uppercase mb-1 ${physicianChangeData.capacity_delta >= 0 ? 'text-emerald-600' : 'status-danger'}`}>FARK</p>
+                      <p className={`text-2xl font-black ${physicianChangeData.capacity_delta >= 0 ? 'text-emerald-600' : 'status-danger'}`}>
                         {physicianChangeData.capacity_delta > 0 ? '+' : ''}{physicianChangeData.capacity_delta}
                       </p>
                     </div>
@@ -1317,7 +1317,7 @@ const DoctorDetailModal = ({
                       {Object.entries(physicianChangeData.action_deltas)
                         .sort((a, b) => Math.abs(Number(b[1])) - Math.abs(Number(a[1])))
                         .map(([act, delta]) => (
-                          <span key={act} className={`text-[10px] font-black px-3 py-1.5 rounded-lg border ${Number(delta) > 0 ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30' : 'bg-rose-500/20 text-rose-400 border-rose-500/30'}`}>
+                          <span key={act} className={`text-[10px] font-black px-3 py-1.5 rounded-lg border ${Number(delta) > 0 ? 'bg-emerald-500/20 text-emerald-600 border-emerald-500/30' : 'bg-rose-500/20 text-rose-400 border-rose-500/30'}`}>
                             {act} {Number(delta) > 0 ? '+' : ''}{String(delta).replace('.', ',')} G
                           </span>
                         ))}
@@ -1332,14 +1332,14 @@ const DoctorDetailModal = ({
                       <span className="w-1 h-3 bg-indigo-500 rounded-full"></span>
                       Aksiyon Kıyas Tablosu
                     </p>
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto relative z-10">
                       <table className="w-full text-left">
                         <thead className="sticky top-0 z-20 backdrop-blur-xl">
                           <tr className="border-b border-[var(--table-separator)]">
-                            <th className="py-3 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest min-h-[44px]">Aksiyon</th>
-                            <th className="py-3 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest text-center min-h-[44px]">Eski Gün</th>
-                            <th className="py-3 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest text-center min-h-[44px]">Yeni Gün</th>
-                            <th className="py-3 text-[10px] font-black text-[var(--text-2)] uppercase tracking-widest text-center min-h-[44px]">Fark</th>
+                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">Aksiyon</th>
+                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Eski Gün</th>
+                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Yeni Gün</th>
+                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Fark</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--table-separator)]">
@@ -1350,11 +1350,11 @@ const DoctorDetailModal = ({
                             if (oldD === 0 && newD === 0) return null;
                             return (
                               <tr key={act} className="hover:bg-[var(--surface-hover)] transition-colors">
-                                <td className="py-3 text-[11px] font-bold text-[var(--text-1)] uppercase">{act}</td>
-                                <td className="py-3 text-[11px] font-black text-[var(--text-muted)] text-center">{String(oldD).replace('.', ',')} G</td>
-                                <td className="py-3 text-[11px] font-black text-[var(--text-1)] text-center">{String(newD).replace('.', ',')} G</td>
-                                <td className="py-3 text-center">
-                                  <span className={`text-[11px] font-black ${actionDiff > 0 ? 'text-emerald-400' : actionDiff < 0 ? 'status-danger' : 'text-[var(--text-muted)]'}`}>
+                                <td className="px-5 py-3 text-[13px] font-black text-[var(--text-1)] uppercase">{act}</td>
+                                <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] text-center">{String(oldD).replace('.', ',')} G</td>
+                                <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] text-center">{String(newD).replace('.', ',')} G</td>
+                                <td className="px-5 py-3 text-[13px] text-center">
+                                  <span className={`text-[13px] font-black ${actionDiff > 0 ? 'text-emerald-600' : actionDiff < 0 ? 'status-danger' : 'text-[var(--text-2)]'}`}>
                                     {actionDiff > 0 ? '+' : ''}{String(actionDiff).replace('.', ',')} G
                                   </span>
                                 </td>
@@ -1373,15 +1373,15 @@ const DoctorDetailModal = ({
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       <div className="bg-[var(--surface-1)] p-6 rounded-[24px] border border-[var(--border-1)]">
                         <p className="text-[10px] font-black text-[var(--text-muted)] uppercase mb-4 tracking-widest">ESKİ OTURUMLAR (İLK CETVEL)</p>
-                        <div className="max-h-48 overflow-y-auto custom-scrollbar border border-[var(--border-1)] rounded-xl">
-                          <table className="w-full text-[10px] text-left">
-                            <thead className="bg-[var(--surface-2)] sticky top-0 backdrop-blur-xl"><tr className="border-b border-[var(--table-separator)]"><th className="p-2 min-h-[44px]">TARİH</th><th className="p-2 min-h-[44px]">AKSİYON</th><th className="p-2 text-center min-h-[44px]">KAP</th></tr></thead>
+                        <div className="max-h-48 overflow-y-auto custom-scrollbar border border-[var(--border-1)] rounded-xl relative z-10">
+                          <table className="w-full text-left">
+                            <thead className="bg-[var(--surface-2)] sticky top-0 backdrop-blur-xl"><tr className="border-b border-[var(--table-separator)]"><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">TARİH</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">AKSİYON</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">KAP</th></tr></thead>
                             <tbody className="divide-y divide-[var(--table-separator)]">
                               {physicianChangeData.bPhys?.rawRows?.map((r: any, rowIdx: number) => (
                                 <tr key={rowIdx} className={`hover:bg-[var(--surface-hover)] ${rowIdx % 2 === 1 ? 'bg-[var(--table-zebra)]' : ''}`}>
-                                  <td className="p-2 font-bold text-[var(--text-1)]">{r.startDate}</td>
-                                  <td className="p-2 uppercase text-[var(--text-muted)]">{r.action}</td>
-                                  <td className="p-2 text-center font-black text-[var(--text-1)]">{r.capacity}</td>
+                                  <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{r.startDate}</td>
+                                  <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] uppercase">{r.action}</td>
+                                  <td className="px-5 py-3 text-[13px] text-center font-black text-[var(--text-1)]">{r.capacity}</td>
                                 </tr>
                               ))}
                             </tbody>
@@ -1390,15 +1390,15 @@ const DoctorDetailModal = ({
                       </div>
                       <div className="bg-[var(--surface-1)] p-6 rounded-[24px] border border-rose-500/30">
                         <p className="text-[10px] font-black status-danger uppercase mb-4 tracking-widest">YENİ OTURUMLAR (SON CETVEL)</p>
-                        <div className="max-h-48 overflow-y-auto custom-scrollbar border border-rose-500/20 rounded-xl">
-                          <table className="w-full text-[10px] text-left">
-                            <thead className="bg-rose-500/10 sticky top-0 backdrop-blur-xl"><tr className="border-b border-rose-500/20"><th className="p-2 min-h-[44px]">TARİH</th><th className="p-2 min-h-[44px]">AKSİYON</th><th className="p-2 text-center min-h-[44px]">KAP</th></tr></thead>
+                        <div className="max-h-48 overflow-y-auto custom-scrollbar border border-rose-500/20 rounded-xl relative z-10">
+                          <table className="w-full text-left">
+                            <thead className="bg-rose-500/10 sticky top-0 backdrop-blur-xl"><tr className="border-b border-rose-500/20"><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-rose-500/20 min-h-[44px]">TARİH</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-rose-500/20 min-h-[44px]">AKSİYON</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-rose-500/20 text-center min-h-[44px]">KAP</th></tr></thead>
                             <tbody className="divide-y divide-rose-500/10">
                               {physicianChangeData.uPhys?.rawRows?.map((r: any, rowIdx: number) => (
                                 <tr key={rowIdx} className={`hover:bg-rose-500/5 ${rowIdx % 2 === 1 ? 'bg-rose-500/[0.03]' : ''}`}>
-                                  <td className="p-2 font-bold text-[var(--text-1)]">{r.startDate}</td>
-                                  <td className="p-2 uppercase text-[var(--text-muted)]">{r.action}</td>
-                                  <td className="p-2 text-center font-black text-[var(--text-1)]">{r.capacity}</td>
+                                  <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]">{r.startDate}</td>
+                                  <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] uppercase">{r.action}</td>
+                                  <td className="px-5 py-3 text-[13px] text-center font-black text-[var(--text-1)]">{r.capacity}</td>
                                 </tr>
                               ))}
                             </tbody>

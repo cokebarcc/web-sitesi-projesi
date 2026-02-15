@@ -342,7 +342,7 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
               </svg>
             </div>
             <div>
-              <h1 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>Ek Liste Tanımlama</h1>
+              <h1 className="text-sm font-semibold text-[var(--text-1)]">Ek Liste Tanımlama</h1>
               <p className="text-sm" style={{ color: 'var(--text-3)' }}>Veriler yükleniyor...</p>
             </div>
           </div>
@@ -365,7 +365,7 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
             </svg>
           </div>
           <div>
-            <h1 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>Ek Liste Tanımlama</h1>
+            <h1 className="text-sm font-semibold text-[var(--text-1)]">Ek Liste Tanımlama</h1>
             <p className="text-sm" style={{ color: 'var(--text-3)' }}>Excel dosyaları yükleyerek ek listeleri tanımlayın</p>
           </div>
         </div>
@@ -383,7 +383,7 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-bold group-hover:text-emerald-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2A</h3>
+                  <h3 className="text-[15px] font-semibold group-hover:text-emerald-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2A</h3>
                   <p className="text-xs truncate" style={{ color: 'var(--text-3)' }}>Ayaktan Başvurularda Ödeme Listesi</p>
                 </div>
                 <svg className="w-5 h-5 group-hover:text-emerald-400 transition-colors" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
@@ -400,7 +400,7 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-bold group-hover:text-blue-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2A-2</h3>
+                  <h3 className="text-[15px] font-semibold group-hover:text-blue-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2A-2</h3>
                   <p className="text-xs truncate" style={{ color: 'var(--text-3)' }}>Ayaktan Baş. İlave Ol. Fat. İş. Listesi</p>
                 </div>
                 <svg className="w-5 h-5 group-hover:text-blue-400 transition-colors" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
@@ -417,7 +417,7 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-bold group-hover:text-amber-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2B</h3>
+                  <h3 className="text-[15px] font-semibold group-hover:text-amber-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2B</h3>
                   <p className="text-xs truncate" style={{ color: 'var(--text-3)' }}>Hizmet Başı İşlem Puan Listesi</p>
                 </div>
                 <svg className="w-5 h-5 group-hover:text-amber-400 transition-colors" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
@@ -434,7 +434,7 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-bold group-hover:text-purple-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2C</h3>
+                  <h3 className="text-[15px] font-semibold group-hover:text-purple-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2C</h3>
                   <p className="text-xs truncate" style={{ color: 'var(--text-3)' }}>Tanıya Dayalı İşlem Puan Listesi</p>
                 </div>
                 <svg className="w-5 h-5 group-hover:text-purple-400 transition-colors" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
@@ -451,7 +451,7 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   )}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-sm font-bold group-hover:text-rose-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2Ç</h3>
+                  <h3 className="text-[15px] font-semibold group-hover:text-rose-300 transition-colors" style={{ color: 'var(--text-1)' }}>EK-2Ç</h3>
                   <p className="text-xs truncate" style={{ color: 'var(--text-3)' }}>Diş Tedavileri Puan Listesi</p>
                 </div>
                 <svg className="w-5 h-5 group-hover:text-rose-400 transition-colors" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4" /></svg>
@@ -473,8 +473,8 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold" style={{ color: 'var(--text-1)' }}>EK-2A AYAKTAN BAŞVURULARDA ÖDEME LİSTESİ</h3>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{ek2aData.fileName}</p>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>EK-2A AYAKTAN BAŞVURULARDA ÖDEME LİSTESİ</h3>
+                  <p className="text-xs" style={{ color: 'var(--text-2)' }}>{ek2aData.fileName}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -486,8 +486,8 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
             <GlassCard isDark={isDark} hover={false} padding="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
-                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-12" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2aData.headers.map((h, i) => (<th key={i} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
-                  <tbody style={{ borderColor: 'var(--border-2)' }}>{ek2aData.rows.map((row, ri) => (<tr key={ri} className="transition-colors" style={{ borderBottom: '1px solid var(--table-separator)', minHeight: '44px' }} onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface-hover)')} onMouseLeave={e => (e.currentTarget.style.background = '')}><td className="px-4 py-2.5 text-xs font-mono" style={{ color: 'var(--text-muted)', borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2aData.headers.map((_, ci) => (<td key={ci} className="px-4 py-2.5 text-xs" style={{ color: 'var(--text-2)', borderRight: '1px solid var(--table-separator)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>))}</tbody>
+                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-12" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2aData.headers.map((h, i) => (<th key={i} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap" style={{ borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
+                  <tbody style={{ borderColor: 'var(--border-2)' }}>{ek2aData.rows.map((row, ri) => (<tr key={ri} className="transition-colors" style={{ borderBottom: '1px solid var(--table-separator)', minHeight: '44px' }} onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface-hover)')} onMouseLeave={e => (e.currentTarget.style.background = '')}><td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] font-mono" style={{ borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2aData.headers.map((_, ci) => (<td key={ci} className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]" style={{ borderRight: '1px solid var(--table-separator)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>))}</tbody>
                 </table>
               </div>
             </GlassCard>
@@ -503,8 +503,8 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   <svg className="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold" style={{ color: 'var(--text-1)' }}>EK-2A-2 AYAKTAN BAŞ. İLAVE OL. FAT. İŞ. LİSTESİ</h3>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{ek2a2Data.fileName}</p>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>EK-2A-2 AYAKTAN BAŞ. İLAVE OL. FAT. İŞ. LİSTESİ</h3>
+                  <p className="text-xs" style={{ color: 'var(--text-2)' }}>{ek2a2Data.fileName}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -516,8 +516,8 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
             <GlassCard isDark={isDark} hover={false} padding="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
-                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-12" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2a2Data.headers.map((h, i) => (<th key={i} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
-                  <tbody style={{ borderColor: 'var(--border-2)' }}>{ek2a2Data.rows.map((row, ri) => (<tr key={ri} className="transition-colors" style={{ borderBottom: '1px solid var(--table-separator)', minHeight: '44px' }} onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface-hover)')} onMouseLeave={e => (e.currentTarget.style.background = '')}><td className="px-4 py-2.5 text-xs font-mono" style={{ color: 'var(--text-muted)', borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2a2Data.headers.map((_, ci) => (<td key={ci} className="px-4 py-2.5 text-xs" style={{ color: 'var(--text-2)', borderRight: '1px solid var(--table-separator)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>))}</tbody>
+                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-12" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2a2Data.headers.map((h, i) => (<th key={i} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap" style={{ borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
+                  <tbody style={{ borderColor: 'var(--border-2)' }}>{ek2a2Data.rows.map((row, ri) => (<tr key={ri} className="transition-colors" style={{ borderBottom: '1px solid var(--table-separator)', minHeight: '44px' }} onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface-hover)')} onMouseLeave={e => (e.currentTarget.style.background = '')}><td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] font-mono" style={{ borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2a2Data.headers.map((_, ci) => (<td key={ci} className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]" style={{ borderRight: '1px solid var(--table-separator)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>))}</tbody>
                 </table>
               </div>
             </GlassCard>
@@ -533,8 +533,8 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   <svg className="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold" style={{ color: 'var(--text-1)' }}>EK-2B HİZMET BAŞI İŞLEM PUAN LİSTESİ</h3>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{ek2bData.fileName}</p>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>EK-2B HİZMET BAŞI İŞLEM PUAN LİSTESİ</h3>
+                  <p className="text-xs" style={{ color: 'var(--text-2)' }}>{ek2bData.fileName}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -546,10 +546,10 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
             <GlassCard isDark={isDark} hover={false} padding="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
-                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-12" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2bData.headers.map((h, i) => (<th key={i} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
+                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-12" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2bData.headers.map((h, i) => (<th key={i} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap" style={{ borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
                   <tbody style={{ borderColor: 'var(--border-2)' }}>{ek2bData.rows.map((row, ri) => {
                     const isHdr = String(row[0] || '').trim() === '' && String(row[3] || '').trim() === '';
-                    return (<tr key={ri} className={isHdr ? '' : 'transition-colors'} style={{ background: isHdr ? 'var(--surface-1)' : undefined, borderBottom: '1px solid var(--border-2)' }} onMouseEnter={e => { if (!isHdr) e.currentTarget.style.background = 'var(--surface-hover)'; }} onMouseLeave={e => { if (!isHdr) e.currentTarget.style.background = ''; }}><td className="px-4 py-2.5 text-xs font-mono" style={{ color: 'var(--text-muted)', borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2bData.headers.map((_, ci) => (<td key={ci} className={`px-4 py-2.5 text-xs ${isHdr ? 'font-bold' : ''}`} style={{ borderRight: '1px solid var(--table-separator)', color: isHdr ? 'var(--accent-amber)' : 'var(--text-2)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>);
+                    return (<tr key={ri} className={isHdr ? '' : 'transition-colors'} style={{ background: isHdr ? 'var(--surface-1)' : undefined, borderBottom: '1px solid var(--border-2)' }} onMouseEnter={e => { if (!isHdr) e.currentTarget.style.background = 'var(--surface-hover)'; }} onMouseLeave={e => { if (!isHdr) e.currentTarget.style.background = ''; }}><td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] font-mono" style={{ borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2bData.headers.map((_, ci) => (<td key={ci} className={`px-5 py-3 text-[13px] ${isHdr ? 'font-black' : 'font-semibold'}`} style={{ borderRight: '1px solid var(--table-separator)', color: isHdr ? 'var(--accent-amber)' : 'var(--text-2)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>);
                   })}</tbody>
                 </table>
               </div>
@@ -566,8 +566,8 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   <svg className="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold" style={{ color: 'var(--text-1)' }}>EK-2C TANIYA DAYALI İŞLEM PUAN LİSTESİ</h3>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{ek2cData.fileName}</p>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>EK-2C TANIYA DAYALI İŞLEM PUAN LİSTESİ</h3>
+                  <p className="text-xs" style={{ color: 'var(--text-2)' }}>{ek2cData.fileName}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -579,10 +579,10 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
             <GlassCard isDark={isDark} hover={false} padding="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
-                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-12" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2cData.headers.map((h, i) => (<th key={i} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
+                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-12" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2cData.headers.map((h, i) => (<th key={i} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap" style={{ borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
                   <tbody style={{ borderColor: 'var(--border-2)' }}>{ek2cData.rows.map((row, ri) => {
                     const isHdr = String(row[0] || '').trim() === '' && String(row[4] || '').trim() === '';
-                    return (<tr key={ri} className={isHdr ? '' : 'transition-colors'} style={{ background: isHdr ? 'var(--surface-1)' : undefined, borderBottom: '1px solid var(--border-2)' }} onMouseEnter={e => { if (!isHdr) e.currentTarget.style.background = 'var(--surface-hover)'; }} onMouseLeave={e => { if (!isHdr) e.currentTarget.style.background = ''; }}><td className="px-4 py-2.5 text-xs font-mono" style={{ color: 'var(--text-muted)', borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2cData.headers.map((_, ci) => (<td key={ci} className={`px-4 py-2.5 text-xs ${isHdr ? 'font-bold' : ''}`} style={{ borderRight: '1px solid var(--table-separator)', color: isHdr ? 'var(--accent-purple)' : 'var(--text-2)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>);
+                    return (<tr key={ri} className={isHdr ? '' : 'transition-colors'} style={{ background: isHdr ? 'var(--surface-1)' : undefined, borderBottom: '1px solid var(--border-2)' }} onMouseEnter={e => { if (!isHdr) e.currentTarget.style.background = 'var(--surface-hover)'; }} onMouseLeave={e => { if (!isHdr) e.currentTarget.style.background = ''; }}><td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] font-mono" style={{ borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2cData.headers.map((_, ci) => (<td key={ci} className={`px-5 py-3 text-[13px] ${isHdr ? 'font-black' : 'font-semibold'}`} style={{ borderRight: '1px solid var(--table-separator)', color: isHdr ? 'var(--accent-purple)' : 'var(--text-2)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>);
                   })}</tbody>
                 </table>
               </div>
@@ -599,8 +599,8 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
                   <svg className="w-4 h-4 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                 </div>
                 <div>
-                  <h3 className="text-sm font-bold" style={{ color: 'var(--text-1)' }}>EK-2Ç DİŞ TEDAVİLERİ PUAN LİSTESİ</h3>
-                  <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{ek2cdData.fileName}</p>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>EK-2Ç DİŞ TEDAVİLERİ PUAN LİSTESİ</h3>
+                  <p className="text-xs" style={{ color: 'var(--text-2)' }}>{ek2cdData.fileName}</p>
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -612,10 +612,10 @@ const EkListeTanimlama: React.FC<EkListeTanimlamaProps> = ({ canUpload = false, 
             <GlassCard isDark={isDark} hover={false} padding="p-0">
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
-                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider w-12" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2cdData.headers.map((h, i) => (<th key={i} className="px-4 py-3 text-left text-[11px] font-bold uppercase tracking-wider whitespace-nowrap" style={{ color: 'var(--text-3)', borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
+                  <thead className="sticky top-0 z-10"><tr className="backdrop-blur-xl" style={{ background: 'var(--surface-1)', borderBottom: '1px solid var(--table-separator)' }}><th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-12" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>{ek2cdData.headers.map((h, i) => (<th key={i} className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap" style={{ borderRight: '1px solid var(--table-separator)' }}>{h}</th>))}</tr></thead>
                   <tbody style={{ borderColor: 'var(--border-2)' }}>{ek2cdData.rows.map((row, ri) => {
                     const isHdr = String(row[0] || '').trim() === '' && String(row[3] || '').trim() === '';
-                    return (<tr key={ri} className={isHdr ? '' : 'transition-colors'} style={{ background: isHdr ? 'var(--surface-1)' : undefined, borderBottom: '1px solid var(--border-2)' }} onMouseEnter={e => { if (!isHdr) e.currentTarget.style.background = 'var(--surface-hover)'; }} onMouseLeave={e => { if (!isHdr) e.currentTarget.style.background = ''; }}><td className="px-4 py-2.5 text-xs font-mono" style={{ color: 'var(--text-muted)', borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2cdData.headers.map((_, ci) => (<td key={ci} className={`px-4 py-2.5 text-xs ${isHdr ? 'font-bold' : ''}`} style={{ borderRight: '1px solid var(--table-separator)', color: isHdr ? 'var(--accent-rose)' : 'var(--text-2)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>);
+                    return (<tr key={ri} className={isHdr ? '' : 'transition-colors'} style={{ background: isHdr ? 'var(--surface-1)' : undefined, borderBottom: '1px solid var(--border-2)' }} onMouseEnter={e => { if (!isHdr) e.currentTarget.style.background = 'var(--surface-hover)'; }} onMouseLeave={e => { if (!isHdr) e.currentTarget.style.background = ''; }}><td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] font-mono" style={{ borderRight: '1px solid var(--table-separator)' }}>{ri + 1}</td>{ek2cdData.headers.map((_, ci) => (<td key={ci} className={`px-5 py-3 text-[13px] ${isHdr ? 'font-black' : 'font-semibold'}`} style={{ borderRight: '1px solid var(--table-separator)', color: isHdr ? 'var(--accent-rose)' : 'var(--text-2)' }}>{row[ci] != null ? String(row[ci]) : ''}</td>))}</tr>);
                   })}</tbody>
                 </table>
               </div>

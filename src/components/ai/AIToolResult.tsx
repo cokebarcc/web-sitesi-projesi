@@ -157,18 +157,18 @@ const renderTable = (config: AITableConfig) => {
   const { title, columns, data, summary } = config;
 
   return (
-    <div className="mt-2 bg-white dark:bg-slate-800 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700">
-      <div className="px-4 py-3 border-b border-slate-200 dark:border-slate-700">
-        <h4 className="text-sm font-medium text-slate-700 dark:text-slate-300">{title}</h4>
+    <div className="mt-2 rounded-lg overflow-hidden border" style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}>
+      <div className="px-5 py-3 border-b" style={{ borderColor: 'var(--border-1)' }}>
+        <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>{title}</h4>
       </div>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto relative z-10">
         <table className="w-full text-sm">
-          <thead className="bg-slate-50 dark:bg-slate-700/50">
+          <thead style={{ background: 'var(--surface-2)' }}>
             <tr>
               {columns.map((col) => (
                 <th
                   key={col.key}
-                  className={`px-4 py-2 text-left text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider ${
+                  className={`px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] ${
                     col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : ''
                   }`}
                 >
@@ -177,13 +177,13 @@ const renderTable = (config: AITableConfig) => {
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-200 dark:divide-slate-700">
+          <tbody className="divide-y" style={{ '--tw-divide-color': 'var(--border-2)' } as React.CSSProperties}>
             {data.slice(0, 10).map((row, rowIndex) => (
-              <tr key={rowIndex} className="hover:bg-slate-50 dark:hover:bg-slate-700/30">
+              <tr key={rowIndex} className="transition-colors hover:bg-[var(--surface-hover)]">
                 {columns.map((col) => (
                   <td
                     key={col.key}
-                    className={`px-4 py-2 text-slate-700 dark:text-slate-300 ${
+                    className={`px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] ${
                       col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : ''
                     }`}
                   >
@@ -194,12 +194,12 @@ const renderTable = (config: AITableConfig) => {
             ))}
           </tbody>
           {summary && (
-            <tfoot className="bg-slate-100 dark:bg-slate-700 font-medium">
+            <tfoot className="font-semibold" style={{ background: 'var(--surface-2)' }}>
               <tr>
                 {columns.map((col, index) => (
                   <td
                     key={col.key}
-                    className={`px-4 py-2 text-slate-800 dark:text-white ${
+                    className={`px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] ${
                       col.align === 'right' ? 'text-right' : col.align === 'center' ? 'text-center' : ''
                     }`}
                   >
@@ -212,7 +212,7 @@ const renderTable = (config: AITableConfig) => {
         </table>
       </div>
       {data.length > 10 && (
-        <div className="px-4 py-2 text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-slate-700">
+        <div className="px-5 py-2 text-[10px] text-[var(--text-2)] border-t border-[var(--table-separator)]">
           {data.length - 10} satır daha...
         </div>
       )}

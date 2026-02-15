@@ -502,7 +502,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
             </svg>
           </div>
           <div>
-            <h1 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>Hekim İşlem Listesi</h1>
+            <h1 className="text-sm font-semibold text-[var(--text-1)]">Hekim İşlem Listesi</h1>
             <p className="text-sm" style={{ color: 'var(--text-3)' }}>Hekim işlem listesi modülü</p>
           </div>
         </div>
@@ -734,7 +734,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-2" style={{ color: 'var(--text-2)' }}>Kayıtlı Dosya Mevcut</h3>
+              <h3 className="text-[15px] font-semibold mb-2" style={{ color: 'var(--text-1)' }}>Kayıtlı Dosya Mevcut</h3>
               <p className="text-sm max-w-md mx-auto mb-1" style={{ color: 'var(--text-3)' }}>
                 {savedFileInfo.fileName}
               </p>
@@ -771,7 +771,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 </svg>
               </div>
-              <h3 className="text-lg font-semibold mb-2" style={{ color: 'var(--text-2)' }}>Veri Bekleniyor</h3>
+              <h3 className="text-[15px] font-semibold mb-2" style={{ color: 'var(--text-1)' }}>Veri Bekleniyor</h3>
               <p className="text-sm max-w-md mx-auto" style={{ color: 'var(--text-3)' }}>
                 Hekim İşlem Listesi verilerini görüntülemek için Excel dosyası yükleyiniz.
               </p>
@@ -861,17 +861,17 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
           {/* Tablo */}
           <div
             ref={tableRef}
-            className="border rounded-xl overflow-auto max-h-[600px] custom-scrollbar"
+            className="border rounded-xl overflow-auto max-h-[600px] custom-scrollbar relative z-10"
             style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}
           >
             <table className="w-full text-sm border-collapse">
               <thead className="sticky top-0 z-10 backdrop-blur-xl">
-                <tr style={{ background: 'var(--surface-2)', borderBottom: '1px solid var(--table-separator)' }}>
-                  <th className="px-3 py-2.5 text-left text-[10px] font-bold status-warning uppercase tracking-wider whitespace-nowrap w-[40px]" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>
+                <tr style={{ background: 'var(--surface-2)' }}>
+                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap w-[40px]" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>
                   {tableColumns.map(col => (
                     <th
                       key={col.key}
-                      className={`px-3 py-2.5 text-[10px] font-bold status-warning uppercase tracking-wider whitespace-nowrap ${
+                      className={`px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap ${
                         col.align === 'right' ? 'text-right' : 'text-left'
                       }`}
                       style={{ minWidth: col.minW, borderRight: '1px solid var(--table-separator)' }}
@@ -892,17 +892,17 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                       onMouseEnter={e => { e.currentTarget.style.background = 'var(--surface-hover)'; }}
                       onMouseLeave={e => { e.currentTarget.style.background = idx % 2 === 0 ? 'var(--table-zebra)' : 'transparent'; }}
                     >
-                      <td className="px-3 py-2.5 text-xs font-mono" style={{ color: 'var(--text-muted)', borderRight: '1px solid var(--table-separator)', minHeight: '44px' }}>{globalIdx}</td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] font-mono" style={{ borderRight: '1px solid var(--table-separator)', minHeight: '44px' }}>{globalIdx}</td>
                       {tableColumns.map(col => {
                         const val = row[col.key];
                         const isNumeric = col.align === 'right';
                         return (
                           <td
                             key={col.key}
-                            className={`px-3 py-2.5 text-xs whitespace-nowrap ${
-                              isNumeric ? 'text-right font-mono' : ''
+                            className={`px-5 py-3 text-[13px] whitespace-nowrap ${
+                              isNumeric ? 'text-right font-semibold text-[var(--text-2)] font-mono' : 'font-semibold text-[var(--text-1)]'
                             }`}
-                            style={{ borderRight: '1px solid var(--table-separator)', color: isNumeric ? 'var(--text-2)' : 'var(--text-3)', minHeight: '44px' }}
+                            style={{ borderRight: '1px solid var(--table-separator)', minHeight: '44px' }}
                           >
                             {isNumeric && typeof val === 'number' ? formatNumber(val) : String(val || '')}
                           </td>

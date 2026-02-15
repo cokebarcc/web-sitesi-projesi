@@ -567,8 +567,9 @@ const GreenAreaDailyRateTable = forwardRef<GreenAreaDailyRateTableRef, GreenArea
       <div className="px-6 py-4" style={{ borderBottom: '1px solid var(--border-1)' }}>
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
-            <h3 className="text-lg font-bold" style={{ color: 'var(--text-1)' }}>
-              ŞANLIURFA İLİ ACİL SERVİS GÜNLÜK YEŞİL ALAN HASTA ORANLARI %
+            <h3 className="text-base font-semibold flex items-center gap-2" style={{ color: 'var(--text-1)' }}>
+              <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+              Şanlıurfa İli Acil Servis Günlük Yeşil Alan Hasta Oranları %
             </h3>
             {formatDateRange && (
               <p className="text-sm font-medium status-success mt-1">
@@ -696,21 +697,20 @@ const GreenAreaDailyRateTable = forwardRef<GreenAreaDailyRateTableRef, GreenArea
         <table className="w-full text-sm" style={{ borderCollapse: 'collapse' }}>
           <thead className="sticky top-0 z-20 backdrop-blur-xl">
             <tr style={{ background: 'var(--surface-2)' }}>
-              <th className="sticky left-0 z-30 px-4 py-3 text-left text-[10px] font-semibold uppercase tracking-wider min-w-[180px] whitespace-nowrap backdrop-blur-xl"
-                  style={{ color: 'var(--text-muted)', background: 'var(--surface-2)', borderBottom: '1px solid var(--table-separator, var(--border-1))' }}>
+              <th className="sticky left-0 z-30 px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[180px] whitespace-nowrap backdrop-blur-xl"
+                  style={{ background: 'var(--surface-2)' }}>
                 Kurum
               </th>
               {sortedDates.map(date => (
                 <th
                   key={date}
-                  className="px-2 py-3 text-center text-[10px] font-semibold uppercase tracking-wider min-w-[60px]"
-                  style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--table-separator, var(--border-1))' }}
+                  className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[60px]"
                 >
                   {formatDateHeader(date)}
                 </th>
               ))}
-              <th className="sticky right-0 z-30 px-4 py-3 text-center text-[10px] font-semibold uppercase tracking-wider min-w-[140px] backdrop-blur-xl"
-                  style={{ color: 'var(--text-muted)', background: 'var(--surface-2)', borderBottom: '1px solid var(--table-separator, var(--border-1))' }}>
+              <th className="sticky right-0 z-30 px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[140px] backdrop-blur-xl"
+                  style={{ background: 'var(--surface-2)' }}>
                 Trend Eğrisi
               </th>
             </tr>
@@ -729,14 +729,14 @@ const GreenAreaDailyRateTable = forwardRef<GreenAreaDailyRateTableRef, GreenArea
                   style={{ background: rowBg }}
                   data-row-index={idx}
                 >
-                  <td className="sticky left-0 z-10 px-4 py-3 font-medium whitespace-nowrap"
-                      style={{ color: 'var(--text-1)', borderBottom: '1px solid var(--table-separator, var(--border-1))', background: stickyBg, verticalAlign: 'middle' }}>
+                  <td className="sticky left-0 z-10 px-5 py-3 whitespace-nowrap border-b border-[var(--table-separator)]"
+                      style={{ background: stickyBg, verticalAlign: 'middle' }}>
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold tabular-nums w-4 text-right flex-shrink-0" style={{ color: 'var(--text-muted)' }}>
+                      <span className="text-[10px] font-bold tabular-nums w-4 text-right flex-shrink-0 text-[var(--text-2)]">
                         {idx + 1}
                       </span>
                       <span data-avg-bar className="w-[3px] rounded-full flex-shrink-0" style={{ backgroundColor: getAvgBarColor(row.trend), height: '16px' }}></span>
-                      <span className="text-xs font-semibold">
+                      <span className="text-[13px] font-semibold text-[var(--text-1)]">
                         {getShortHospitalName(row.hospitalName)}
                       </span>
                     </div>
@@ -747,15 +747,15 @@ const GreenAreaDailyRateTable = forwardRef<GreenAreaDailyRateTableRef, GreenArea
                       <td
                         key={date}
                         data-rate-val={rate !== null ? rate.toFixed(1) : ''}
-                        className={`px-2 py-3 text-center font-bold text-[13px] ${getRateColor(rate)}`}
-                        style={{ borderBottom: '1px solid var(--table-separator, var(--border-1))', verticalAlign: 'middle' }}
+                        className={`px-5 py-3 text-center font-semibold text-[13px] border-b border-[var(--table-separator)] ${getRateColor(rate)}`}
+                        style={{ verticalAlign: 'middle' }}
                       >
                         {rate !== null ? `${rate.toFixed(1)}` : '-'}
                       </td>
                     );
                   })}
-                  <td className="sticky right-0 z-10 px-4 py-3"
-                      style={{ borderBottom: '1px solid var(--table-separator, var(--border-1))', background: stickyBg, verticalAlign: 'middle' }}>
+                  <td className="sticky right-0 z-10 px-5 py-3 border-b border-[var(--table-separator)]"
+                      style={{ background: stickyBg, verticalAlign: 'middle' }}>
                     <div className="flex justify-center">
                       <Sparkline
                         values={row.trend}
@@ -772,7 +772,7 @@ const GreenAreaDailyRateTable = forwardRef<GreenAreaDailyRateTableRef, GreenArea
             {/* İl Geneli Satırı - Sadece showProvinceTotals true ise göster */}
             {showProvinceTotals && (
               <tr style={{ background: 'rgba(52, 211, 153, 0.06)' }} className="font-bold min-h-[44px]">
-                <td className="sticky left-0 z-10 px-4 py-3 font-bold status-success"
+                <td className="sticky left-0 z-10 px-5 py-3 text-[13px] font-semibold status-success"
                     style={{ borderTop: '2px solid rgba(52, 211, 153, 0.2)', background: 'rgba(52, 211, 153, 0.06)' }}>
                   {provinceTotals.hospitalName}
                 </td>
@@ -782,14 +782,14 @@ const GreenAreaDailyRateTable = forwardRef<GreenAreaDailyRateTableRef, GreenArea
                     <td
                       key={date}
                       data-rate-val={rate !== null ? rate.toFixed(1) : ''}
-                      className={`px-2 py-3 text-center font-bold text-[13px] ${getRateColor(rate)}`}
+                      className={`px-5 py-3 text-center font-semibold text-[13px] ${getRateColor(rate)}`}
                       style={{ borderTop: '2px solid rgba(52, 211, 153, 0.2)' }}
                     >
                       {rate !== null ? `${rate.toFixed(1)}` : '-'}
                     </td>
                   );
                 })}
-                <td className="sticky right-0 z-10 px-4 py-3"
+                <td className="sticky right-0 z-10 px-5 py-3"
                     style={{ borderTop: '2px solid rgba(52, 211, 153, 0.2)', background: 'rgba(52, 211, 153, 0.06)' }}>
                   <div className="flex justify-center">
                     <Sparkline
@@ -808,7 +808,7 @@ const GreenAreaDailyRateTable = forwardRef<GreenAreaDailyRateTableRef, GreenArea
       </div>
 
       {/* Renk açıklaması */}
-      <div className="px-6 py-3 flex items-center gap-4 text-xs" style={{ borderTop: '1px solid var(--table-separator, var(--border-1))', color: 'var(--text-muted)' }}>
+      <div className="px-6 py-3 flex items-center gap-4 text-xs" style={{ borderTop: '1px solid var(--table-separator, var(--border-1))', color: 'var(--text-2)' }}>
         <span className="font-medium">Oran Renkleri:</span>
         <span className="flex items-center gap-1">
           <span className="w-3 h-3 rounded bg-emerald-500/30"></span> %65+

@@ -92,7 +92,7 @@ const GlassCard: React.FC<GlassCardProps> = ({
       onClick={onClick}
       style={style}
       className={[
-        `relative rounded-2xl border ${overflowVisible ? 'overflow-visible' : 'overflow-hidden'}`,
+        `relative isolate rounded-2xl border ${overflowVisible ? 'overflow-visible' : 'overflow-hidden'}`,
         showInnerEffects ? 'backdrop-blur-xl' : 'backdrop-blur-sm',
         // ── Surface + Border + Shadow (variant-aware) ──
         getVariantBase(variant, isDark),
@@ -104,10 +104,10 @@ const GlassCard: React.FC<GlassCardProps> = ({
         className,
       ].join(' ')}
     >
-      {/* Inner highlight — only for default & elevated */}
+      {/* Inner highlight — only for default & elevated (z-[-1] stays below all content) */}
       {showInnerEffects && (
         <div
-          className="pointer-events-none absolute inset-0 rounded-2xl"
+          className="pointer-events-none absolute inset-0 rounded-2xl z-[-1]"
           style={{
             background: isDark
               ? 'linear-gradient(135deg, rgba(255,255,255,0.03) 0%, transparent 50%, rgba(0,0,0,0.08) 100%)'
@@ -115,15 +115,15 @@ const GlassCard: React.FC<GlassCardProps> = ({
           }}
         />
       )}
-      {/* Edge ring — adds crisp boundary */}
+      {/* Edge ring — adds crisp boundary (z-[-1] stays below all content) */}
       <div className={[
-        'pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset',
+        'pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-inset z-[-1]',
         isDark ? 'ring-white/[0.06]' : 'ring-black/[0.06]',
       ].join(' ')} />
-      {/* Top highlight — light mode: white glow from top for depth (default & elevated only) */}
+      {/* Top highlight — light mode: white glow from top for depth (z-[-1] stays below all content) */}
       {showInnerEffects && !isDark && (
         <div
-          className="pointer-events-none absolute inset-x-0 top-0 h-12 rounded-t-2xl"
+          className="pointer-events-none absolute inset-x-0 top-0 h-12 rounded-t-2xl z-[-1]"
           style={{
             background: 'linear-gradient(to bottom, rgba(255,255,255,0.60) 0%, transparent 100%)',
           }}

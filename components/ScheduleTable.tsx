@@ -2,6 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import { AppointmentData } from '../types';
 import { MONTHS, YEARS } from '../constants';
+import { toTitleCaseTR } from '../utils/formatters';
 import { GlassCard } from './ui';
 
 interface ScheduleTableProps {
@@ -71,7 +72,7 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({ data, selectedBranch, onI
       <GlassCard isDark={isDark} hover={false} padding="" className="overflow-hidden">
         <div className="p-10 border-b flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4" style={{ borderColor: 'var(--border-2)' }}>
           <div>
-            <h4 className="text-2xl font-black tracking-tight uppercase" style={{ color: 'var(--text-1)' }}>Çalışma Cetveli: {selectedMonth} {selectedYear}</h4>
+            <h4 className="text-[15px] font-semibold flex items-center gap-2" style={{ color: 'var(--text-1)' }}><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Çalışma Cetveli: {selectedMonth} {selectedYear}</h4>
             <p className="text-xs mt-1 font-bold tracking-wide" style={{ color: 'var(--text-3)' }}>Hekimlerin {selectedMonth} {selectedYear} dönemine ait tüm faaliyetleri aşağıda listelenmiştir.</p>
           </div>
           <GlassCard isDark={isDark} variant="flat" hover={false} padding="p-6" className="text-right min-w-[140px] flex flex-col items-center">
@@ -79,34 +80,34 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({ data, selectedBranch, onI
             <p className="text-[10px] font-black uppercase tracking-widest mt-2" style={{ color: 'var(--text-3)' }}>Toplam Kayıt</p>
           </GlassCard>
         </div>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto relative z-10">
           <table className="w-full text-left border-collapse">
-            <thead className="border-b" style={{ background: 'var(--surface-3)', borderColor: 'var(--border-2)' }}>
+            <thead className="border-b border-[var(--table-separator)]" style={{ background: 'var(--surface-2)' }}>
               <tr>
-                <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>Hekim Adı</th>
-                <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>Aksiyon / Faaliyet</th>
-                <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-3)' }}>Gün Sayısı</th>
-                <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>MHRS Kapasite</th>
-                <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-3)' }}>İşlem</th>
+                <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Hekim Adı</th>
+                <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Aksiyon / Faaliyet</th>
+                <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] text-center border-b border-[var(--table-separator)]">Gün Sayısı</th>
+                <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">MHRS Kapasite</th>
+                <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] text-center border-b border-[var(--table-separator)]">İşlem</th>
               </tr>
             </thead>
             <tbody className="divide-y" style={{ '--tw-divide-color': 'var(--border-2)' } as React.CSSProperties}>
               {sortedData.length > 0 ? sortedData.map((item) => (
                 <tr key={item.id} className="hover:bg-blue-50/20 transition-colors group">
-                  <td className="px-10 py-6">
-                    <p className="font-black uppercase leading-tight text-sm" style={{ color: 'var(--text-1)' }}>{item.doctorName}</p>
-                    <p className="text-[10px] font-bold uppercase tracking-tight mt-1" style={{ color: 'var(--text-3)' }}>{item.specialty}</p>
+                  <td className="px-5 py-3">
+                    <p className="font-semibold leading-tight text-[13px]" style={{ color: 'var(--text-1)' }}>{toTitleCaseTR(item.doctorName)}</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-tight mt-1" style={{ color: 'var(--text-2)' }}>{toTitleCaseTR(item.specialty)}</p>
                   </td>
-                  <td className="px-10 py-6">
+                  <td className="px-5 py-3">
                     <span className={`px-4 py-1.5 rounded-xl text-[10px] font-black border tracking-wider uppercase ${getActionBadgeColor(item.actionType)}`}>
                       {(item.actionType || 'BELİRSİZ')}
                     </span>
                   </td>
-                  <td className="px-10 py-6 text-center font-black text-sm" style={{ color: 'var(--text-2)' }}>{item.daysCount} GÜN</td>
-                  <td className="px-10 py-6">
+                  <td className="px-5 py-3 text-center font-semibold text-[13px]" style={{ color: 'var(--text-2)' }}>{item.daysCount} GÜN</td>
+                  <td className="px-5 py-3">
                     {item.totalSlots && item.totalSlots > 0 ? (
                       <div className="w-48">
-                        <div className="flex justify-between text-[10px] font-black mb-1.5 uppercase" style={{ color: 'var(--text-3)' }}>
+                        <div className="flex justify-between text-[10px] font-semibold mb-1.5 uppercase" style={{ color: 'var(--text-2)' }}>
                           <span>%{Math.round((item.bookedSlots! / item.totalSlots) * 100)} Tahmin</span>
                           <span className="text-blue-600">{item.totalSlots} Kapasite</span>
                         </div>
@@ -115,23 +116,23 @@ const ScheduleTable: React.FC<ScheduleTableProps> = ({ data, selectedBranch, onI
                         </div>
                       </div>
                     ) : (
-                      <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>
+                      <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider" style={{ color: 'var(--text-2)' }}>
                         <div className="w-2 h-2 rounded-full" style={{ background: 'var(--surface-2)' }}></div>
                         Poliklinik Dışı
                       </div>
                     )}
                   </td>
-                  <td className="px-10 py-6 text-center">
-                    <button onClick={() => { if(confirmingId === item.id) { onDelete(item.id); setConfirmingId(null); } else setConfirmingId(item.id); }} 
+                  <td className="px-5 py-3 text-center">
+                    <button onClick={() => { if(confirmingId === item.id) { onDelete(item.id); setConfirmingId(null); } else setConfirmingId(item.id); }}
                       className={`px-6 py-2.5 rounded-2xl transition-all font-black text-[10px] border shadow-sm ${confirmingId === item.id ? 'bg-rose-600 text-white border-rose-500' : 'bg-white hover:text-rose-600'}`}
-                      style={confirmingId !== item.id ? { color: 'var(--text-3)', borderColor: 'var(--border-2)' } : undefined}>
+                      style={confirmingId !== item.id ? { color: 'var(--text-2)', borderColor: 'var(--border-2)' } : undefined}>
                       {confirmingId === item.id ? "SİLİNSİN Mİ?" : "SİL"}
                     </button>
                   </td>
                 </tr>
               )) : (
                 <tr>
-                  <td colSpan={5} className="px-10 py-48 text-center" style={{ color: 'var(--text-3)' }}>
+                  <td colSpan={5} className="px-5 py-48 text-center" style={{ color: 'var(--text-2)' }}>
                     <div className="flex flex-col items-center gap-8">
                       <div className="w-24 h-24 rounded-full flex items-center justify-center shadow-inner" style={{ background: 'var(--surface-3)' }}>
                         <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24" style={{ color: 'var(--text-3)' }}><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>

@@ -58,17 +58,6 @@ export const MODULE_GROUPS: Record<string, ModuleGroup> = {
       { key: 'gorenManuel', label: 'Manuel Hesaplama' },
     ],
   },
-  hazirlama: {
-    label: 'Hazirlama',
-    icon: 'settings',
-    color: '#06b6d4',
-    modules: [
-      { key: 'analysisModule', label: 'Analiz Modulu' },
-      { key: 'performancePlanning', label: 'AI Planlama' },
-      { key: 'schedulePlanning', label: 'Cetvel Planlama' },
-      { key: 'presentation', label: 'Sunum' },
-    ],
-  },
   destek: {
     label: 'Destek',
     icon: 'chat',

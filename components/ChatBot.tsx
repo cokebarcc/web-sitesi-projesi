@@ -176,7 +176,7 @@ const ChatBot: React.FC<ChatBotProps> = ({ appointmentData, hbysData }) => {
             </svg>
           </div>
           <div>
-            <h2 className="text-xl font-black tracking-tight" style={{ color: 'var(--text-1)' }}>AI Danışman Paneli</h2>
+            <h2 className="text-sm font-semibold" style={{ color: 'var(--text-1)' }}>AI Danışman Paneli</h2>
             <p className="text-xs font-bold uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>Organizasyon ve Performans Analizi</p>
           </div>
         </div>
@@ -306,7 +306,7 @@ const ChatBot: React.FC<ChatBotProps> = ({ appointmentData, hbysData }) => {
                 </svg>
               </div>
               <div>
-                <h3 className="text-xl font-black" style={{ color: 'var(--text-1)' }}>Doğal Ses Ayarları</h3>
+                <h3 className="text-[15px] font-semibold" style={{ color: 'var(--text-1)' }}>Doğal Ses Ayarları</h3>
                 <p className="text-sm" style={{ color: 'var(--text-3)' }}>ElevenLabs API anahtarı gerekli</p>
               </div>
             </div>

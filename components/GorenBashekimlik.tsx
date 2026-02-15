@@ -118,16 +118,18 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
   return (
     <div className="space-y-4 animate-in fade-in duration-700 pb-24">
       {/* Üst Panel: Başlık ve Yükleme */}
-      <GlassCard isDark={isDark} hover={false} padding="p-10" className="flex flex-col md:flex-row justify-between items-center gap-6">
-        <div>
-          <h2 className="text-3xl font-black tracking-tighter uppercase" style={{ color: 'var(--text-1)' }}>GÖREN Başarı Sıralaması</h2>
-          <p className="font-bold uppercase text-[10px] tracking-[0.2em] mt-1" style={{ color: 'var(--text-muted)' }}>İller Arası Stratejik Performans Kıyaslama</p>
+      <GlassCard isDark={isDark} hover={false} padding="p-10" className="relative">
+        <div className="relative z-10 flex flex-col md:flex-row justify-between items-center gap-6">
+          <div>
+            <h2 className="text-3xl font-black tracking-tighter uppercase" style={{ color: 'var(--text-1)' }}>GÖREN Başarı Sıralaması</h2>
+            <p className="font-bold uppercase text-[10px] tracking-[0.2em] mt-1" style={{ color: 'var(--text-muted)' }}>İller Arası Stratejik Performans Kıyaslama</p>
+          </div>
+          <label className="text-white px-10 py-5 rounded-2xl font-black text-xs shadow-xl cursor-pointer transition-all active:scale-95 flex items-center gap-3" style={{ background: 'var(--accent)' }}>
+            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
+            MATRİS EXCEL YÜKLE
+            <input type="file" className="hidden" accept=".xlsx, .xls" onChange={handleFileUpload} />
+          </label>
         </div>
-        <label className="text-white px-10 py-5 rounded-2xl font-black text-xs shadow-xl cursor-pointer transition-all active:scale-95 flex items-center gap-3" style={{ background: 'var(--accent)' }}>
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
-          MATRİS EXCEL YÜKLE
-          <input type="file" className="hidden" accept=".xlsx, .xls" onChange={handleFileUpload} />
-        </label>
       </GlassCard>
 
       {cityResults.length > 0 ? (
@@ -143,18 +145,18 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
             {/* Sol: Liderlik Tablosu */}
             <GlassCard isDark={isDark} hover={false} padding="p-0" className="lg:col-span-7">
-              <div className="p-8 flex justify-between items-center" style={{ borderBottom: '1px solid var(--border-1)', background: 'var(--surface-2)' }}>
-                <h3 className="text-xl font-black uppercase" style={{ color: 'var(--text-1)' }}>Tüm İller Sıralaması</h3>
+              <div className="relative z-10 p-8 flex justify-between items-center" style={{ borderBottom: '1px solid var(--border-1)', background: 'var(--surface-2)' }}>
+                <h3 className="flex items-center gap-2 text-[15px] font-semibold" style={{ color: 'var(--text-1)' }}><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Tüm İller Sıralaması</h3>
                 <span className="text-white text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-widest" style={{ background: 'var(--accent)' }}>{cityResults.length} İL ANALİZ EDİLDİ</span>
               </div>
-              <div className="overflow-y-auto max-h-[700px] custom-scrollbar">
+              <div className="overflow-y-auto max-h-[700px] custom-scrollbar relative z-10">
                 <table className="w-full text-left">
                   <thead className="sticky top-0 z-10 backdrop-blur-xl" style={{ background: 'var(--surface-2)' }}>
                     <tr>
-                      <th className="px-8 py-4 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-1)' }}>SIRA</th>
-                      <th className="px-8 py-4 min-h-[44px] text-[10px] font-black uppercase tracking-widest" style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-1)' }}>İL ADI</th>
-                      <th className="px-8 py-4 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-1)' }}>TOPLAM PUAN</th>
-                      <th className="px-8 py-4 min-h-[44px] text-[10px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-muted)', borderBottom: '1px solid var(--border-1)' }}>BAŞARI %</th>
+                      <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] text-center border-b border-[var(--table-separator)]">SIRA</th>
+                      <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">İL ADI</th>
+                      <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] text-center border-b border-[var(--table-separator)]">TOPLAM PUAN</th>
+                      <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] text-center border-b border-[var(--table-separator)]">BAŞARI %</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -167,21 +169,21 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
                         onMouseEnter={(e) => { if (selectedCityName !== res.city) e.currentTarget.style.background = 'var(--surface-hover)' }}
                         onMouseLeave={(e) => { if (selectedCityName !== res.city) e.currentTarget.style.background = '' }}
                       >
-                        <td className="px-8 py-4 text-center">
+                        <td className="px-5 py-3 text-center">
                           <span
                             className="w-8 h-8 rounded-full flex items-center justify-center font-black text-xs"
                             style={res.rank! <= 3
                               ? { background: 'var(--accent)', color: '#fff' }
-                              : { background: 'var(--surface-2)', color: 'var(--text-muted)' }}
+                              : { background: 'var(--surface-2)', color: 'var(--text-2)' }}
                           >
                             {res.rank}
                           </span>
                         </td>
-                        <td className="px-8 py-4">
-                          <p className="font-black uppercase text-sm" style={{ color: 'var(--text-1)' }}>{res.city}</p>
+                        <td className="px-5 py-3">
+                          <p className="font-black uppercase text-[13px] text-[var(--text-1)]">{res.city}</p>
                         </td>
-                        <td className="px-8 py-4 text-center font-bold" style={{ color: 'var(--text-2)' }}>{res.totalScore}</td>
-                        <td className="px-8 py-4 text-center">
+                        <td className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-1)]">{res.totalScore}</td>
+                        <td className="px-5 py-3 text-center">
                           <div className="flex flex-col items-center gap-1">
                              <span className={`text-xs font-black ${res.achievementRate >= 80 ? 'text-emerald-600' : res.achievementRate >= 60 ? 'text-amber-600' : 'text-rose-600'}`}>
                                %{res.achievementRate}
@@ -208,7 +210,7 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
                     <div className="flex justify-between items-start mb-10">
                       <div>
                         <p className="text-blue-400 text-[10px] font-black uppercase tracking-[0.3em] mb-2">İL PERFORMANS KARNESİ</p>
-                        <h3 className="text-4xl font-black tracking-tighter uppercase">{selectedCity.city}</h3>
+                        <h3 className="text-4xl font-black tracking-tighter">{selectedCity.city}</h3>
                       </div>
                       <div className="bg-white/10 px-6 py-4 rounded-3xl border border-white/10 text-center">
                         <p className="text-[10px] font-black uppercase mb-1" style={{ color: 'var(--text-3)' }}>GENEL SIRA</p>
@@ -228,7 +230,7 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
                     </div>
 
                     <div className="space-y-6">
-                       <h4 className="text-xs font-black uppercase tracking-widest border-b border-white/10 pb-4" style={{ color: 'var(--text-3)' }}>GÖSTERGE BAZLI KIYASLAMA</h4>
+                       <h4 className="text-xs font-black tracking-widest border-b border-white/10 pb-4" style={{ color: 'var(--text-3)' }}>Gösterge Bazlı Kıyaslama</h4>
                        <div className="h-[300px] w-full">
                           <ResponsiveContainer width="100%" height="100%">
                             <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
@@ -255,7 +257,9 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
                 </GlassCard>
               ) : (
                 <GlassCard isDark={isDark} hover={false} padding="p-20" variant="outlined" className="text-center">
-                  <p className="font-bold italic" style={{ color: 'var(--text-3)' }}>Detaylı analiz için sıralamadan bir il seçiniz.</p>
+                  <div className="relative z-10">
+                    <p className="font-bold italic" style={{ color: 'var(--text-3)' }}>Detaylı analiz için sıralamadan bir il seçiniz.</p>
+                  </div>
                 </GlassCard>
               )}
             </div>
@@ -263,8 +267,9 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
 
           {/* Görsel Kıyaslama Grafiği */}
           <GlassCard isDark={isDark} hover={false} padding="p-12" variant="elevated">
+             <div className="relative z-10">
              <div className="flex justify-between items-center mb-10">
-                <h3 className="text-xl font-black uppercase" style={{ color: 'var(--text-1)' }}>İL BAZLI GENEL BAŞARI DAĞILIMI</h3>
+                <h3 className="flex items-center gap-2 text-[15px] font-semibold" style={{ color: 'var(--text-1)' }}><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>İl Bazlı Genel Başarı Dağılımı</h3>
                 <div className="flex gap-4">
                    <div className="flex items-center gap-2">
                       <div className="w-3 h-3 bg-emerald-500 rounded"></div>
@@ -294,16 +299,19 @@ const GorenBashekimlik: React.FC<GorenBashekimlikProps> = ({ theme = 'dark' }) =
                    </BarChart>
                 </ResponsiveContainer>
              </div>
+             </div>
           </GlassCard>
         </div>
       ) : (
-        <GlassCard isDark={isDark} hover={false} padding="p-32" variant="outlined" className="text-center flex flex-col items-center gap-8">
+        <GlassCard isDark={isDark} hover={false} padding="p-32" variant="outlined" className="text-center">
+           <div className="relative z-10 flex flex-col items-center gap-8">
            <div className="w-24 h-24 rounded-full flex items-center justify-center shadow-inner" style={{ background: 'var(--surface-2)', color: 'var(--text-2)' }}>
              <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" /></svg>
            </div>
            <div>
-             <h4 className="text-2xl font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>Matris Verisi Bekleniyor</h4>
+             <h4 className="text-2xl font-black tracking-widest" style={{ color: 'var(--text-3)' }}>Matris Verisi Bekleniyor</h4>
              <p className="font-medium max-w-md mx-auto mt-2 italic" style={{ color: 'var(--text-3)' }}>Görselde paylaştığınız; İllerin satırlarda, göstergelerin sütunlarda olduğu Excel tablosunu yükleyiniz.</p>
+           </div>
            </div>
         </GlassCard>
       )}
@@ -321,7 +329,7 @@ const PodiumCard = ({ rank, data, color, cardStyle, isWinner }: { rank: number; 
        >
           {rank}
        </div>
-       <h4 className="text-xl font-black uppercase mb-1">{data.city}</h4>
+       <h4 className="text-xl font-black mb-1">{data.city}</h4>
        <p className="text-[10px] font-black uppercase opacity-60 mb-4 tracking-widest">SIRALAMA: {rank}</p>
        <div className="text-center">
           <p className="text-2xl font-black leading-none">{data.totalScore}</p>

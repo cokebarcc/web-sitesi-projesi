@@ -150,7 +150,7 @@ const SessionManagement: React.FC<SessionManagementProps> = ({ currentUserEmail 
       {/* Header */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h1 className="text-2xl font-bold" style={{ color: 'var(--text-1)' }}>
+          <h1 className="text-sm font-semibold text-[var(--text-1)]">
             Oturum Yönetimi
           </h1>
           <p className="text-sm mt-1" style={{ color: 'var(--text-muted)' }}>
@@ -255,16 +255,16 @@ const SessionManagement: React.FC<SessionManagementProps> = ({ currentUserEmail 
               </p>
             </div>
           ) : (
-            <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-2)' }}>
+            <div className="rounded-2xl overflow-hidden relative z-10" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-2)' }}>
               <table className="w-full">
                 <thead>
-                  <tr style={{ background: 'var(--surface-3)' }}>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Durum</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Kullanıcı</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Cihaz / Tarayıcı</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Giriş Zamanı</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Son Aktivite</th>
-                    <th className="px-4 py-3 text-right text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>İşlem</th>
+                  <tr style={{ background: 'var(--surface-2)' }}>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Durum</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Kullanıcı</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Cihaz / Tarayıcı</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Giriş Zamanı</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Son Aktivite</th>
+                    <th className="px-5 py-3 text-right text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">İşlem</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -279,7 +279,7 @@ const SessionManagement: React.FC<SessionManagementProps> = ({ currentUserEmail 
                         onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--surface-hover)'; }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                       >
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-3">
                           <div className="flex items-center gap-2">
                             <div
                               className="w-2.5 h-2.5 rounded-full"
@@ -311,34 +311,34 @@ const SessionManagement: React.FC<SessionManagementProps> = ({ currentUserEmail 
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-3">
                           <div>
-                            <div className="text-sm font-semibold" style={{ color: 'var(--text-1)' }}>
+                            <div className="text-[13px] font-semibold text-[var(--text-1)]">
                               {session.displayName || '-'}
                             </div>
-                            <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                            <div className="text-[10px] text-[var(--text-2)]">
                               {session.email}
                             </div>
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
-                          <div className="text-sm" style={{ color: 'var(--text-2)' }}>
+                        <td className="px-5 py-3">
+                          <div className="text-[13px] font-semibold text-[var(--text-1)]">
                             {session.os}
                           </div>
-                          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                          <div className="text-[10px] text-[var(--text-2)]">
                             {session.browser}
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
-                          <div className="text-sm" style={{ color: 'var(--text-2)' }}>
+                        <td className="px-5 py-3">
+                          <div className="text-[13px] font-semibold text-[var(--text-1)]">
                             {formatTime(session.loginAt)}
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
-                          <div className={`text-sm ${
+                        <td className="px-5 py-3">
+                          <div className={`text-[13px] font-semibold ${
                             session.status === 'online' ? 'status-success'
                             : session.status === 'idle' ? 'status-warning'
                             : ''
@@ -347,7 +347,7 @@ const SessionManagement: React.FC<SessionManagementProps> = ({ currentUserEmail 
                           </div>
                         </td>
 
-                        <td className="px-4 py-3 text-right">
+                        <td className="px-5 py-3 text-right">
                           <button
                             onClick={() => handleTerminate(session.sessionId, session.email)}
                             disabled={terminatingId === session.sessionId}
@@ -407,16 +407,16 @@ const SessionManagement: React.FC<SessionManagementProps> = ({ currentUserEmail 
               </p>
             </div>
           ) : (
-            <div className="rounded-2xl overflow-hidden" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-2)' }}>
+            <div className="rounded-2xl overflow-hidden relative z-10" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-2)' }}>
               <table className="w-full">
                 <thead>
-                  <tr style={{ background: 'var(--surface-3)' }}>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Kullanıcı</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Cihaz / Tarayıcı</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Giriş</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Çıkış</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Süre</th>
-                    <th className="px-4 py-3 text-left text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Neden</th>
+                  <tr style={{ background: 'var(--surface-2)' }}>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Kullanıcı</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Cihaz / Tarayıcı</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Giriş</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Çıkış</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Süre</th>
+                    <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">Neden</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -430,45 +430,45 @@ const SessionManagement: React.FC<SessionManagementProps> = ({ currentUserEmail 
                         onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--surface-hover)'; }}
                         onMouseLeave={(e) => { e.currentTarget.style.background = 'transparent'; }}
                       >
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-3">
                           <div>
-                            <div className="text-sm font-semibold" style={{ color: 'var(--text-1)' }}>
+                            <div className="text-[13px] font-semibold text-[var(--text-1)]">
                               {log.displayName || '-'}
                             </div>
-                            <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                            <div className="text-[10px] text-[var(--text-2)]">
                               {log.email}
                             </div>
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
-                          <div className="text-sm" style={{ color: 'var(--text-2)' }}>
+                        <td className="px-5 py-3">
+                          <div className="text-[13px] font-semibold text-[var(--text-1)]">
                             {log.os}
                           </div>
-                          <div className="text-xs" style={{ color: 'var(--text-muted)' }}>
+                          <div className="text-[10px] text-[var(--text-2)]">
                             {log.browser}
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
-                          <div className="text-sm" style={{ color: 'var(--text-2)' }}>
+                        <td className="px-5 py-3">
+                          <div className="text-[13px] font-semibold text-[var(--text-1)]">
                             {formatTime(log.loginAt)}
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
-                          <div className="text-sm" style={{ color: 'var(--text-2)' }}>
+                        <td className="px-5 py-3">
+                          <div className="text-[13px] font-semibold text-[var(--text-1)]">
                             {formatTime(log.logoutAt)}
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
-                          <div className="text-sm" style={{ color: 'var(--text-2)' }}>
+                        <td className="px-5 py-3">
+                          <div className="text-[13px] font-semibold text-[var(--text-1)]">
                             {getDuration(log.loginAt, log.logoutAt)}
                           </div>
                         </td>
 
-                        <td className="px-4 py-3">
+                        <td className="px-5 py-3">
                           <span
                             className="text-xs font-semibold px-2 py-1 rounded-lg"
                             style={{

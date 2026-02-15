@@ -587,11 +587,11 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
         <GlassCard isDark={isDark} hover={false} padding="p-8" className="mb-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
-              <h2 className="text-3xl font-black tracking-tight flex items-center gap-3 uppercase leading-normal" style={{ color: 'var(--text-1)' }}>
+              <h2 className="text-sm font-semibold text-[var(--text-1)] flex items-center gap-3 uppercase">
                 <span className="w-2.5 h-10 bg-indigo-600 rounded-full"></span>
                 KONSOLİDE ANALİZ PANELİ
               </h2>
-              <p className="text-[10px] font-black uppercase tracking-[0.2em] mt-1" style={{ color: 'var(--text-3)' }}>
+              <p className="text-[10px] mt-1 text-[var(--text-muted)] uppercase">
                 GÖRSELLEŞTİRME • AI PLANLAMA • GEÇMİŞ DÖNEM KIYASLAMA
               </p>
             </div>
@@ -623,7 +623,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
             className="absolute top-8 right-8 opacity-0 group-hover/chart1:opacity-100 z-20" 
           />
           <div className="flex flex-col sm:flex-row justify-between items-center mb-10 gap-4">
-            <h4 className="text-xl font-black uppercase tracking-tighter italic underline decoration-indigo-500 decoration-4 underline-offset-8 leading-relaxed" style={{ color: 'var(--text-1)' }}>Kapasite Kullanım Analizi</h4>
+            <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Kapasite Kullanım Analizi</h4>
             <div className="flex gap-6 items-center flex-wrap justify-center">
               <div className="flex items-center gap-2"><div className="w-3 h-3 bg-[#e11d48] rounded-full"></div><span className="text-[10px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>KAPASİTE ALTI</span></div>
               <div className="flex items-center gap-2"><div className="w-3 h-3 bg-[#f59e0b] rounded-full"></div><span className="text-[10px] font-black uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>NORMAL</span></div>
@@ -688,7 +688,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
           />
           <div className="flex flex-col sm:flex-row justify-between items-start mb-10 gap-4">
             <div>
-              <h4 className="text-xl font-black uppercase tracking-tighter italic underline decoration-emerald-500 decoration-4 underline-offset-8 leading-relaxed" style={{ color: 'var(--text-1)' }}>Cerrahi Verimlilik Matrisi</h4>
+              <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Cerrahi Verimlilik Matrisi</h4>
               <p className="text-[10px] font-bold mt-2 uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>KURUM ORTALAMASI: {hospitalSurgeryAverage.toFixed(1)} VAKA/GÜN</p>
             </div>
             <div className="flex items-center gap-4 flex-wrap">
@@ -764,7 +764,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
             />
             <div className="p-10 border-b flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6" style={{ background: 'var(--bg-app)', borderColor: 'var(--border-2)' }}>
               <div>
-                <h4 className="text-2xl font-black uppercase tracking-tight leading-normal" style={{ color: 'var(--text-1)' }}>AI Planlama: Özet Değişim Tablosu</h4>
+                <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>AI Planlama: Özet Değişim Tablosu</h4>
                 <p className="text-xs mt-1 font-bold uppercase tracking-widest" style={{ color: 'var(--text-3)' }}>Planlama Modülü Tarafından Önerilen Net Değişimler</p>
               </div>
               <div className="flex flex-wrap items-center gap-4">
@@ -777,33 +777,33 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
                  </div>
               </div>
             </div>
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto relative z-10">
               <table className="w-full text-left table-auto">
                 <thead className="sticky top-0 z-10 border-b backdrop-blur-xl" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
                   <tr>
-                    <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Hekim Adı</th>
-                    <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Branş</th>
-                    <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-muted)' }}>Poliklinik Farkı</th>
-                    <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest text-center" style={{ color: 'var(--text-muted)' }}>Ameliyat Farkı</th>
-                    <th className="px-10 py-6 text-[11px] font-black uppercase tracking-widest" style={{ color: 'var(--text-muted)' }}>Analiz Özeti</th>
+                    <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Hekim Adı</th>
+                    <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Branş</th>
+                    <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Poliklinik Farkı</th>
+                    <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Ameliyat Farkı</th>
+                    <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Analiz Özeti</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y" style={{ borderColor: 'var(--border-1)' }}>
                   {changedProposals.map((prop, idx) => (
                     <tr key={idx} className="transition-colors min-h-[44px]" style={{ background: idx % 2 === 0 ? 'transparent' : 'var(--surface-hover)' }} onMouseEnter={(e) => e.currentTarget.style.background = 'var(--surface-hover)'} onMouseLeave={(e) => e.currentTarget.style.background = idx % 2 === 0 ? 'transparent' : 'var(--surface-hover)'}>
-                      <td className="px-10 py-6"><p className="font-black uppercase text-sm leading-normal" style={{ color: 'var(--text-1)' }}>{prop.doctorName}</p></td>
-                      <td className="px-10 py-6"><p className="text-[10px] font-bold uppercase leading-normal" style={{ color: 'var(--text-muted)' }}>{prop.specialty}</p></td>
-                      <td className="px-10 py-6 text-center">
+                      <td className="px-5 py-3 text-[13px]"><p className="font-black uppercase leading-normal" style={{ color: 'var(--text-1)' }}>{prop.doctorName}</p></td>
+                      <td className="px-5 py-3 text-[13px]"><p className="font-semibold uppercase leading-normal" style={{ color: 'var(--text-1)' }}>{prop.specialty}</p></td>
+                      <td className="px-5 py-3 text-[13px] text-center">
                         <span className={`px-4 py-2 rounded-xl text-[10px] font-black border tracking-wider uppercase ${prop.polyDiff! > 0 ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-rose-100 text-rose-700 border-rose-200'}`}>
                           {prop.polyDiff! > 0 ? '+' : ''}{prop.polyDiff} Gün
                         </span>
                       </td>
-                      <td className="px-10 py-6 text-center">
+                      <td className="px-5 py-3 text-[13px] text-center">
                         <span className={`px-4 py-2 rounded-xl text-[10px] font-black border tracking-wider uppercase ${prop.surgDiff! > 0 ? 'bg-emerald-100 text-emerald-700 border-emerald-200' : 'bg-rose-100 text-rose-700 border-rose-200'}`}>
                           {prop.surgDiff! > 0 ? '+' : ''}{prop.surgDiff} Gün
                         </span>
                       </td>
-                      <td className="px-10 py-6 min-w-[300px]"><p className="text-[10px] font-bold italic leading-snug" style={{ color: 'var(--text-3)' }}>{prop.decSummary}</p></td>
+                      <td className="px-5 py-3 text-[13px] min-w-[300px]"><p className="font-semibold italic leading-snug" style={{ color: 'var(--text-1)' }}>{prop.decSummary}</p></td>
                     </tr>
                   ))}
                 </tbody>
@@ -816,8 +816,8 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
       {/* 4. SEKSİYON: GEÇMİŞ DÖNEM DEĞİŞİMLERİ */}
       <div className="space-y-12">
         <div className="px-4 py-2 border-l-8 border-[#e11d48] flex justify-between items-center">
-            <h3 className="text-4xl font-black tracking-tighter uppercase italic leading-none" style={{ color: 'var(--text-1)' }}>
-              GEÇMİŞ DÖNEM ANALİZ MERKEZİ
+            <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2">
+              <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Geçmiş Dönem Analiz Merkezi
             </h3>
         </div>
 
@@ -849,8 +849,8 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
             {/* Branş Kartları Grid */}
             <div className="space-y-6 relative group/branchgrid">
                 <div className="flex justify-between items-center px-4">
-                  <h3 className="text-xl font-black uppercase tracking-tight flex items-center gap-3 leading-normal" style={{ color: 'var(--text-1)' }}>
-                      <div className="w-1.5 h-6 bg-blue-600 rounded-full"></div>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-3">
+                      <div className="w-1.5 h-4 bg-blue-600 rounded-full"></div>
                       Branş Bazlı Kapasite Değişimleri (Sadece Kayıp Portföyü)
                   </h3>
                   <PngButton onClick={() => downloadAsPng(branchGridRef, 'Brans_Bazli_Kapasite_Degisimleri')} label="GRİDİ İNDİR" />
@@ -859,7 +859,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
                 {pastAnalysis.branchResults.map((br, idx) => (
                     <GlassCard key={idx} isDark={isDark} hover={true} padding="p-12 pt-14" className="relative group">
                     <div className="flex justify-between items-start mb-8">
-                        <h4 className="text-sm font-black uppercase tracking-tighter line-clamp-1 pr-12 leading-relaxed" style={{ color: 'var(--text-1)' }}>{br.name}</h4>
+                        <h4 className="text-[15px] font-semibold text-[var(--text-1)] line-clamp-1 pr-12">{br.name}</h4>
                         <span className={`absolute top-8 right-8 text-white text-[10px] font-black px-3 py-1.5 rounded-xl shadow-lg ${br.capacity.diff >= 0 ? 'bg-emerald-600 shadow-emerald-200' : 'bg-[#e11d48] shadow-rose-200'}`}>
                           {br.capacity.diff > 0 ? '+' : ''}{br.capacity.diff}
                         </span>
@@ -882,9 +882,9 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
             {/* Kayıp Analiz Kartları */}
             <div className="space-y-10 mt-16">
               <div className="flex justify-between items-center px-4">
-                <h3 className="text-2xl font-black uppercase tracking-tighter italic flex items-center gap-4 leading-normal" style={{ color: 'var(--text-1)' }}>
-                  <div className="w-2 h-8 bg-[#e11d48] rounded-full"></div>
-                  KAYIP ANALİZ KARTLARI
+                <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-4">
+                  <div className="w-1.5 h-4 bg-[#e11d48] rounded-full"></div>
+                  Kayıp Analiz Kartları
                 </h3>
                 <button 
                   onClick={handleDownloadCardsPdf} 
@@ -906,7 +906,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
                     />
                     <div className="p-6 flex justify-between items-center" style={{ background: 'var(--bg-app)' }}>
                       <div className="truncate pr-4">
-                        <h4 className="text-[12px] font-black uppercase truncate leading-normal" style={{ color: 'var(--text-1)' }}>{doc.doctorName}</h4>
+                        <h4 className="text-[12px] font-black truncate leading-normal" style={{ color: 'var(--text-1)' }}>{doc.doctorName}</h4>
                         <p className="text-[9px] font-bold uppercase tracking-tighter truncate mt-1 leading-normal" style={{ color: 'var(--text-3)' }}>{doc.branchName}</p>
                       </div>
                       <span className="bg-[#e11d48] text-white text-[9px] font-black px-2 py-1 rounded-lg uppercase whitespace-nowrap shadow-lg">Kayıp</span>
@@ -936,7 +936,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
                         <div className="space-y-2">
                           {Object.entries(doc.actions).filter(([_, m]: any) => m.diff !== 0).map(([act, m]: any, actIdx) => (
                             <div key={actIdx} className="flex justify-between items-center text-[11px] font-bold leading-normal">
-                              <span className="uppercase truncate pr-2 leading-normal" style={{ color: 'var(--text-muted)' }}>{act}</span>
+                              <span className="uppercase truncate pr-2 leading-normal" style={{ color: 'var(--text-2)' }}>{act}</span>
                               <span className={`font-black whitespace-nowrap px-2 py-0.5 rounded leading-normal ${m.diff < 0 ? 'text-[#e11d48] bg-rose-50' : 'text-emerald-600 bg-emerald-50'}`}>{m.diff > 0 ? '+' : ''}{m.diff}G</span>
                             </div>
                           ))}
@@ -952,8 +952,8 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
             {/* Konsolide Liste Tablosu */}
             <div className="space-y-8 mt-16 group/ctable relative">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6 px-4">
-                 <h3 className="text-3xl font-black uppercase tracking-tighter italic flex items-center gap-4 leading-normal" style={{ color: 'var(--text-1)' }}>
-                   <div className="w-2 h-10 rounded-full" style={{ background: 'var(--text-1)' }}></div>
+                 <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-4">
+                   <div className="w-1.5 h-4 rounded-full" style={{ background: 'var(--text-1)' }}></div>
                    Konsolide Değişim Listesi
                  </h3>
                  <div className="flex flex-wrap gap-4">
@@ -970,35 +970,35 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
               </div>
               <div ref={consolidatedTableRef}>
               <GlassCard isDark={isDark} hover={false} padding="p-0" className="overflow-hidden" variant="elevated">
-                <div className="overflow-x-auto">
+                <div className="overflow-x-auto relative z-10">
                   <table className="w-full text-left table-auto">
                     <thead className="sticky top-0 z-10 border-b backdrop-blur-xl" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
                       <tr>
-                        <th className="px-12 py-8 text-[12px] font-black uppercase tracking-[0.2em] leading-normal" style={{ color: 'var(--text-muted)' }}>Hekim Adı</th>
-                        <th className="px-12 py-8 text-[12px] font-black uppercase tracking-[0.2em] leading-normal" style={{ color: 'var(--text-muted)' }}>Branş</th>
-                        <th className="px-10 py-8 text-[12px] font-black uppercase tracking-[0.2em] text-center leading-normal" style={{ color: 'var(--text-muted)' }}>Eski Kap</th>
-                        <th className="px-10 py-8 text-[12px] font-black uppercase tracking-[0.2em] text-center leading-normal" style={{ color: 'var(--text-muted)' }}>Yeni Kap</th>
-                        <th className="px-10 py-8 text-[12px] font-black uppercase tracking-[0.2em] text-center leading-normal" style={{ color: 'var(--text-muted)' }}>Fark</th>
-                        <th className="px-12 py-8 text-[12px] font-black uppercase tracking-[0.2em] leading-normal" style={{ color: 'var(--text-muted)' }}>Aksiyon Değişimleri</th>
+                        <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Hekim Adı</th>
+                        <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Branş</th>
+                        <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Eski Kap</th>
+                        <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Yeni Kap</th>
+                        <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-center border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Fark</th>
+                        <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)]" style={{ color: 'var(--text-2)' }}>Aksiyon Değişimleri</th>
                       </tr>
                     </thead>
                     <tbody className="divide-y" style={{ borderColor: 'var(--border-1)' }}>
                       {allDroppedDoctorsTableData.map((row, idx) => (
                         <tr key={idx} className="transition-colors min-h-[44px]" style={{ cursor: 'default', background: idx % 2 === 0 ? 'transparent' : 'var(--surface-hover)' }} onMouseEnter={(e) => e.currentTarget.style.background = 'var(--surface-hover)'} onMouseLeave={(e) => e.currentTarget.style.background = idx % 2 === 0 ? 'transparent' : 'var(--surface-hover)'}>
-                          <td className="px-12 py-8 font-black uppercase text-sm leading-normal" style={{ color: 'var(--text-1)' }}>{row.name}</td>
-                          <td className="px-12 py-8 text-[11px] font-bold uppercase leading-normal" style={{ color: 'var(--text-muted)' }}>{row.branch}</td>
-                          <td className="px-10 py-8 text-center text-xs font-bold leading-normal" style={{ color: 'var(--text-3)' }}>{row.initial}</td>
-                          <td className="px-10 py-8 text-center text-xs font-black leading-normal" style={{ color: 'var(--text-2)' }}>{row.final}</td>
-                          <td className="px-10 py-8 text-center leading-normal"><span className="bg-rose-100 text-[#e11d48] px-5 py-2 rounded-2xl font-black text-[11px] border border-rose-200 leading-normal">{row.diff}</span></td>
-                          <td className="px-12 py-8 min-w-[300px] leading-normal"><p className="text-[11px] font-bold text-indigo-600 italic leading-snug">{row.actions || 'Kapasite düşüşü aksiyon değişikliği ile açıklanmıyor.'}</p></td>
+                          <td className="px-5 py-3 text-[13px] font-black uppercase leading-normal" style={{ color: 'var(--text-1)' }}>{row.name}</td>
+                          <td className="px-5 py-3 text-[13px] font-semibold uppercase leading-normal" style={{ color: 'var(--text-2)' }}>{row.branch}</td>
+                          <td className="px-5 py-3 text-[13px] text-center font-semibold leading-normal" style={{ color: 'var(--text-2)' }}>{row.initial}</td>
+                          <td className="px-5 py-3 text-[13px] text-center font-semibold leading-normal" style={{ color: 'var(--text-2)' }}>{row.final}</td>
+                          <td className="px-5 py-3 text-[13px] text-center leading-normal"><span className="bg-rose-100 text-[#e11d48] px-5 py-2 rounded-2xl font-black text-[11px] border border-rose-200 leading-normal">{row.diff}</span></td>
+                          <td className="px-5 py-3 text-[13px] min-w-[300px] leading-normal"><p className="font-semibold text-indigo-600 italic leading-snug">{row.actions || 'Kapasite düşüşü aksiyon değişikliği ile açıklanmıyor.'}</p></td>
                         </tr>
                       ))}
                       <tr className="font-black" style={{ background: 'var(--bg-app)', color: 'var(--text-1)' }}>
-                        <td className="px-12 py-10 text-[13px] uppercase tracking-[0.3em] leading-normal" colSpan={2}>GENEL ANALİZ TOPLAMI (TÜM KAYIPLAR)</td>
-                        <td className="px-10 py-10 text-center text-base leading-normal">{tableTotals.initial.toLocaleString('tr-TR')}</td>
-                        <td className="px-10 py-10 text-center text-base leading-normal">{tableTotals.final.toLocaleString('tr-TR')}</td>
-                        <td className="px-10 py-10 text-center leading-normal"><span className="bg-[#e11d48] text-white px-8 py-3 rounded-2xl text-sm border border-rose-400 shadow-2xl leading-normal">{tableTotals.diff.toLocaleString('tr-TR')}</span></td>
-                        <td className="px-12 py-10 text-[10px] italic leading-normal" style={{ color: 'var(--text-3)' }}>Kayıp yaşayanların toplam kümülatif verisidir.</td>
+                        <td className="px-5 py-3 text-[13px] uppercase tracking-[0.3em] leading-normal" colSpan={2}>GENEL ANALİZ TOPLAMI (TÜM KAYIPLAR)</td>
+                        <td className="px-5 py-3 text-[13px] text-center leading-normal">{tableTotals.initial.toLocaleString('tr-TR')}</td>
+                        <td className="px-5 py-3 text-[13px] text-center leading-normal">{tableTotals.final.toLocaleString('tr-TR')}</td>
+                        <td className="px-5 py-3 text-[13px] text-center leading-normal"><span className="bg-[#e11d48] text-white px-8 py-3 rounded-2xl text-sm border border-rose-400 shadow-2xl leading-normal">{tableTotals.diff.toLocaleString('tr-TR')}</span></td>
+                        <td className="px-5 py-3 text-[13px] italic leading-normal" style={{ color: 'var(--text-3)' }}>Kayıp yaşayanların toplam kümülatif verisidir.</td>
                       </tr>
                     </tbody>
                   </table>
@@ -1043,7 +1043,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
                       <div className="flex items-center gap-6 mb-12">
                         <div className="w-20 h-20 bg-indigo-600 rounded-[32px] flex items-center justify-center font-black text-3xl text-white shadow-2xl shadow-indigo-200">AI</div>
                         <div>
-                          <h3 className="text-3xl font-black tracking-tighter uppercase leading-normal" style={{ color: 'var(--text-1)' }}>STRATEJİK YÖNETİCİ ANALİZ RAPORU</h3>
+                          <h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Stratejik Yönetici Analiz Raporu</h3>
                           <p className="text-indigo-600 font-bold text-xs uppercase tracking-widest mt-1">VERİ ODAKLI KURUMSAL KARAR DESTEK SİSTEMİ</p>
                         </div>
                       </div>
@@ -1086,7 +1086,7 @@ const AnalysisModule: React.FC<AnalysisModuleProps> = ({
                <svg className="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
              </div>
              <div>
-               <h4 className="text-2xl font-black uppercase tracking-[0.3em] leading-normal" style={{ color: 'var(--text-3)' }}>Karşılaştırmalı Veri Bekleniyor</h4>
+               <h4 className="text-[15px] font-semibold text-[var(--text-3)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Karşılaştırmalı Veri Bekleniyor</h4>
                <p className="font-medium max-w-xl mx-auto mt-4 italic leading-relaxed text-sm" style={{ color: 'var(--text-3)' }}>Analiz yapmak için lütfen "Geçmiş Dönem Değişimleri" sekmesinden ilk ve son cetvelleri yükleyiniz. Veriler buraya otomatik yansıyacaktır.</p>
              </div>
           </GlassCard>

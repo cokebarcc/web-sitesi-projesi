@@ -169,7 +169,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>
           </div>
-          <h3 className="text-2xl font-black tracking-tight mb-3" style={{ color: 'var(--text-1)' }}>Hizmet Girişim SUT Analizörü</h3>
+          <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)] mb-3"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hizmet Girişim SUT Analizörü</h3>
           <p className="mb-8 font-medium leading-relaxed" style={{ color: 'var(--text-3)' }}>Hastanelerin SUT kodlu girişimsel faaliyetlerini karşılaştırmak için Excel dosyasını yükleyiniz.</p>
           <label className="inline-flex items-center gap-3 bg-blue-600 text-white px-10 py-5 rounded-3xl font-black shadow-xl hover:bg-blue-700 cursor-pointer transition-all active:scale-95">
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M12 4v16m8-8H4" /></svg>
@@ -185,7 +185,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
     <div className="space-y-4 pb-24 animate-in fade-in duration-700">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
         <div>
-          <h2 className="text-3xl font-black tracking-tight uppercase" style={{ color: 'var(--text-1)' }}>Hizmet Girişim Analizi (SUT)</h2>
+          <h2 className="text-sm font-semibold text-[var(--text-1)] uppercase">Hizmet Girişim Analizi (SUT)</h2>
           <p className="font-medium" style={{ color: 'var(--text-3)' }}>Hastaneler arası karşılaştırmalı risk ve performans matrisi</p>
         </div>
         <div className="flex gap-3">
@@ -210,7 +210,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <GlassCard isDark={isDark} hover={false} padding="p-10">
-          <h3 className="text-xl font-black mb-8 tracking-tight uppercase" style={{ color: 'var(--text-1)' }}>Hastaneler Arası Toplam Hacim</h3>
+          <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)] mb-8"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hastaneler Arası Toplam Hacim</h3>
           <div className="h-[400px]">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={hospitalComparisonData} layout="vertical" margin={{ left: 80, right: 40 }}>
@@ -226,7 +226,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
 
         <GlassCard isDark={isDark} hover={false} padding="p-10">
           <div className="flex justify-between items-start mb-8">
-            <h3 className="text-xl font-black tracking-tight uppercase" style={{ color: 'var(--text-1)' }}>İşlem Bazlı Yoğunluk</h3>
+            <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)]"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>İşlem Bazlı Yoğunluk</h3>
             <select value={selectedHospital} onChange={(e) => setSelectedHospital(e.target.value)} className="rounded-xl px-4 py-2 text-xs font-black text-blue-600 outline-none" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-1)' }}>
               {hospitalList.map(h => <option key={h} value={h}>{h}</option>)}
             </select>
@@ -250,7 +250,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
           <div className="absolute top-0 right-0 w-96 h-96 bg-rose-500/10 rounded-full -mr-48 -mt-48 blur-3xl"></div>
           <div className="flex items-center gap-5 mb-10 relative z-10">
              <div className="w-14 h-14 bg-rose-600 rounded-3xl flex items-center justify-center font-black text-xl shadow-xl border border-rose-400/30">AI</div>
-             <h3 className="text-2xl font-black tracking-tight">Hizmet Girişim Stratejik Risk Raporu</h3>
+             <h3 className="flex items-center gap-2 text-[15px] font-semibold text-[var(--text-1)]"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Hizmet Girişim Stratejik Risk Raporu</h3>
           </div>
           <div className="prose prose-invert max-w-none relative z-10">
             {aiAnalysis.split('\n').map((line, lineIdx) => {
@@ -273,7 +273,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
            <div>
              <div className="flex items-center gap-3 mb-1">
                <div className="w-3 h-8 bg-rose-600 rounded-full"></div>
-               <h3 className="text-2xl font-black tracking-tight" style={{ color: 'var(--text-1)' }}>Risk Grubundaki İşlemler</h3>
+               <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Risk Grubundaki İşlemler</h3>
              </div>
              <p className="text-sm font-medium" style={{ color: 'var(--text-3)' }}>Ortalamanın 2.5 katından fazla olan anomaliler (Filtrelenebilir ve Sıralanabilir)</p>
            </div>
@@ -296,7 +296,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
            </div>
         </div>
         
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto relative z-10">
           <table className="w-full">
             <thead className="sticky top-0 z-10 backdrop-blur-xl" style={{ background: 'var(--surface-2)' }}>
               <tr>
@@ -311,20 +311,20 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
             <tbody className="divide-y" style={{ '--tw-divide-color': 'var(--table-separator)' } as React.CSSProperties}>
               {filteredAndSortedRisks.length > 0 ? filteredAndSortedRisks.map((item, idx) => (
                 <tr key={idx} className="min-h-[44px] transition-colors group" style={{ ['--hover-bg' as string]: 'var(--surface-hover)' }} onMouseEnter={e => (e.currentTarget.style.background = 'var(--surface-hover)')} onMouseLeave={e => (e.currentTarget.style.background = '')}>
-                  <td className="px-8 py-6">
-                    <span className="font-black text-xs uppercase" style={{ color: 'var(--text-1)' }}>{item.hospital}</span>
+                  <td className="px-5 py-3">
+                    <span className="font-semibold text-[13px]" style={{ color: 'var(--text-1)' }}>{item.hospital}</span>
                   </td>
-                  <td className="px-8 py-6">
-                    <p className="font-bold text-sm leading-tight group-hover:text-rose-600 transition-colors uppercase" style={{ color: 'var(--text-1)' }}>{item.name}</p>
-                    <span className="text-[10px] font-black tracking-widest" style={{ color: 'var(--text-3)' }}>{item.code}</span>
+                  <td className="px-5 py-3">
+                    <p className="font-semibold text-[13px] leading-tight group-hover:text-rose-600 transition-colors uppercase" style={{ color: 'var(--text-1)' }}>{item.name}</p>
+                    <span className="text-[10px] font-semibold tracking-wider" style={{ color: 'var(--text-2)' }}>{item.code}</span>
                   </td>
-                  <td className="px-8 py-6 text-center">
-                    <span className="text-lg font-black" style={{ color: 'var(--text-1)' }}>{item.count.toLocaleString('tr-TR')}</span>
+                  <td className="px-5 py-3 text-center">
+                    <span className="text-[13px] font-semibold" style={{ color: 'var(--text-1)' }}>{item.count.toLocaleString('tr-TR')}</span>
                   </td>
-                  <td className="px-8 py-6 text-center">
-                    <span className="text-sm font-bold" style={{ color: 'var(--text-3)' }}>{item.avg}</span>
+                  <td className="px-5 py-3 text-center">
+                    <span className="text-[13px] font-semibold" style={{ color: 'var(--text-2)' }}>{item.avg}</span>
                   </td>
-                  <td className="px-8 py-6 text-center">
+                  <td className="px-5 py-3 text-center">
                     <div className="flex flex-col items-center gap-1">
                       <span className="text-sm font-black text-rose-600">%{item.percentage}</span>
                       <div className="w-16 h-1.5 rounded-full overflow-hidden" style={{ background: 'var(--surface-3)' }}>
@@ -332,7 +332,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
                       </div>
                     </div>
                   </td>
-                  <td className="px-8 py-6 text-center">
+                  <td className="px-5 py-3 text-center">
                     <div className="inline-flex items-center gap-2 bg-rose-100 text-rose-700 px-3 py-1.5 rounded-xl text-xs font-black border border-rose-200">
                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
                        {item.ratio}x
@@ -341,7 +341,7 @@ const ServiceInterventionAnalysis: React.FC<ServiceInterventionAnalysisProps> = 
                 </tr>
               )) : (
                 <tr>
-                  <td colSpan={6} className="px-8 py-20 text-center">
+                  <td colSpan={6} className="px-5 py-20 text-center">
                     <p className="font-black uppercase tracking-[0.2em]" style={{ color: 'var(--text-2)' }}>Kayıt bulunamadı.</p>
                   </td>
                 </tr>
@@ -367,14 +367,13 @@ const SortableHeader = ({ label, sortKey, currentSort, onSort, center, highlight
   
   return (
     <th
-      className={`px-8 py-5 min-h-[44px] cursor-pointer select-none group/header ${center ? 'text-center' : 'text-left'} transition-colors`}
-      style={{ borderBottom: '1px solid var(--table-separator)' }}
+      className={`px-5 py-3 min-h-[44px] cursor-pointer select-none group/header ${center ? 'text-center' : 'text-left'} transition-colors border-b border-[var(--table-separator)]`}
       onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--surface-hover)')}
       onMouseLeave={(e) => (e.currentTarget.style.background = '')}
       onClick={() => onSort(sortKey)}
     >
-      <div className={`inline-flex items-center gap-2 ${center ? 'justify-center' : ''} ${highlight ? 'text-rose-600' : ''}`} style={!highlight ? { color: 'var(--text-3)' } : undefined}>
-        <span className="text-[11px] font-black uppercase tracking-widest">{label}</span>
+      <div className={`inline-flex items-center gap-2 ${center ? 'justify-center' : ''} ${highlight ? 'text-rose-600' : ''}`} style={!highlight ? { color: 'var(--text-2)' } : undefined}>
+        <span className="text-[10px] font-semibold uppercase tracking-wider">{label}</span>
         <div className={`transition-all duration-300 ${isActive ? 'opacity-100' : 'opacity-0 group-hover/header:opacity-50'}`}>
           {isActive && currentSort.direction === 'asc' ? (
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 15l7-7 7 7" /></svg>
