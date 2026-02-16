@@ -202,13 +202,7 @@
 }
 
 .goren-module .g-kpi-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  border-radius: var(--g-radius-xl) var(--g-radius-xl) 0 0;
+  display: none;
 }
 
 .goren-module .g-kpi-card:hover {
@@ -217,41 +211,7 @@
   border-color: var(--g-border-strong);
 }
 
-/* KPI accent top bars */
-.goren-module .g-kpi-card--indigo::before { background: var(--g-kpi-indigo); }
-.goren-module .g-kpi-card--purple::before { background: var(--g-kpi-purple); }
-.goren-module .g-kpi-card--emerald::before { background: var(--g-kpi-emerald); }
-.goren-module .g-kpi-card--violet::before { background: var(--g-kpi-violet); }
-.goren-module .g-kpi-card--amber::before { background: var(--g-kpi-amber); }
-.goren-module .g-kpi-card--rose::before { background: var(--g-kpi-rose); }
-.goren-module .g-kpi-card--orange::before { background: var(--g-kpi-orange); }
-
-/* Hero Card (Big score card) */
-.goren-module .g-hero-card {
-  position: relative;
-  background: linear-gradient(135deg, #4f46e5 0%, #6d28d9 50%, #4f46e5 100%);
-  border-radius: var(--g-radius-xl);
-  padding: var(--g-space-8) var(--g-space-10);
-  box-shadow: 0 20px 40px -12px rgba(79, 70, 229, 0.35);
-  overflow: hidden;
-}
-
-.goren-module .g-hero-card::after {
-  content: '';
-  position: absolute;
-  top: -50%;
-  right: -20%;
-  width: 60%;
-  height: 200%;
-  background: radial-gradient(ellipse, rgba(255,255,255,0.08) 0%, transparent 70%);
-  pointer-events: none;
-}
-
-[data-theme="dark"] .goren-module .g-hero-card {
-  background: linear-gradient(135deg, rgba(79, 70, 229, 0.3) 0%, rgba(109, 40, 217, 0.2) 50%, rgba(79, 70, 229, 0.3) 100%);
-  border: 1px solid rgba(129, 140, 248, 0.2);
-  box-shadow: 0 20px 40px -12px rgba(79, 70, 229, 0.15);
-}
+/* KPI accent top bars — disabled, using inline rose bar instead */
 
 /* Section Card (chart containers, recommendation panel, etc.) */
 .goren-module .g-section-card {
@@ -292,10 +252,8 @@
 }
 
 .goren-module .g-text-meta {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
   color: var(--g-text-muted);
 }
 

@@ -708,39 +708,6 @@ export const GorenModule: React.FC<GorenModuleProps> = ({
         />
       )}
 
-      {/* BH için Toplam Puan Büyük Kart */}
-      {totalDirectGP !== null && (
-        <div className="g-hero-card">
-          <div className="flex items-center justify-between relative z-10">
-            <div>
-              <p className="text-xs font-medium" style={{ color: 'rgba(255,255,255,0.7)', marginBottom: '8px' }}>
-                {filterState.institutionName || 'Seçili Kurum'} — {MONTHS[filterState.month - 1]} {filterState.year}
-              </p>
-              <h2 className="tabular-nums" style={{ fontSize: '48px', fontWeight: 900, color: '#ffffff', lineHeight: 1.1, marginBottom: '8px' }}>
-                {totalDirectGP}
-                <span style={{ fontSize: '22px', fontWeight: 400, color: 'rgba(255,255,255,0.6)', marginLeft: '8px' }}>/ {definitions.reduce((sum, d) => sum + d.maxPoints, 0)} puan</span>
-              </h2>
-              <p className="text-sm" style={{ color: 'rgba(255,255,255,0.7)' }}>
-                Dönem İçi Toplam Performans Puanı
-              </p>
-            </div>
-            <div className="text-right">
-              <div style={{
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                width: '96px', height: '96px', borderRadius: '50%',
-                background: 'rgba(255,255,255,0.15)', border: '3px solid rgba(255,255,255,0.25)',
-                backdropFilter: 'blur(8px)'
-              }}>
-                <span className="tabular-nums" style={{ fontSize: '28px', fontWeight: 800, color: '#ffffff' }}>
-                  %{summary ? summary.achievementRate.toFixed(0) : '0'}
-                </span>
-              </div>
-              <p className="text-xs" style={{ color: 'rgba(255,255,255,0.6)', marginTop: '8px' }}>Başarı Oranı</p>
-            </div>
-          </div>
-        </div>
-      )}
-
       {/* Özet Kartları */}
       <GorenSummaryCards
         summary={summary}

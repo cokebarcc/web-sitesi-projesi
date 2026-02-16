@@ -493,28 +493,11 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
 
   return (
     <div className="p-8">
-      {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center gap-3 mb-2">
-          <div className="w-10 h-10 bg-gradient-to-br from-amber-500 to-orange-600 rounded-xl flex items-center justify-center">
-            <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
-            </svg>
-          </div>
-          <div>
-            <h1 className="text-sm font-semibold text-[var(--text-1)]">Hekim İşlem Listesi</h1>
-            <p className="text-sm" style={{ color: 'var(--text-3)' }}>Hekim işlem listesi modülü</p>
-          </div>
-        </div>
-      </div>
-
       {/* Veri Yükleme Filtre Paneli */}
       <GlassCard isDark={isDark} hover={false} padding="p-5" className="mb-6 relative z-[100]">
         <div className="flex items-center gap-2 mb-4">
-          <svg className="w-4 h-4 status-warning" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
-          </svg>
-          <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>Veri Yükleme</span>
+          <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+          <span className="text-[13px] font-semibold text-[var(--text-2)]">Veri Yükleme</span>
         </div>
 
         <div className="flex flex-wrap gap-3 items-end">
@@ -572,7 +555,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
           <button
             onClick={() => fileInputRef.current?.click()}
             disabled={uploadLoading || firebaseLoading}
-            className="px-5 py-2 h-[38px] bg-amber-600 text-white rounded-xl font-semibold text-sm hover:bg-amber-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 shadow-md"
+            className="px-5 py-2 h-[38px] bg-rose-500 text-white rounded-xl font-semibold text-[13px] hover:bg-rose-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {uploadLoading ? (
               <>
@@ -603,7 +586,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
           <button
             onClick={handleLoadSavedFile}
             disabled={firebaseLoading || uploadLoading}
-            className="px-5 py-2 h-[38px] bg-emerald-600 text-white rounded-xl font-semibold text-sm hover:bg-emerald-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 shadow-md"
+            className="px-5 py-2 h-[38px] bg-rose-500 text-white rounded-xl font-semibold text-[13px] hover:bg-rose-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {firebaseLoading ? (
               <>
@@ -626,9 +609,9 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
           {/* Rol Grubu Badge + Temizle */}
           <div className="flex items-center gap-2 ml-auto">
             {seciliKurumBilgisi && (
-              <div className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/20 rounded-lg px-3 py-1.5">
-                <span className="text-[10px] font-bold text-amber-400/70 uppercase tracking-wider">Rol</span>
-                <span className="text-sm font-black status-warning">{seciliKurumBilgisi.rolGrubu}</span>
+              <div className="flex items-center gap-2 bg-[var(--surface-2)] border border-[var(--border-1)] rounded-lg px-3 py-1.5">
+                <span className="text-[10px] font-semibold text-[var(--text-3)]">Rol</span>
+                <span className="text-[13px] font-bold text-[var(--text-1)]">{seciliKurumBilgisi.rolGrubu}</span>
               </div>
             )}
             {hasSelection && (
@@ -691,14 +674,10 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
         <div className="flex gap-1 mb-4 rounded-xl border p-1 inline-flex" style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}>
           <button
             onClick={() => setActiveTab('liste')}
-            className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${
-              activeTab === 'liste'
-                ? 'bg-amber-600 text-white shadow-md'
-                : ''
-            }`}
-            style={activeTab !== 'liste' ? { color: 'var(--text-3)' } : undefined}
+            className="px-5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 shadow-sm"
+            style={activeTab === 'liste' ? { background: '#f43f5e', color: '#ffffff' } : { color: 'var(--text-2)', background: 'transparent' }}
             onMouseEnter={e => { if (activeTab !== 'liste') { e.currentTarget.style.color = 'var(--text-1)'; e.currentTarget.style.background = 'var(--surface-hover)'; } }}
-            onMouseLeave={e => { if (activeTab !== 'liste') { e.currentTarget.style.color = 'var(--text-3)'; e.currentTarget.style.background = 'transparent'; } }}
+            onMouseLeave={e => { if (activeTab !== 'liste') { e.currentTarget.style.color = 'var(--text-2)'; e.currentTarget.style.background = 'transparent'; } }}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
@@ -707,14 +686,10 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
           </button>
           <button
             onClick={() => setActiveTab('analiz')}
-            className={`px-5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 ${
-              activeTab === 'analiz'
-                ? 'bg-amber-600 text-white shadow-md'
-                : ''
-            }`}
-            style={activeTab !== 'analiz' ? { color: 'var(--text-3)' } : undefined}
+            className="px-5 py-2 rounded-xl text-sm font-semibold transition-all flex items-center gap-2 shadow-sm"
+            style={activeTab === 'analiz' ? { background: '#f43f5e', color: '#ffffff' } : { color: 'var(--text-2)', background: 'transparent' }}
             onMouseEnter={e => { if (activeTab !== 'analiz') { e.currentTarget.style.color = 'var(--text-1)'; e.currentTarget.style.background = 'var(--surface-hover)'; } }}
-            onMouseLeave={e => { if (activeTab !== 'analiz') { e.currentTarget.style.color = 'var(--text-3)'; e.currentTarget.style.background = 'transparent'; } }}
+            onMouseLeave={e => { if (activeTab !== 'analiz') { e.currentTarget.style.color = 'var(--text-2)'; e.currentTarget.style.background = 'transparent'; } }}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -729,8 +704,8 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
         <GlassCard isDark={isDark} hover={false} padding="p-12" className="text-center">
           {savedFileInfo ? (
             <>
-              <div className="w-16 h-16 bg-emerald-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-[var(--surface-2)] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-[var(--text-3)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10" />
                 </svg>
               </div>
@@ -744,7 +719,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
               <button
                 onClick={handleLoadSavedFile}
                 disabled={firebaseLoading}
-                className="px-8 py-3 bg-emerald-600 text-white rounded-xl font-bold text-sm hover:bg-emerald-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3 mx-auto shadow-md"
+                className="px-8 py-3 bg-rose-500 text-white rounded-xl font-semibold text-[13px] hover:bg-rose-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-3 mx-auto"
               >
                 {firebaseLoading ? (
                   <>
@@ -766,8 +741,8 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
             </>
           ) : (
             <>
-              <div className="w-16 h-16 bg-amber-500/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-                <svg className="w-8 h-8 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="w-16 h-16 bg-[var(--surface-2)] rounded-2xl flex items-center justify-center mx-auto mb-4">
+                <svg className="w-8 h-8 text-[var(--text-3)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
                 </svg>
               </div>
@@ -790,38 +765,41 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
           {summary && (
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">
               <GlassCard isDark={isDark} hover={false} padding="p-3" variant="flat">
-                <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Toplam Satır</p>
+                <p className="text-[11px] font-semibold mb-1" style={{ color: 'var(--text-3)' }}>Toplam Satır</p>
                 <p className="text-lg font-black" style={{ color: 'var(--text-1)' }}>{summary.toplamSatir.toLocaleString('tr-TR')}</p>
               </GlassCard>
               <GlassCard isDark={isDark} hover={false} padding="p-3" variant="flat">
-                <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Hekim Sayısı</p>
-                <p className="text-lg font-black text-emerald-400">{summary.hekimSayisi}</p>
+                <p className="text-[11px] font-semibold mb-1" style={{ color: 'var(--text-3)' }}>Hekim Sayısı</p>
+                <p className="text-lg font-black text-[var(--text-1)]">{summary.hekimSayisi}</p>
               </GlassCard>
               <GlassCard isDark={isDark} hover={false} padding="p-3" variant="flat">
-                <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Hasta Sayısı</p>
-                <p className="text-lg font-black status-info">{summary.hastaSayisi.toLocaleString('tr-TR')}</p>
+                <p className="text-[11px] font-semibold mb-1" style={{ color: 'var(--text-3)' }}>Hasta Sayısı</p>
+                <p className="text-lg font-black text-[var(--text-1)]">{summary.hastaSayisi.toLocaleString('tr-TR')}</p>
               </GlassCard>
               <GlassCard isDark={isDark} hover={false} padding="p-3" variant="flat">
-                <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Toplam Miktar</p>
-                <p className="text-lg font-black text-cyan-400">{summary.toplamMiktar.toLocaleString('tr-TR')}</p>
+                <p className="text-[11px] font-semibold mb-1" style={{ color: 'var(--text-3)' }}>Toplam Miktar</p>
+                <p className="text-lg font-black text-[var(--text-1)]">{summary.toplamMiktar.toLocaleString('tr-TR')}</p>
               </GlassCard>
               <GlassCard isDark={isDark} hover={false} padding="p-3" variant="flat">
-                <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Toplam Puan</p>
-                <p className="text-lg font-black status-accent">{formatNumber(summary.toplamPuan)}</p>
+                <p className="text-[11px] font-semibold mb-1" style={{ color: 'var(--text-3)' }}>Toplam Puan</p>
+                <p className="text-lg font-black text-[var(--text-1)]">{formatNumber(summary.toplamPuan)}</p>
               </GlassCard>
               <GlassCard isDark={isDark} hover={false} padding="p-3" variant="flat">
-                <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>Toplam Tutar</p>
-                <p className="text-lg font-black status-warning">{formatNumber(summary.toplamTutar)} ₺</p>
+                <p className="text-[11px] font-semibold mb-1" style={{ color: 'var(--text-3)' }}>Toplam Tutar</p>
+                <p className="text-lg font-black text-[var(--text-1)]">{formatNumber(summary.toplamTutar)} ₺</p>
               </GlassCard>
             </div>
           )}
 
-          {/* Tablo Üst Bar */}
-          <GlassCard isDark={isDark} hover={false} padding="p-0" className="rounded-b-none border-b-0">
-            <div className="px-5 py-3 flex items-center justify-between">
+          {/* Tablo Üst Bar + Tablo — tek container */}
+          <div
+            className="border rounded-2xl overflow-hidden"
+            style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}
+          >
+            <div className="px-5 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border-1)' }}>
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-2">
-                  <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-[var(--text-3)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
                   <span className="text-sm font-semibold" style={{ color: 'var(--text-2)' }}>{fileName}</span>
@@ -837,7 +815,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                   <select
                     value={pageSize}
                     onChange={(e) => { setPageSize(Number(e.target.value)); setCurrentPage(1); }}
-                    className="text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500/50 transition-colors"
+                    className="text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50 transition-colors"
                     style={{ background: 'var(--surface-2)', border: '1px solid var(--border-1)', color: 'var(--text-1)' }}
                   >
                     {PAGE_SIZES.map(s => (
@@ -847,7 +825,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                 </div>
                 <button
                   onClick={handleClearData}
-                  className="text-xs status-danger hover:text-red-300 font-medium flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-red-500/10 transition-all"
+                  className="text-xs text-rose-500 hover:text-rose-400 font-medium flex items-center gap-1 px-2 py-1.5 rounded-lg hover:bg-rose-500/10 transition-all"
                 >
                   <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -856,22 +834,19 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                 </button>
               </div>
             </div>
-          </GlassCard>
 
-          {/* Tablo */}
-          <div
-            ref={tableRef}
-            className="border rounded-xl overflow-auto max-h-[600px] custom-scrollbar relative z-10"
-            style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}
-          >
+            <div
+              ref={tableRef}
+              className="overflow-auto max-h-[600px] custom-scrollbar"
+            >
             <table className="w-full text-sm border-collapse">
               <thead className="sticky top-0 z-10 backdrop-blur-xl">
                 <tr style={{ background: 'var(--surface-2)' }}>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap w-[40px]" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap w-[40px]" style={{ borderRight: '1px solid var(--table-separator)' }}>#</th>
                   {tableColumns.map(col => (
                     <th
                       key={col.key}
-                      className={`px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap ${
+                      className={`px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] whitespace-nowrap ${
                         col.align === 'right' ? 'text-right' : 'text-left'
                       }`}
                       style={{ minWidth: col.minW, borderRight: '1px solid var(--table-separator)' }}
@@ -913,12 +888,11 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                 })}
               </tbody>
             </table>
-          </div>
+            </div>
 
           {/* Sayfalama */}
           {totalPages > 1 && (
-            <GlassCard isDark={isDark} hover={false} padding="p-0" className="rounded-t-none border-t-0">
-              <div className="px-5 py-3 flex items-center justify-between">
+              <div className="px-5 py-3 flex items-center justify-between" style={{ borderTop: '1px solid var(--border-1)' }}>
                 <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                   {((currentPage - 1) * pageSize + 1).toLocaleString('tr-TR')} - {Math.min(currentPage * pageSize, tableData.length).toLocaleString('tr-TR')} / {tableData.length.toLocaleString('tr-TR')} kayıt
                 </p>
@@ -962,7 +936,7 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                         onClick={() => goToPage(page)}
                         className={`px-2.5 py-1 text-xs rounded-lg transition-all ${
                           currentPage === page
-                            ? 'bg-amber-600 text-white font-bold shadow-sm'
+                            ? 'bg-rose-500 text-white font-bold shadow-sm'
                             : ''
                         }`}
                         style={currentPage !== page ? { color: 'var(--text-3)' } : undefined}
@@ -996,13 +970,8 @@ const HekimIslemListesiModule: React.FC<HekimIslemListesiModuleProps> = ({ theme
                   </button>
                 </div>
               </div>
-            </GlassCard>
           )}
-
-          {/* Sayfalama yoksa alt border */}
-          {totalPages <= 1 && (
-            <GlassCard isDark={isDark} hover={false} padding="p-0" className="rounded-t-none border-t-0 h-2" />
-          )}
+          </div>
         </>
       )}
 

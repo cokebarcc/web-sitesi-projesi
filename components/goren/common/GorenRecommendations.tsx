@@ -18,12 +18,12 @@ interface GorenRecommendationsProps {
   moduleType?: InstitutionType;
 }
 
-// Öncelik renkleri
-const PRIORITY_COLORS: Record<string, { bg: string; text: string; border: string; badge: string }> = {
-  critical: { bg: 'bg-gradient-to-br from-rose-100 to-pink-100 dark:from-rose-500/20 dark:to-pink-500/15', text: 'text-rose-700 dark:text-rose-300', border: 'border-rose-400 dark:border-rose-500/40', badge: 'bg-rose-200 dark:bg-rose-500/30 text-rose-800 dark:text-rose-200' },
-  high: { bg: 'bg-gradient-to-br from-orange-100 to-amber-100 dark:from-orange-500/20 dark:to-amber-500/15', text: 'text-orange-700 dark:text-orange-300', border: 'border-orange-400 dark:border-orange-500/40', badge: 'bg-orange-200 dark:bg-orange-500/30 text-orange-800 dark:text-orange-200' },
-  medium: { bg: 'bg-gradient-to-br from-amber-100 to-yellow-100 dark:from-amber-500/20 dark:to-yellow-500/15', text: 'text-amber-700 dark:text-amber-300', border: 'border-amber-400 dark:border-amber-500/40', badge: 'bg-amber-200 dark:bg-amber-500/30 text-amber-800 dark:text-amber-200' },
-  low: { bg: 'bg-gradient-to-br from-gray-100 to-slate-100 dark:from-gray-500/20 dark:to-slate-500/15', text: 'text-gray-700 dark:text-gray-300', border: 'border-gray-400 dark:border-gray-500/40', badge: 'bg-gray-200 dark:bg-gray-500/30 text-gray-800 dark:text-gray-200' }
+// Öncelik renkleri — sadece badge için hafif ayrım
+const PRIORITY_COLORS: Record<string, { badge: string }> = {
+  critical: { badge: 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300' },
+  high: { badge: 'bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300' },
+  medium: { badge: 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300' },
+  low: { badge: 'bg-[var(--surface-2)] text-[var(--text-2)]' }
 };
 
 const PRIORITY_LABELS: Record<string, string> = {
@@ -89,24 +89,20 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
     <div className="g-section-card rounded-[20px] backdrop-blur-xl">
       {/* A) Başlık + Tahmini Puan Rozeti */}
       <div className="flex items-center justify-between" style={{ padding: 'var(--g-space-5) var(--g-space-6)', borderBottom: '1px solid var(--g-border)' }}>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center justify-center" style={{ width: '40px', height: '40px', borderRadius: 'var(--g-radius-md)', background: 'var(--g-warning-muted)', border: '1px solid var(--g-warning)' }}>
-            <svg className="w-5 h-5" style={{ color: 'var(--g-warning)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
+        <div>
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+            <h3 className="text-base font-semibold text-[var(--text-1)]">Puan İyileştirme Önerileri</h3>
           </div>
-          <div>
-            <h3 className="g-title-section">Puan İyileştirme Önerileri</h3>
-            <p className="g-text-small" style={{ color: 'var(--g-text-muted)' }}>{recommendationsSummary.recommendations.length} göstergede iyileştirme potansiyeli</p>
-          </div>
+          <p className="text-[11px] text-[var(--text-3)] mt-0.5">{recommendationsSummary.recommendations.length} göstergede iyileştirme potansiyeli</p>
         </div>
         <div className="flex items-center gap-2">
           {recommendationsSummary.easyTargetGain > 0 && (
-            <div className="g-badge" style={{ background: 'var(--g-success-light)', color: 'var(--g-success-text)', border: '1px solid var(--g-success)', padding: '6px 16px', fontSize: '13px' }}>
-              <span className="font-bold">Kolay hedeflerle: {recommendationsSummary.easyTargetTotalGP} puan</span>
+            <div className="px-3 py-1.5 rounded-xl text-[13px] font-bold bg-[var(--surface-2)] border border-[var(--border-1)] text-[var(--text-1)]">
+              Kolay hedeflerle: {recommendationsSummary.easyTargetTotalGP} puan
             </div>
           )}
-          <div className="g-badge" style={{ background: 'var(--g-surface-muted)', color: 'var(--g-text-tertiary)', border: '1px solid var(--g-border)', padding: '6px 12px' }}>
+          <div className="px-3 py-1.5 rounded-xl text-[13px] bg-[var(--surface-2)] border border-[var(--border-1)] text-[var(--text-3)]">
             Tüm potansiyel: {recommendationsSummary.estimatedTotalGP}
           </div>
         </div>
@@ -119,69 +115,65 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
             title="Kolay Hedefler"
             value={`+${recommendationsSummary.easyTargetGain}`}
             subtitle={`puan (${recommendationsSummary.easyTargets.length} gösterge)`}
-            color="emerald"
           />
           <MiniCard
             title="Sıfır Puanlı"
             value={recommendationsSummary.zeroPointIndicators.toString()}
             subtitle="gösterge"
-            color="rose"
           />
           <MiniCard
             title="Kısmi Puanlı"
             value={recommendationsSummary.partialPointIndicators.toString()}
             subtitle="gösterge"
-            color="orange"
           />
           <MiniCard
             title="Toplam Potansiyel"
             value={`+${recommendationsSummary.totalPotentialGain}`}
             subtitle="puan (tüm öneriler)"
-            color="amber"
           />
         </div>
 
         {/* E) Tahmini Puan Bar - 3 katmanlı */}
         <div className="space-y-2">
           <div className="flex items-center justify-between text-sm">
-            <span className="text-[var(--text-muted)]">Mevcut: <span className="font-bold text-[var(--text-1)]">{totalGP}</span></span>
+            <span className="text-[var(--text-3)]">Mevcut: <span className="font-bold text-[var(--text-1)]">{totalGP}</span></span>
             {recommendationsSummary.easyTargetGain > 0 && (
-              <span className="text-[var(--text-muted)]">Kolay hedeflerle: <span className="font-bold text-emerald-400">{recommendationsSummary.easyTargetTotalGP}</span></span>
+              <span className="text-[var(--text-3)]">Kolay hedeflerle: <span className="font-bold text-[var(--text-1)]">{recommendationsSummary.easyTargetTotalGP}</span></span>
             )}
-            <span className="text-[var(--text-muted)]">Maks: <span className="font-bold text-[var(--text-1)]">{maxPossibleGP}</span></span>
+            <span className="text-[var(--text-3)]">Maks: <span className="font-bold text-[var(--text-1)]">{maxPossibleGP}</span></span>
           </div>
           <div className="relative h-4 bg-[var(--surface-2)] rounded-full border border-[var(--border-1)] overflow-hidden backdrop-blur-xl">
             {/* Katman 3: Tüm potansiyel (en altta, soluk) */}
             <div
-              className="absolute top-0 left-0 h-full bg-gradient-to-r from-amber-500/20 to-amber-400/20 rounded-full transition-all duration-500"
+              className="absolute top-0 left-0 h-full bg-rose-500/15 rounded-full transition-all duration-500"
               style={{ width: `${maxPossibleGP > 0 ? (recommendationsSummary.estimatedTotalGP / maxPossibleGP) * 100 : 0}%` }}
             />
-            {/* Katman 2: Kolay hedefler (ortada, belirgin yeşil) */}
+            {/* Katman 2: Kolay hedefler (ortada) */}
             {recommendationsSummary.easyTargetGain > 0 && (
               <div
-                className="absolute top-0 left-0 h-full bg-gradient-to-r from-emerald-500/40 to-emerald-400/40 rounded-full transition-all duration-500"
+                className="absolute top-0 left-0 h-full bg-rose-500/35 rounded-full transition-all duration-500"
                 style={{ width: `${maxPossibleGP > 0 ? (recommendationsSummary.easyTargetTotalGP / maxPossibleGP) * 100 : 0}%` }}
               />
             )}
             {/* Katman 1: Mevcut puan (üstte, koyu) */}
             <div
-              className="absolute top-0 left-0 h-full bg-gradient-to-r from-indigo-500 to-indigo-400 rounded-full transition-all duration-500"
+              className="absolute top-0 left-0 h-full bg-rose-500 rounded-full transition-all duration-500"
               style={{ width: `${maxPossibleGP > 0 ? (totalGP / maxPossibleGP) * 100 : 0}%` }}
             />
           </div>
-          <div className="flex items-center gap-4 text-xs text-[var(--text-muted)]">
+          <div className="flex items-center gap-4 text-xs text-[var(--text-3)]">
             <span className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded-full bg-indigo-500 inline-block" />
+              <span className="w-3 h-3 rounded-full bg-rose-500 inline-block" />
               Mevcut Puan
             </span>
             {recommendationsSummary.easyTargetGain > 0 && (
               <span className="flex items-center gap-1">
-                <span className="w-3 h-3 rounded-full bg-emerald-500/40 inline-block" />
+                <span className="w-3 h-3 rounded-full bg-rose-500/35 inline-block" />
                 Kolay Hedefler
               </span>
             )}
             <span className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded-full bg-amber-500/20 inline-block border border-amber-500/30" />
+              <span className="w-3 h-3 rounded-full bg-rose-500/15 inline-block border border-rose-500/25" />
               Tüm Potansiyel
             </span>
           </div>
@@ -191,13 +183,11 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
         {recommendationsSummary.easyTargets.length > 0 && (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-sm font-semibold text-emerald-700 dark:text-emerald-400 tracking-wider flex items-center gap-2">
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-                </svg>
-                Kolay Ulaşılabilir Hedefler
-              </h4>
-              <span className="text-xs text-emerald-800 dark:text-emerald-300 bg-emerald-200 dark:bg-emerald-500/25 px-2.5 py-1 rounded-lg font-semibold border border-emerald-300 dark:border-emerald-500/30">
+              <div className="flex items-center gap-2">
+                <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                <h4 className="text-sm font-semibold text-[var(--text-1)]">Kolay Ulaşılabilir Hedefler</h4>
+              </div>
+              <span className="text-xs font-semibold px-2.5 py-1 rounded-lg bg-[var(--surface-2)] border border-[var(--border-1)] text-[var(--text-2)]">
                 Toplam +{recommendationsSummary.easyTargetGain} puan
               </span>
             </div>
@@ -205,21 +195,21 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
               {recommendationsSummary.easyTargets.slice(0, 6).map(et => (
                 <div
                   key={et.indicatorCode}
-                  className="p-4 rounded-[20px] bg-gradient-to-br from-emerald-100 to-teal-50 dark:from-emerald-500/15 dark:to-teal-500/10 border-2 border-emerald-300 dark:border-emerald-500/30 hover:border-emerald-500 dark:hover:border-emerald-500/50 transition-all shadow-md shadow-emerald-500/10 dark:shadow-emerald-500/5 hover:shadow-lg backdrop-blur-xl"
+                  className="p-4 rounded-[20px] bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.45),0_1px_4px_rgba(0,0,0,0.25)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14),0_2px_6px_rgba(0,0,0,0.08)] dark:hover:shadow-[0_8px_24px_rgba(0,0,0,0.55),0_2px_6px_rgba(0,0,0,0.3)] transition-all"
                 >
                   <div className="flex items-start justify-between mb-2">
-                    <span className="text-xs font-mono text-emerald-600/70 dark:text-emerald-400/70">{indicatorPrefix}-{et.sira}</span>
+                    <span className="text-xs font-mono text-[var(--text-3)]">{indicatorPrefix}-{et.sira}</span>
                     <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">+{et.pointsGainable}p</span>
                   </div>
                   <p className="text-sm font-medium text-[var(--text-1)] mb-2 line-clamp-2">{et.indicatorName}</p>
-                  <div className="text-xs text-[var(--text-muted)]">
-                    <span className="text-rose-600 dark:text-rose-400">{formatGD(et.currentGD)}</span>
+                  <div className="text-xs text-[var(--text-3)]">
+                    <span>{formatGD(et.currentGD)}</span>
                     <span className="mx-1">&rarr;</span>
-                    <span className="text-emerald-600 dark:text-emerald-400">{formatGD(et.targetGD)}</span>
+                    <span className="font-medium text-[var(--text-1)]">{formatGD(et.targetGD)}</span>
                   </div>
-                  <p className="text-xs text-emerald-600/80 dark:text-emerald-400/80 mt-1">{et.nextTierCondition}</p>
+                  <p className="text-xs text-[var(--text-3)] mt-1">{et.nextTierCondition}</p>
                   {et.actionHint && (
-                    <p className="text-xs text-cyan-700 dark:text-cyan-400 mt-1.5 flex items-center gap-1">
+                    <p className="text-xs text-[var(--text-2)] mt-1.5 flex items-center gap-1">
                       <svg className="w-3 h-3 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                       </svg>
@@ -234,9 +224,12 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
 
         {/* D) Tüm Öneriler Listesi */}
         <div className="space-y-2">
-          <h4 className="text-sm font-semibold text-[var(--text-muted)] tracking-wider">
-            Tüm Öneriler ({recommendationsSummary.recommendations.length})
-          </h4>
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+            <h4 className="text-sm font-semibold text-[var(--text-1)]">
+              Tüm Öneriler ({recommendationsSummary.recommendations.length})
+            </h4>
+          </div>
           <div className="space-y-1">
             {displayedRecommendations.map(rec => {
               const colors = PRIORITY_COLORS[rec.priority];
@@ -250,31 +243,31 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
                     className="w-full px-4 py-3 flex items-center gap-3 hover:bg-[var(--surface-hover)] transition-colors text-left"
                   >
                     {/* Öncelik rozeti */}
-                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${colors.badge}`}>
+                    <span className={`px-2 py-0.5 rounded-md text-[10px] font-bold ${colors.badge}`}>
                       {PRIORITY_LABELS[rec.priority]}
                     </span>
 
                     {/* Gösterge no + adı */}
                     <div className="flex-1 min-w-0">
-                      <span className="text-xs font-mono text-[var(--text-muted)]">{indicatorPrefix}-{rec.sira}</span>
+                      <span className="text-xs font-mono text-[var(--text-3)]">{indicatorPrefix}-{rec.sira}</span>
                       <span className="mx-2 text-sm text-[var(--text-1)] truncate">{rec.indicatorName}</span>
                     </div>
 
                     {/* GD değerleri */}
                     <div className="hidden md:flex items-center gap-1 text-xs shrink-0">
-                      <span className="text-[var(--text-muted)]">{formatGD(rec.currentGD)}</span>
-                      <span className="text-[var(--text-muted)]">&rarr;</span>
-                      <span className="text-emerald-600 dark:text-emerald-400 font-medium">{formatGD(rec.targetGD)}</span>
+                      <span className="text-[var(--text-3)]">{formatGD(rec.currentGD)}</span>
+                      <span className="text-[var(--text-3)]">&rarr;</span>
+                      <span className="font-medium text-[var(--text-1)]">{formatGD(rec.targetGD)}</span>
                     </div>
 
                     {/* Potansiyel puan */}
-                    <span className={`px-2 py-1 rounded-lg text-xs font-bold ${colors.bg} ${colors.text}`}>
+                    <span className="px-2 py-1 rounded-lg text-xs font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
                       +{rec.pointsGainable}p
                     </span>
 
                     {/* Expand icon */}
                     <svg
-                      className={`w-4 h-4 text-[var(--text-muted)] transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+                      className={`w-4 h-4 text-[var(--text-3)] transition-transform ${isExpanded ? 'rotate-180' : ''}`}
                       fill="none"
                       viewBox="0 0 24 24"
                       stroke="currentColor"
@@ -288,32 +281,32 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
                     <div className="px-4 py-3 border-t border-[var(--border-1)] bg-[var(--surface-2)] space-y-2">
                       <div className="grid grid-cols-2 md:grid-cols-4 gap-3 text-xs">
                         <div>
-                          <span className="text-[var(--text-muted)]">Kategori</span>
+                          <span className="text-[var(--text-3)]">Kategori</span>
                           <p className="font-medium text-[var(--text-1)]">{rec.categoryName}</p>
                         </div>
                         <div>
-                          <span className="text-[var(--text-muted)]">Mevcut GP</span>
+                          <span className="text-[var(--text-3)]">Mevcut GP</span>
                           <p className="font-medium text-[var(--text-1)]">{rec.currentGP} / {rec.maxPoints}</p>
                         </div>
                         <div>
-                          <span className="text-[var(--text-muted)]">Hedef GP</span>
-                          <p className="font-medium text-emerald-600 dark:text-emerald-400">{rec.targetGP} / {rec.maxPoints}</p>
+                          <span className="text-[var(--text-3)]">Hedef GP</span>
+                          <p className="font-medium text-[var(--text-1)]">{rec.targetGP} / {rec.maxPoints}</p>
                         </div>
                         <div>
-                          <span className="text-[var(--text-muted)]">Yön</span>
+                          <span className="text-[var(--text-3)]">Yön</span>
                           <p className="font-medium text-[var(--text-1)]">
                             {rec.direction === 'decrease' ? 'GD azaltılmalı' : 'GD artırılmalı'}
                           </p>
                         </div>
                       </div>
-                      <div className="mt-2 p-3 rounded-[20px] bg-[var(--surface-2)] border border-[var(--border-1)]">
-                        <p className="text-xs text-[var(--text-muted)] mb-1">Puanlama Kuralı:</p>
+                      <div className="mt-2 p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border-1)]">
+                        <p className="text-xs text-[var(--text-3)] mb-1">Puanlama Kuralı:</p>
                         <p className="text-xs font-mono text-[var(--text-1)]">{rec.ruleDescription}</p>
                       </div>
-                      <div className="p-3 rounded-xl bg-gradient-to-r from-emerald-100 to-teal-50 dark:from-emerald-500/15 dark:to-teal-500/10 border border-emerald-300 dark:border-emerald-500/30">
-                        <p className="text-xs text-emerald-800 dark:text-emerald-300 font-semibold">{rec.nextTierCondition}</p>
+                      <div className="p-3 rounded-xl bg-[var(--surface-1)] border border-[var(--border-1)]">
+                        <p className="text-xs font-semibold text-[var(--text-1)]">{rec.nextTierCondition}</p>
                         {rec.actionHint && (
-                          <p className="text-xs text-cyan-700 dark:text-cyan-400 mt-1.5 flex items-center gap-1">
+                          <p className="text-xs text-[var(--text-2)] mt-1.5 flex items-center gap-1">
                             <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                             </svg>
@@ -332,7 +325,7 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
           {recommendationsSummary.recommendations.length > 10 && (
             <button
               onClick={() => setShowAll(!showAll)}
-              className="w-full py-2 text-sm text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors"
+              className="w-full py-2 text-sm font-semibold text-[var(--text-2)] hover:text-[var(--text-1)] transition-colors"
             >
               {showAll
                 ? 'Daha az göster'
@@ -346,27 +339,17 @@ export const GorenRecommendations: React.FC<GorenRecommendationsProps> = ({
   );
 };
 
-// Mini özet kartı
+// Mini özet kartı — design system uyumlu
 const MiniCard: React.FC<{
   title: string;
   value: string;
   subtitle: string;
-  color: 'amber' | 'rose' | 'orange' | 'emerald';
-}> = ({ title, value, subtitle, color }) => {
-  const colorTokens = {
-    amber: { accent: 'var(--g-warning)', bg: 'var(--g-warning-light)', text: 'var(--g-warning-text)' },
-    rose: { accent: 'var(--g-danger)', bg: 'var(--g-danger-light)', text: 'var(--g-danger-text)' },
-    orange: { accent: '#ea580c', bg: 'var(--g-warning-light)', text: 'var(--g-warning-text)' },
-    emerald: { accent: 'var(--g-success)', bg: 'var(--g-success-light)', text: 'var(--g-success-text)' }
-  };
-
-  const ct = colorTokens[color];
-
+}> = ({ title, value, subtitle }) => {
   return (
-    <div className={`g-stat-card g-stat-card--${color}`} style={{ color: ct.text }}>
-      <p className="g-text-meta" style={{ marginBottom: '4px', opacity: 0.8, color: ct.text }}>{title}</p>
-      <p className="g-num" style={{ fontSize: '24px', fontWeight: 900 }}>{value}</p>
-      <p className="g-text-small" style={{ opacity: 0.6, color: ct.text }}>{subtitle}</p>
+    <div className="p-4 rounded-[20px] bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_16px_rgba(0,0,0,0.45),0_1px_4px_rgba(0,0,0,0.25)]">
+      <p className="text-[13px] font-semibold text-[var(--text-2)] mb-1">{title}</p>
+      <p className="text-2xl font-black tabular-nums text-[var(--text-1)]">{value}</p>
+      <p className="text-[11px] text-[var(--text-3)] mt-0.5">{subtitle}</p>
     </div>
   );
 };

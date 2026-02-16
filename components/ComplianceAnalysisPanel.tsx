@@ -191,7 +191,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
       <div className="px-3 pt-3 pb-1 flex gap-1">
         <button
           onClick={() => onSort(isSortAsc ? null : 'asc')}
-          className={`flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${isSortAsc ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30' : 'border-transparent'}`}
+          className={`flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${isSortAsc ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' : 'border-transparent'}`}
           style={!isSortAsc ? { color: 'var(--text-3)' } : undefined}
           onMouseEnter={e => { if (!isSortAsc) { e.currentTarget.style.background = 'var(--surface-2)'; e.currentTarget.style.color = 'var(--text-1)'; }}}
           onMouseLeave={e => { if (!isSortAsc) { e.currentTarget.style.background = ''; e.currentTarget.style.color = 'var(--text-3)'; }}}
@@ -200,7 +200,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
         </button>
         <button
           onClick={() => onSort(isSortDesc ? null : 'desc')}
-          className={`flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${isSortDesc ? 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30' : 'border-transparent'}`}
+          className={`flex-1 flex items-center justify-center gap-1 px-2 py-1.5 rounded-lg text-[10px] font-bold transition-all border ${isSortDesc ? 'bg-rose-500/20 text-rose-400 border-rose-500/30' : 'border-transparent'}`}
           style={!isSortDesc ? { color: 'var(--text-3)' } : undefined}
           onMouseEnter={e => { if (!isSortDesc) { e.currentTarget.style.background = 'var(--surface-2)'; e.currentTarget.style.color = 'var(--text-1)'; }}}
           onMouseLeave={e => { if (!isSortDesc) { e.currentTarget.style.background = ''; e.currentTarget.style.color = 'var(--text-3)'; }}}
@@ -218,14 +218,14 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
           type="text" value={search}
           onChange={e => setSearch(e.target.value)}
           placeholder={`${col.label} ara...`}
-          className="w-full border text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-cyan-500/50"
+          className="w-full border text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50"
           style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}
         />
       </div>
 
       {/* Tümünü Seç / Kaldır */}
       <div className="px-3 pb-1 flex items-center gap-2">
-        <button onClick={selectAll} className={`text-[10px] font-bold transition-colors ${allChecked ? 'text-cyan-400' : 'hover:text-cyan-400'}`} style={!allChecked ? { color: 'var(--text-muted)' } : undefined}>
+        <button onClick={selectAll} className={`text-[10px] font-bold transition-colors ${allChecked ? 'text-rose-400' : 'hover:text-rose-400'}`} style={!allChecked ? { color: 'var(--text-muted)' } : undefined}>
           Tümünü Seç
         </button>
         <span style={{ color: 'var(--border-2)' }}>|</span>
@@ -247,7 +247,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
               onMouseLeave={e => { e.currentTarget.style.background = ''; }}
             >
               <input type="checkbox" checked={checked} onChange={() => toggle(val)}
-                className="w-3 h-3 rounded text-cyan-500 focus:ring-cyan-500/30 focus:ring-1 cursor-pointer accent-cyan-500"
+                className="w-3 h-3 rounded text-rose-500 focus:ring-rose-500/30 focus:ring-1 cursor-pointer accent-rose-500"
                 style={{ borderColor: 'var(--border-1)', background: 'var(--surface-2)' }}
               />
               <span className="truncate flex-1">{val || '(Boş)'}</span>
@@ -263,7 +263,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
       {/* Alt butonlar: Tamam / İptal */}
       <div className="border-t px-3 py-2 flex items-center gap-2" style={{ borderColor: 'var(--border-2)' }}>
         <button onClick={handleApply}
-          className="flex-1 px-3 py-1.5 text-[11px] font-bold bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg transition-all"
+          className="flex-1 px-3 py-1.5 text-[11px] font-bold bg-rose-500 hover:bg-rose-400 text-white rounded-lg transition-all"
         >
           Tamam
         </button>
@@ -738,19 +738,18 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
     <div className="space-y-4">
 
       {/* Kural Yükleme Durumu */}
-      <GlassCard isDark={isDark} hover={false} padding="p-5">
+      <GlassCard isDark={isDark} hover={false} padding="p-5" variant="flat" className="!bg-white/90 dark:!bg-slate-800/70">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <svg className="w-4 h-4 status-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-            </svg>
-            <span className="text-xs font-bold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>Kural Veritabanı</span>
+            <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+            <span className="text-[13px] font-semibold text-[var(--text-2)]">Kural Veritabanı</span>
           </div>
           {/* API Key Yönetimi */}
           {!hasApiKey && !showApiKeyInput && (
             <button
               onClick={() => setShowApiKeyInput(true)}
-              className="px-3 py-1.5 text-xs font-bold rounded-lg border bg-status-warning border-amber-500/30 status-warning hover:bg-amber-500/20 transition-all flex items-center gap-1.5"
+              className="px-3 py-1.5 text-xs font-bold rounded-lg border transition-all flex items-center gap-1.5"
+              style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-2)' }}
             >
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
@@ -760,13 +759,13 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           )}
           {hasApiKey && (
             <div className="flex items-center gap-1.5">
-              <span className="px-2 py-1 text-xs font-bold rounded-md bg-status-success border border-emerald-500/20 status-success">Key Aktif</span>
+              <span className="px-2 py-1 text-xs font-bold rounded-md" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-2)', border: '1px solid var(--border-1)' }}>Key Aktif</span>
               <button onClick={handleRemoveApiKey} className="p-1 hover:text-red-400 transition-colors" style={{ color: 'var(--text-muted)' }} title="API Key Sil">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
             </div>
           )}
-          <button onClick={() => handleLoadRules(false)} disabled={isLoading} className="px-4 py-1.5 text-xs font-bold bg-purple-600 text-white rounded-lg hover:bg-purple-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
+          <button onClick={() => handleLoadRules(false)} disabled={isLoading} className="px-4 py-1.5 text-xs font-semibold bg-rose-500 text-white rounded-lg hover:bg-rose-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2">
             {isLoading ? (
               <><svg className="w-3.5 h-3.5 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" /></svg>Yükleniyor...</>
             ) : ruleLoadStatus ? (
@@ -776,7 +775,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
             )}
           </button>
           {ruleLoadStatus && (
-            <button onClick={() => handleLoadRules(true)} disabled={isLoading} className="px-3 py-1.5 text-xs font-bold bg-blue-600/20 status-info border border-blue-500/30 rounded-lg hover:bg-blue-600/30 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5" title="Kuralları AI ile sıfırdan yeniden oluştur">
+            <button onClick={() => handleLoadRules(true)} disabled={isLoading} className="px-3 py-1.5 text-xs font-semibold bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border-1)] rounded-lg hover:bg-[var(--surface-hover)] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-1.5" title="Kuralları AI ile sıfırdan yeniden oluştur">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
               Yeniden Oluştur
             </button>
@@ -785,8 +784,8 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
 
         {/* API Key Input */}
         {showApiKeyInput && (
-          <div className="mt-3 flex items-center gap-2 p-3 rounded-lg border border-blue-500/20" style={{ background: 'var(--surface-2)' }}>
-            <svg className="w-4 h-4 status-info flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="mt-3 flex items-center gap-2 p-3 rounded-lg border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
+            <svg className="w-4 h-4 flex-shrink-0" style={{ color: 'var(--text-3)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z" />
             </svg>
             <input
@@ -795,10 +794,10 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
               onChange={(e) => setApiKeyInput(e.target.value)}
               onKeyDown={(e) => e.key === 'Enter' && handleSaveApiKey()}
               placeholder="Claude API Key (sk-ant-...)"
-              className="flex-1 px-3 py-1.5 text-xs border rounded-xl focus:outline-none focus:border-blue-500/50"
+              className="flex-1 px-3 py-1.5 text-xs border rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-500/50"
               style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}
             />
-            <button onClick={handleSaveApiKey} className="px-3 py-1.5 text-xs font-bold bg-blue-600 text-white rounded-xl hover:bg-blue-500 transition-all">Kaydet</button>
+            <button onClick={handleSaveApiKey} className="px-3 py-1.5 text-xs font-semibold bg-rose-500 text-white rounded-xl hover:bg-rose-400 transition-all">Kaydet</button>
             <button onClick={() => { setShowApiKeyInput(false); setApiKeyInput(''); }} className="px-3 py-1.5 text-xs font-bold rounded-xl transition-all" style={{ background: 'var(--surface-2)', color: 'var(--text-2)' }}>İptal</button>
           </div>
         )}
@@ -811,7 +810,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
             { key: 'gil', label: 'GİL', status: ruleLoadStatus?.gil },
             { key: 'sut', label: 'SUT', status: ruleLoadStatus?.sut },
           ].map(src => (
-            <div key={src.key} className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border ${src.status?.loaded ? 'bg-status-success border-emerald-500/20 status-success' : ''}`} style={!src.status?.loaded ? { background: 'var(--surface-2)', borderColor: 'var(--border-2)', color: 'var(--text-muted)' } : undefined}>
+            <div key={src.key} className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border" style={src.status?.loaded ? { background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' } : { background: 'var(--surface-2)', borderColor: 'var(--border-2)', color: 'var(--text-muted)' }}>
               {src.status?.loaded ? (
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" /></svg>
               ) : (
@@ -822,7 +821,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
             </div>
           ))}
           {rulesMaster && (
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-500/10 border border-purple-500/20 status-accent ml-auto">
+            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-[var(--surface-2)] border border-[var(--border-1)] text-[var(--text-2)] ml-auto">
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" /></svg>
               {rulesMaster.size.toLocaleString('tr-TR')} benzersiz kural
             </div>
@@ -833,8 +832,8 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
         {rulesMetadata && (
           <div className="mt-3 p-3 rounded-lg border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
             <div className="flex items-center gap-2 mb-2">
-              <svg className="w-3.5 h-3.5 status-info" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-              <span className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-3)' }}>Kayıtlı Kural Bilgisi</span>
+              <div className="w-1 h-3 bg-rose-500 rounded-full"></div>
+              <span className="text-[11px] font-semibold text-[var(--text-2)]">Kayıtlı Kural Bilgisi</span>
             </div>
             <div className="flex flex-wrap gap-x-4 gap-y-1 text-[10px]" style={{ color: 'var(--text-muted)' }}>
               <span>Versiyon: <span className="font-bold" style={{ color: 'var(--text-2)' }}>{rulesMetadata.version}</span></span>
@@ -850,18 +849,11 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
       </GlassCard>
 
       {/* Analiz Kontrol */}
-      <GlassCard isDark={isDark} hover={false} padding="p-5">
+      <GlassCard isDark={isDark} hover={false} padding="p-5" variant="flat" className="!bg-white/90 dark:!bg-slate-800/70">
         <div className="flex items-center gap-3">
-          <button onClick={handleStartAnalysis} disabled={!canAnalyze} className="px-6 py-2.5 text-sm font-black bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-xl hover:from-amber-500 hover:to-orange-500 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-amber-500/20 flex items-center gap-2">
+          <button onClick={handleStartAnalysis} disabled={!canAnalyze} className="px-6 py-2.5 text-[13px] font-semibold bg-rose-500 text-white rounded-xl hover:bg-rose-400 transition-all disabled:opacity-30 disabled:cursor-not-allowed flex items-center gap-2">
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>
             Analiz Baslat
-          </button>
-          <button onClick={handleFullAudit} disabled={isAuditing || isLoading} className="px-5 py-2.5 text-sm font-bold bg-gradient-to-r from-violet-600 to-purple-600 text-white rounded-xl hover:from-violet-500 hover:to-purple-500 transition-all disabled:opacity-30 disabled:cursor-not-allowed shadow-lg shadow-violet-500/20 flex items-center gap-2">
-            {isAuditing ? (
-              <><svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" /><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" /></svg>Denetim...</>
-            ) : (
-              <><svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>Tam Denetim (AI)</>
-            )}
           </button>
           {results.length > 0 && (
             <>
@@ -872,7 +864,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                 Temizle
               </button>
-              <button onClick={handleExport} className="px-4 py-2.5 text-sm font-semibold status-success hover:text-emerald-300 hover:bg-emerald-500/10 rounded-xl transition-all flex items-center gap-2 ml-auto">
+              <button onClick={handleExport} className="px-4 py-2.5 text-sm font-semibold text-rose-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all flex items-center gap-2 ml-auto">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                 Excel İndir
               </button>
@@ -883,14 +875,10 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           <div className="mt-3">
             <div className="flex items-center justify-between mb-1">
               <span className="text-xs" style={{ color: 'var(--text-3)' }}>{progress.message}</span>
-              <span className="text-xs font-bold status-warning">{progressPercent}%</span>
+              <span className="text-xs font-semibold text-[var(--text-1)]">{progressPercent}%</span>
             </div>
             <div className="w-full rounded-full h-2" style={{ background: 'var(--surface-3)' }}>
-              <div className={`h-2 rounded-full transition-all duration-300 ${
-                progress.phase === 'ai-extraction'
-                  ? 'bg-gradient-to-r from-blue-500 to-cyan-500'
-                  : 'bg-gradient-to-r from-amber-500 to-orange-500'
-              }`} style={{ width: `${progressPercent}%` }} />
+              <div className="h-2 rounded-full transition-all duration-300 bg-rose-500" style={{ width: `${progressPercent}%` }} />
             </div>
           </div>
         )}
@@ -914,15 +902,15 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
 
       {/* Full Audit Sonuçları */}
       {auditResult && (
-        <GlassCard isDark={isDark} hover={false} padding="p-5" className="border-violet-500/30 space-y-4">
+        <GlassCard isDark={isDark} hover={false} padding="p-5" variant="flat" className="!bg-white/90 dark:!bg-slate-800/70 space-y-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <svg className="w-5 h-5 status-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-              <span className="text-sm font-bold status-accent">Full Audit Sonuclari</span>
+              <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+              <span className="text-[13px] font-semibold text-[var(--text-1)]">Full Audit Sonuclari</span>
               <span className="text-xs" style={{ color: 'var(--text-muted)' }}>({auditResult.timestamp.slice(0, 10)})</span>
             </div>
             <div className="flex items-center gap-2">
-              <button onClick={handleExportAudit} className="px-3 py-1.5 text-xs font-bold status-accent hover:text-violet-300 hover:bg-violet-500/10 rounded-lg transition-all flex items-center gap-1.5 border border-violet-500/20">
+              <button onClick={handleExportAudit} className="px-3 py-1.5 text-xs font-semibold text-[var(--text-2)] hover:text-[var(--text-1)] hover:bg-[var(--surface-2)] rounded-lg transition-all flex items-center gap-1.5 border border-[var(--border-1)]">
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
                 JSON Indir
               </button>
@@ -934,41 +922,30 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
 
           {/* Özet Kartları */}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
-            <div className="rounded-lg p-3 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
-              <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Toplam Entry</p>
-              <p className="text-lg font-black" style={{ color: 'var(--text-1)' }}>{auditResult.totalEntries.toLocaleString('tr-TR')}</p>
-            </div>
-            <div className="rounded-lg p-3 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
-              <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>AI Analiz</p>
-              <p className="text-lg font-black status-info">{auditResult.uniqueTextsAnalyzed.toLocaleString('tr-TR')}</p>
-            </div>
-            <div className="bg-emerald-500/5 rounded-lg p-3 border border-emerald-500/20">
-              <p className="text-[10px] font-bold text-emerald-500 uppercase">Eslesen</p>
-              <p className="text-lg font-black status-success">{auditResult.matchCount.toLocaleString('tr-TR')}</p>
-            </div>
-            <div className="bg-cyan-500/5 rounded-lg p-3 border border-cyan-500/20">
-              <p className="text-[10px] font-bold text-cyan-500 uppercase">AI Fazladan</p>
-              <p className="text-lg font-black text-cyan-400">{auditResult.aiOnlyCount.toLocaleString('tr-TR')}</p>
-            </div>
-            <div className="bg-red-500/5 rounded-lg p-3 border border-red-500/20">
-              <p className="text-[10px] font-bold text-red-500 uppercase">Celiski</p>
-              <p className="text-lg font-black status-danger">{auditResult.conflictCount.toLocaleString('tr-TR')}</p>
-            </div>
-            <div className="bg-amber-500/5 rounded-lg p-3 border border-amber-500/20">
-              <p className="text-[10px] font-bold text-amber-500 uppercase">Regex Fazladan</p>
-              <p className="text-lg font-black status-warning">{auditResult.regexOnlyCount.toLocaleString('tr-TR')}</p>
-            </div>
+            {[
+              { label: 'Toplam Entry', value: auditResult.totalEntries },
+              { label: 'AI Analiz', value: auditResult.uniqueTextsAnalyzed },
+              { label: 'Eslesen', value: auditResult.matchCount },
+              { label: 'AI Fazladan', value: auditResult.aiOnlyCount },
+              { label: 'Celiski', value: auditResult.conflictCount },
+              { label: 'Regex Fazladan', value: auditResult.regexOnlyCount },
+            ].map(item => (
+              <div key={item.label} className="rounded-lg p-3 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
+                <p className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>{item.label}</p>
+                <p className="text-lg font-black text-[var(--text-1)]">{item.value.toLocaleString('tr-TR')}</p>
+              </div>
+            ))}
           </div>
 
           {/* Regex'in Kaçırdığı Pattern'ler */}
           {auditResult.regexMissedPatterns.length > 0 && (
             <div>
-              <h4 className="text-xs font-bold text-cyan-400 mb-2">AI'in Bulup Regex'in Kaçırdığı Pattern'ler (Regex'e Eklenecek)</h4>
+              <h4 className="text-[13px] font-semibold text-[var(--text-2)] mb-2">AI'in Bulup Regex'in Kaçırdığı Pattern'ler (Regex'e Eklenecek)</h4>
               <div className="space-y-1.5 max-h-[300px] overflow-y-auto custom-scrollbar-compliance">
                 {auditResult.regexMissedPatterns.slice(0, 20).map((p, i) => (
                   <div key={i} className="rounded-lg p-2.5 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-bold text-cyan-400">{p.pattern}</span>
+                      <span className="text-xs font-semibold text-[var(--text-1)]">{p.pattern}</span>
                       <span className="text-[10px] px-1.5 py-0.5 rounded" style={{ color: 'var(--text-muted)', background: 'var(--surface-3)' }}>{p.count}x</span>
                     </div>
                     <div className="space-y-0.5">
@@ -985,18 +962,18 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           {/* Çelişkiler (en önemli) */}
           {auditResult.entries.filter(e => e.status === 'conflict').length > 0 && (
             <div>
-              <h4 className="text-xs font-bold status-danger mb-2">Çelişkiler — Regex ve AI Farklı Sonuç Üretti ({auditResult.entries.filter(e => e.status === 'conflict').length} adet)</h4>
+              <h4 className="text-[13px] font-semibold text-[var(--text-2)] mb-2">Çelişkiler — Regex ve AI Farklı Sonuç Üretti ({auditResult.entries.filter(e => e.status === 'conflict').length} adet)</h4>
               <div className="space-y-1.5 max-h-[300px] overflow-y-auto custom-scrollbar-compliance">
                 {auditResult.entries.filter(e => e.status === 'conflict').slice(0, 30).map((entry, i) => (
-                  <div key={i} className="bg-red-500/5 rounded-lg p-2.5 border border-red-500/20">
+                  <div key={i} className="bg-red-500/5 rounded-lg p-2.5 border border-[var(--border-1)]">
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-mono status-danger">{entry.islem_kodu}</span>
+                      <span className="text-xs font-mono text-[var(--text-2)]">{entry.islem_kodu}</span>
                       <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{entry.kaynak}</span>
                       <span className="text-xs truncate flex-1" style={{ color: 'var(--text-3)' }}>{entry.islem_adi}</span>
                     </div>
                     <p className="text-[10px] mb-1 truncate" style={{ color: 'var(--text-muted)' }}>{entry.aciklama_raw.substring(0, 150)}</p>
                     {entry.diffs.filter(d => d.source === 'conflict').map((d, j) => (
-                      <p key={j} className="text-[10px] text-red-300">{d.description}</p>
+                      <p key={j} className="text-[10px] text-[var(--text-3)]">{d.description}</p>
                     ))}
                   </div>
                 ))}
@@ -1007,18 +984,18 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
           {/* AI Fazladan Bulunanlar */}
           {auditResult.entries.filter(e => e.status === 'ai_only').length > 0 && (
             <div>
-              <h4 className="text-xs font-bold text-cyan-400 mb-2">AI Fazladan Bulduğu Kurallar — Regex Kaçırıyor ({auditResult.entries.filter(e => e.status === 'ai_only').length} adet)</h4>
+              <h4 className="text-[13px] font-semibold text-[var(--text-2)] mb-2">AI Fazladan Bulduğu Kurallar — Regex Kaçırıyor ({auditResult.entries.filter(e => e.status === 'ai_only').length} adet)</h4>
               <div className="space-y-1.5 max-h-[300px] overflow-y-auto custom-scrollbar-compliance">
                 {auditResult.entries.filter(e => e.status === 'ai_only').slice(0, 30).map((entry, i) => (
-                  <div key={i} className="bg-cyan-500/5 rounded-lg p-2.5 border border-cyan-500/20">
+                  <div key={i} className="rounded-lg p-2.5 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
                     <div className="flex items-center gap-2 mb-1">
-                      <span className="text-xs font-mono text-cyan-400">{entry.islem_kodu}</span>
+                      <span className="text-xs font-mono text-[var(--text-2)]">{entry.islem_kodu}</span>
                       <span className="text-[10px]" style={{ color: 'var(--text-muted)' }}>{entry.kaynak}</span>
                       <span className="text-xs truncate flex-1" style={{ color: 'var(--text-3)' }}>{entry.islem_adi}</span>
                     </div>
                     <p className="text-[10px] mb-1 truncate" style={{ color: 'var(--text-muted)' }}>{entry.aciklama_raw.substring(0, 150)}</p>
                     {entry.diffs.filter(d => d.source === 'ai_only').map((d, j) => (
-                      <p key={j} className="text-[10px] text-cyan-300">{d.description}</p>
+                      <p key={j} className="text-[10px] text-[var(--text-3)]">{d.description}</p>
                     ))}
                   </div>
                 ))}
@@ -1028,80 +1005,82 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
         </GlassCard>
       )}
 
-      {/* Filtre Bar */}
+      {/* Filtre Bar + Sonuç Tablosu — tek container */}
       {results.length > 0 && (
-        <GlassCard isDark={isDark} hover={false} padding="p-4" className="flex flex-wrap gap-3 items-center">
-          <div className="flex items-center gap-2">
-            <label className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Durum:</label>
-            <select value={filterDurum} onChange={e => { setFilterDurum(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
-              <option value="TUMU">Tümü</option>
-              <option value="UYGUN">Uygun</option>
-              <option value="UYGUNSUZ">Uygunsuz</option>
-              <option value="MANUEL_INCELEME">Manuel</option>
-              <option value="ESLESEMEDI">Eşleşmedi</option>
-            </select>
+        <div
+          className="border rounded-2xl overflow-hidden"
+          style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}
+        >
+          {/* Filtre Bar */}
+          <div className="p-4 flex flex-wrap gap-3 items-center" style={{ borderBottom: '1px solid var(--border-1)' }}>
+            <div className="flex items-center gap-2">
+              <label className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Durum:</label>
+              <select value={filterDurum} onChange={e => { setFilterDurum(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
+                <option value="TUMU">Tümü</option>
+                <option value="UYGUN">Uygun</option>
+                <option value="UYGUNSUZ">Uygunsuz</option>
+                <option value="MANUEL_INCELEME">Manuel</option>
+                <option value="ESLESEMEDI">Eşleşmedi</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-2">
+              <label className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Eşleşme:</label>
+              <select value={filterEsleme} onChange={e => { setFilterEsleme(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
+                <option value="TUMU">Tümü</option>
+                <option value="ESLESTI">Eşleşti</option>
+                <option value="ESLESEMEDI">Eşleşemedi</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-2">
+              <label className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Kural:</label>
+              <select value={filterKuralTipi} onChange={e => { setFilterKuralTipi(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
+                <option value="TUMU">Tümü</option>
+                <option value="BASAMAK_KISITI">Basamak</option>
+                <option value="BRANS_KISITI">Branş</option>
+                <option value="BIRLIKTE_YAPILAMAZ">Birlikte</option>
+                <option value="SIKLIK_LIMIT">Sıklık</option>
+                <option value="TANI_KOSULU">Tanı</option>
+                <option value="YAS_KISITI">Yaş</option>
+                <option value="DIS_TEDAVI">Diş</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-2">
+              <label className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Muaf:</label>
+              <select value={filterMuaf} onChange={e => { setFilterMuaf(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
+                <option value="TUMU">Tümü</option>
+                <option value="MUAF">Muaf</option>
+                <option value="MUAF_DEGIL">Muaf Değil</option>
+              </select>
+            </div>
+            <div className="flex items-center gap-2 flex-1 min-w-[200px]">
+              <svg className="w-3.5 h-3.5" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
+              <input type="text" value={searchTerm} onChange={e => { setSearchTerm(e.target.value); setCurrentPage(1); }} placeholder="GİL kodu, doktor, hasta..." className="flex-1 border text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }} />
+            </div>
+            <span className="text-xs ml-auto" style={{ color: 'var(--text-muted)' }}>{filteredResults.length.toLocaleString('tr-TR')} sonuç</span>
           </div>
-          <div className="flex items-center gap-2">
-            <label className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Eşleşme:</label>
-            <select value={filterEsleme} onChange={e => { setFilterEsleme(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
-              <option value="TUMU">Tümü</option>
-              <option value="ESLESTI">Eşleşti</option>
-              <option value="ESLESEMEDI">Eşleşemedi</option>
-            </select>
-          </div>
-          <div className="flex items-center gap-2">
-            <label className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Kural:</label>
-            <select value={filterKuralTipi} onChange={e => { setFilterKuralTipi(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
-              <option value="TUMU">Tümü</option>
-              <option value="BASAMAK_KISITI">Basamak</option>
-              <option value="BRANS_KISITI">Branş</option>
-              <option value="BIRLIKTE_YAPILAMAZ">Birlikte</option>
-              <option value="SIKLIK_LIMIT">Sıklık</option>
-              <option value="TANI_KOSULU">Tanı</option>
-              <option value="YAS_KISITI">Yaş</option>
-              <option value="DIS_TEDAVI">Diş</option>
-            </select>
-          </div>
-          <div className="flex items-center gap-2">
-            <label className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Muaf:</label>
-            <select value={filterMuaf} onChange={e => { setFilterMuaf(e.target.value as any); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
-              <option value="TUMU">Tümü</option>
-              <option value="MUAF">Muaf</option>
-              <option value="MUAF_DEGIL">Muaf Değil</option>
-            </select>
-          </div>
-          <div className="flex items-center gap-2 flex-1 min-w-[200px]">
-            <svg className="w-3.5 h-3.5" style={{ color: 'var(--text-muted)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
-            <input type="text" value={searchTerm} onChange={e => { setSearchTerm(e.target.value); setCurrentPage(1); }} placeholder="GİL kodu, doktor, hasta..." className="flex-1 border text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-amber-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }} />
-          </div>
-          <span className="text-xs ml-auto" style={{ color: 'var(--text-muted)' }}>{filteredResults.length.toLocaleString('tr-TR')} sonuç</span>
-        </GlassCard>
-      )}
 
-      {/* Sonuç Tablosu */}
-      {results.length > 0 && (
-        <>
-          <GlassCard isDark={isDark} hover={false} padding="px-5 py-3" className="rounded-t-2xl rounded-b-none border-b-0 flex items-center justify-between">
+          {/* Sonuç Sayısı + Göster */}
+          <div className="px-5 py-3 flex items-center justify-between" style={{ borderBottom: '1px solid var(--border-1)' }}>
             <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{filteredResults.length.toLocaleString('tr-TR')} sonuç / {results.length.toLocaleString('tr-TR')} toplam</span>
             <div className="flex items-center gap-2">
               <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Göster:</span>
-              <select value={pageSize} onChange={e => { setPageSize(Number(e.target.value)); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1 focus:outline-none focus:ring-1 focus:ring-amber-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
+              <select value={pageSize} onChange={e => { setPageSize(Number(e.target.value)); setCurrentPage(1); }} className="border text-xs rounded-xl px-2 py-1 focus:outline-none focus:ring-1 focus:ring-rose-500/50" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}>
                 {PAGE_SIZES.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
-          </GlassCard>
+          </div>
 
-          <div ref={tableRef} className="relative z-10 border overflow-auto max-h-[500px] custom-scrollbar-compliance" style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}>
+          <div ref={tableRef} className="overflow-auto max-h-[500px] custom-scrollbar-compliance">
             <table className="w-full text-sm border-collapse">
               <thead className="sticky top-0 z-10 backdrop-blur-xl">
                 <tr className="border-b min-h-[44px]" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-[40px]">#</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] w-[40px]">#</th>
                   {TABLE_COLUMNS.map(col => {
                     const hasFilter = !!columnFilters[col.key];
                     const isActive = sortColumn === col.key || hasFilter;
 
                     return (
-                      <th key={col.key} className={`px-5 py-3 text-${col.align} text-[10px] font-semibold uppercase tracking-wider border-b border-[var(--table-separator)] min-w-[${col.minW}] ${isActive ? 'text-[var(--accent)]' : 'text-[var(--text-2)]'}`}>
+                      <th key={col.key} className={`px-5 py-3 text-${col.align} text-[13px] font-semibold border-b border-[var(--table-separator)] min-w-[${col.minW}] ${isActive ? 'text-[var(--text-1)]' : 'text-[var(--text-2)]'}`}>
                         <button
                           onClick={(e) => {
                             const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
@@ -1110,9 +1089,9 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                           className="flex items-center gap-1 hover:text-[var(--text-1)] transition-colors w-full"
                         >
                           <span>{col.label}</span>
-                          {sortColumn === col.key && sortDirection === 'asc' && <span className="text-cyan-400 text-[8px]">▲</span>}
-                          {sortColumn === col.key && sortDirection === 'desc' && <span className="text-cyan-400 text-[8px]">▼</span>}
-                          {hasFilter && <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block" />}
+                          {sortColumn === col.key && sortDirection === 'asc' && <span className="text-rose-400 text-[8px]">▲</span>}
+                          {sortColumn === col.key && sortDirection === 'desc' && <span className="text-rose-400 text-[8px]">▼</span>}
+                          {hasFilter && <span className="w-1.5 h-1.5 rounded-full bg-rose-400 inline-block" />}
                           <svg className={`w-2.5 h-2.5 ${isActive ? 'opacity-80' : 'opacity-40'}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" /></svg>
                         </button>
                       </th>
@@ -1157,9 +1136,9 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                       <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[250px]">{row.gilAdi}</td>
                       <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[160px]">{row.doktor}</td>
                       <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)] truncate max-w-[140px]">{row.uzmanlik}</td>
-                      <td className="px-5 py-3 text-[13px] text-center">{result.ihlaller.length > 0 ? <span className="status-danger font-bold">{result.ihlaller.length}</span> : <span className="text-[var(--text-2)]">0</span>}</td>
+                      <td className="px-5 py-3 text-[13px] text-center font-semibold text-[var(--text-1)]">{result.ihlaller.length > 0 ? result.ihlaller.length : '0'}</td>
                       <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)]">{result.eslesen_kural?.kaynak || '—'}</td>
-                      <td className="px-5 py-3" title={result.guvenNedeni || ''}><span className={`text-[13px] font-bold ${result.eslesme_guveni === 'Yüksek' ? 'status-success' : result.eslesme_guveni === 'Orta' ? 'status-warning' : 'status-danger'}`}>{result.eslesme_guveni}</span></td>
+                      <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-1)]" title={result.guvenNedeni || ''}>{result.eslesme_guveni || '—'}</td>
                       <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] truncate max-w-[250px]">
                         {result.ihlaller.length > 0
                           ? result.ihlaller.map(i => `[${i.ihlal_kodu}] ${i.ihlal_aciklamasi}`).join(' | ').substring(0, 120) + (result.ihlaller.map(i => i.ihlal_aciklamasi).join('').length > 120 ? '...' : '')
@@ -1182,7 +1161,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
 
           {/* Sayfalama */}
           {totalPages > 1 && (
-            <GlassCard isDark={isDark} hover={false} padding="px-5 py-3" className="rounded-b-2xl rounded-t-none border-t-0 flex items-center justify-between">
+              <div className="px-5 py-3 flex items-center justify-between" style={{ borderTop: '1px solid var(--border-1)' }}>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>{((currentPage - 1) * pageSize + 1).toLocaleString('tr-TR')} - {Math.min(currentPage * pageSize, filteredResults.length).toLocaleString('tr-TR')} / {filteredResults.length.toLocaleString('tr-TR')} sonuç</p>
               <div className="flex items-center gap-1">
                 <button onClick={() => goToPage(1)} disabled={currentPage === 1} className="px-2 py-1 text-xs rounded disabled:opacity-30 disabled:cursor-not-allowed transition-all" style={{ color: 'var(--text-3)' }} aria-label="İlk sayfa">{'««'}</button>
@@ -1194,29 +1173,32 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                   else if (currentPage >= totalPages - 2) page = totalPages - 4 + i;
                   else page = currentPage - 2 + i;
                   return (
-                    <button key={page} onClick={() => goToPage(page)} className={`px-2.5 py-1 text-xs rounded transition-all ${currentPage === page ? 'bg-amber-600 text-white font-bold' : ''}`} style={currentPage !== page ? { color: 'var(--text-3)' } : undefined} aria-label={`Sayfa ${page}`}>{page}</button>
+                    <button key={page} onClick={() => goToPage(page)} className={`px-2.5 py-1 text-xs rounded transition-all ${currentPage === page ? 'bg-rose-500 text-white font-bold' : ''}`} style={currentPage !== page ? { color: 'var(--text-3)' } : undefined} aria-label={`Sayfa ${page}`}>{page}</button>
                   );
                 })}
                 <button onClick={() => goToPage(currentPage + 1)} disabled={currentPage === totalPages} className="px-2 py-1 text-xs rounded disabled:opacity-30 disabled:cursor-not-allowed transition-all" style={{ color: 'var(--text-3)' }} aria-label="Sonraki sayfa">{'»'}</button>
                 <button onClick={() => goToPage(totalPages)} disabled={currentPage === totalPages} className="px-2 py-1 text-xs rounded disabled:opacity-30 disabled:cursor-not-allowed transition-all" style={{ color: 'var(--text-3)' }} aria-label="Son sayfa">{'»»'}</button>
               </div>
-            </GlassCard>
+            </div>
           )}
-          {totalPages <= 1 && <GlassCard isDark={isDark} hover={false} padding="p-0" className="rounded-b-2xl rounded-t-none border-t-0 h-2">{' '}</GlassCard>}
-        </>
+        </div>
       )}
 
       {/* ═══════════════════════════════════════════════════════ */}
       {/* Hekim Bazlı Uygunsuz İşlemler Tablosu */}
       {/* ═══════════════════════════════════════════════════════ */}
       {uygunsuzIslemler.length > 0 && (
-        <div className="space-y-0">
-          {/* Başlık + Kontroller */}
-          <GlassCard isDark={isDark} hover={false} padding="p-5" className="rounded-t-2xl rounded-b-none border-b-0 border-red-500/20">
+        <>
+          {/* Başlık + Kontroller + Tablo — tek container */}
+          <div
+            className="border rounded-2xl overflow-hidden"
+            style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}
+          >
+          <div className="p-5">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-red-500/10 rounded-lg flex items-center justify-center">
-                  <svg className="w-4 h-4 status-danger" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: 'var(--surface-2)' }}>
+                  <svg className="w-4 h-4" style={{ color: 'var(--text-2)' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z" />
                   </svg>
                 </div>
@@ -1229,7 +1211,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
               </div>
               <button
                 onClick={handleExportUygunsuz}
-                className="px-4 py-2 text-xs font-bold status-danger hover:text-red-300 hover:bg-red-500/10 rounded-xl transition-all flex items-center gap-2 border border-red-500/20"
+                className="px-4 py-2 text-xs font-bold text-rose-500 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all flex items-center gap-2 border border-rose-500/20"
               >
                 <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -1241,11 +1223,11 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
             {/* Filtreler */}
             <div className="flex flex-wrap gap-3 items-center">
               <div className="flex items-center gap-2">
-                <label className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Hekim:</label>
+                <label className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Hekim:</label>
                 <select
                   value={selectedDoktor}
                   onChange={e => { setSelectedDoktor(e.target.value); setUygunsuzCurrentPage(1); }}
-                  className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-red-500/50 max-w-[220px]"
+                  className="border text-xs rounded-xl px-2 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50 max-w-[220px]"
                   style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}
                 >
                   <option value="TUMU">Tüm Hekimler ({uygunsuzIslemler.length})</option>
@@ -1263,30 +1245,30 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                   value={uygunsuzSearchTerm}
                   onChange={e => { setUygunsuzSearchTerm(e.target.value); setUygunsuzCurrentPage(1); }}
                   placeholder="İşlem no, hasta, GİL kodu, doktor, ihlal..."
-                  className="flex-1 border text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-red-500/50"
+                  className="flex-1 border text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-rose-500/50"
                   style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)', color: 'var(--text-1)' }}
                 />
               </div>
               <span className="text-xs ml-auto" style={{ color: 'var(--text-muted)' }}>{filteredUygunsuz.length.toLocaleString('tr-TR')} sonuç</span>
             </div>
-          </GlassCard>
+          </div>
 
           {/* Tablo */}
-          <div ref={uygunsuzTableRef} className="relative z-10 border border-red-500/20 border-t-0 overflow-auto max-h-[500px] custom-scrollbar-compliance" style={{ background: 'var(--surface-1)' }}>
+          <div ref={uygunsuzTableRef} className="overflow-auto max-h-[500px] custom-scrollbar-compliance">
             <table className="w-full text-sm border-collapse">
               <thead className="sticky top-0 z-10 backdrop-blur-xl">
-                <tr className="border-b border-red-500/20 min-h-[44px]" style={{ background: 'var(--surface-2)' }}>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] w-[40px]">#</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[100px]">İşlem No</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[160px]">Hasta Adı Soyadı</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[110px]">Hasta TC</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[85px]">Tarih</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[55px]">Saat</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[140px]">Doktor Adı</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[120px]">Uzmanlık</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[80px]">GİL Kodu</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[200px]">GİL Adı</th>
-                  <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[250px]">İhlal Detayı</th>
+                <tr className="border-b border-[var(--border-1)] min-h-[44px]" style={{ background: 'var(--surface-2)' }}>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] w-[40px]">#</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[100px]">İşlem No</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[160px]">Hasta Adı Soyadı</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[110px]">Hasta TC</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[85px]">Tarih</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[55px]">Saat</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[140px]">Doktor Adı</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[120px]">Uzmanlık</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[80px]">GİL Kodu</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[200px]">GİL Adı</th>
+                  <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[250px]">İhlal Detayı</th>
                 </tr>
               </thead>
               <tbody>
@@ -1328,7 +1310,7 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
 
           {/* Sayfalama */}
           {uygunsuzTotalPages > 1 && (
-            <GlassCard isDark={isDark} hover={false} padding="px-5 py-3" className="rounded-b-2xl rounded-t-none border-t-0 border-red-500/20 flex items-center justify-between">
+            <div className="px-5 py-3 flex items-center justify-between" style={{ borderTop: '1px solid var(--border-1)' }}>
               <p className="text-xs" style={{ color: 'var(--text-muted)' }}>
                 {((uygunsuzCurrentPage - 1) * uygunsuzPageSize + 1).toLocaleString('tr-TR')} - {Math.min(uygunsuzCurrentPage * uygunsuzPageSize, filteredUygunsuz.length).toLocaleString('tr-TR')} / {filteredUygunsuz.length.toLocaleString('tr-TR')} sonuç
               </p>
@@ -1342,20 +1324,23 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                   else if (uygunsuzCurrentPage >= uygunsuzTotalPages - 2) page = uygunsuzTotalPages - 4 + i;
                   else page = uygunsuzCurrentPage - 2 + i;
                   return (
-                    <button key={page} onClick={() => goToUygunsuzPage(page)} className={`px-2.5 py-1 text-xs rounded transition-all ${uygunsuzCurrentPage === page ? 'bg-red-600 text-white font-bold' : ''}`} style={uygunsuzCurrentPage !== page ? { color: 'var(--text-3)' } : undefined} aria-label={`Sayfa ${page}`}>{page}</button>
+                    <button key={page} onClick={() => goToUygunsuzPage(page)} className={`px-2.5 py-1 text-xs rounded transition-all ${uygunsuzCurrentPage === page ? 'bg-rose-500 text-white font-bold' : ''}`} style={uygunsuzCurrentPage !== page ? { color: 'var(--text-3)' } : undefined} aria-label={`Sayfa ${page}`}>{page}</button>
                   );
                 })}
                 <button onClick={() => goToUygunsuzPage(uygunsuzCurrentPage + 1)} disabled={uygunsuzCurrentPage === uygunsuzTotalPages} className="px-2 py-1 text-xs rounded disabled:opacity-30 disabled:cursor-not-allowed transition-all" style={{ color: 'var(--text-3)' }} aria-label="Sonraki sayfa">{'»'}</button>
                 <button onClick={() => goToUygunsuzPage(uygunsuzTotalPages)} disabled={uygunsuzCurrentPage === uygunsuzTotalPages} className="px-2 py-1 text-xs rounded disabled:opacity-30 disabled:cursor-not-allowed transition-all" style={{ color: 'var(--text-3)' }} aria-label="Son sayfa">{'»»'}</button>
               </div>
-            </GlassCard>
+            </div>
           )}
-          {uygunsuzTotalPages <= 1 && <GlassCard isDark={isDark} hover={false} padding="p-0" className="rounded-b-2xl rounded-t-none border-t-0 border-red-500/20 h-2">{' '}</GlassCard>}
+          </div>
 
-          {/* Doktor Bazlı Özet Kartları */}
+          {/* Doktor Bazlı Özet Kartları — ayrı container, boşluklu */}
           {doktorListesi.length > 0 && (
-            <GlassCard isDark={isDark} hover={false} padding="p-5" className="border-red-500/20 mt-3">
-              <h4 className="text-xs font-bold status-danger mb-3">Hekimlere Göre Uygunsuz İşlem Dağılımı</h4>
+            <div
+              className="border rounded-2xl overflow-hidden p-5 mt-6"
+              style={{ background: 'var(--surface-1)', borderColor: 'var(--border-1)' }}
+            >
+              <h4 className="text-[13px] font-semibold text-[var(--text-2)] mb-3">Hekimlere Göre Uygunsuz İşlem Dağılımı</h4>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2">
                 {doktorListesi.slice(0, 20).map(([dr, count]) => (
                   <button
@@ -1363,20 +1348,20 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
                     onClick={() => { setSelectedDoktor(selectedDoktor === dr ? 'TUMU' : dr); setUygunsuzCurrentPage(1); }}
                     className={`text-left p-3 rounded-lg border transition-all ${
                       selectedDoktor === dr
-                        ? 'bg-red-500/10 border-red-500/30 ring-1 ring-red-500/20'
+                        ? 'bg-rose-500/10 border-rose-500/30 ring-1 ring-rose-500/20'
                         : ''
                     }`}
                     style={selectedDoktor !== dr ? { background: 'var(--surface-2)', borderColor: 'var(--border-2)' } : undefined}
                   >
-                    <p className={`text-xs font-bold truncate ${selectedDoktor === dr ? 'status-danger' : ''}`} style={selectedDoktor !== dr ? { color: 'var(--text-2)' } : undefined}>{dr}</p>
-                    <p className="text-lg font-black status-danger mt-0.5">{count}</p>
+                    <p className={`text-xs font-bold truncate ${selectedDoktor === dr ? 'text-rose-500' : ''}`} style={selectedDoktor !== dr ? { color: 'var(--text-2)' } : undefined}>{dr}</p>
+                    <p className="text-lg font-black mt-0.5" style={{ color: 'var(--text-1)' }}>{count}</p>
                     <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>uygunsuz işlem</p>
                   </button>
                 ))}
               </div>
-            </GlassCard>
+            </div>
           )}
-        </div>
+        </>
       )}
 
       <ComplianceDetailModal isOpen={!!detailRow} onClose={() => { setDetailRow(null); setDetailResult(null); }} row={detailRow} result={detailResult} />
@@ -1392,16 +1377,15 @@ const ComplianceAnalysisPanel: React.FC<ComplianceAnalysisPanelProps> = ({ table
   );
 };
 
-const SummaryCard: React.FC<{ label: string; value: string; color: string; sub?: string; isDark?: boolean }> = ({ label, value, color, sub, isDark = true }) => {
-  const isVar = color.startsWith('--');
+const SummaryCard: React.FC<{ label: string; value: string; color?: string; sub?: string; isDark?: boolean }> = ({ label, value, sub }) => {
   return (
-    <GlassCard isDark={isDark} hover={false} padding="p-3">
-      <p className="text-[10px] font-bold uppercase tracking-wider mb-1" style={{ color: 'var(--text-muted)' }}>{label}</p>
+    <div className="rounded-xl p-3 bg-white/90 dark:bg-slate-800/70 shadow-[0_1px_4px_rgba(0,0,0,0.06)] dark:shadow-[0_1px_4px_rgba(0,0,0,0.3)] border border-black/[0.06] dark:border-white/[0.08]">
+      <p className="text-[11px] font-semibold mb-1" style={{ color: 'var(--text-2)' }}>{label}</p>
       <div className="flex items-baseline gap-1.5">
-        <p className={`text-lg font-black ${isVar ? '' : color}`} style={isVar ? { color: `var(${color})` } : undefined}>{value}</p>
-        {sub && <span className="text-xs" style={{ color: 'var(--text-muted)' }}>{sub}</span>}
+        <p className="text-lg font-black text-[var(--text-1)]">{value}</p>
+        {sub && <span className="text-xs" style={{ color: 'var(--text-2)' }}>{sub}</span>}
       </div>
-    </GlassCard>
+    </div>
   );
 };
 

@@ -1350,7 +1350,7 @@ const ActiveDemand: React.FC<ActiveDemandProps> = ({
           <button
             onClick={handleLoadData}
             disabled={isLoading || getMatchingDates().length === 0 || (allowedHospitals.length > 0 && selectedHospitals.length === 0)}
-            className="px-6 py-2.5 h-[42px] bg-orange-600 text-white rounded-xl font-semibold text-sm hover:bg-orange-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 self-end"
+            className="px-5 py-2 h-[38px] bg-rose-500 text-white rounded-xl font-semibold text-[13px] hover:bg-rose-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 self-end"
           >
             {isLoading ? (
               <>

@@ -6,6 +6,7 @@
  */
 
 import React, { useState, useMemo } from 'react';
+import ReactDOM from 'react-dom';
 import { BH_INDICATOR_DETAILS, IndicatorDetail } from '../../../src/config/goren/bhIndicatorDetails';
 import { getAppendixData, AppendixData } from '../../../src/config/goren/bhAppendixData';
 import { InstitutionType, ScoreRecommendation } from '../types/goren.types';
@@ -40,9 +41,9 @@ const AppendixModal: React.FC<{
 }> = ({ appendix, onClose }) => {
   if (!appendix) return null;
 
-  return (
+  return ReactDOM.createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
+      className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
@@ -70,7 +71,8 @@ const AppendixModal: React.FC<{
           </pre>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 };
 
@@ -194,16 +196,16 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
           {/* Başlık */}
           <thead>
             <tr className="bg-[var(--g-accent,#4472C4)] text-white sticky top-0 z-10 backdrop-blur-xl">
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-12">#</th>
-              <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)]">Gösterge Adı</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Birim</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28">A</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28">B</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Dönem İçi</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">TR Rol Ort.</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Fark</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Dönem İçi Puan</th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-white border-b border-[var(--table-separator)] w-20">Muaf</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-12">#</th>
+              <th className="px-5 py-3 text-left text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)]">Gösterge Adı</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Birim</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28">A</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28">B</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Dönem İçi</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">TR Rol Ort.</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-28 whitespace-nowrap">Fark</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] border-r border-r-[var(--g-accent-hover,#3563b5)] w-32 whitespace-nowrap">Dönem İçi Puan</th>
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-white border-b border-[var(--table-separator)] w-20">Muaf</th>
             </tr>
           </thead>
           <tbody>
@@ -284,7 +286,7 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
                       onClick={() => handleRowClick(row.sira)}
                       className={`border-b border-[var(--border-1)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer min-h-[44px] ${
                         idx % 2 === 0 ? '' : 'bg-[var(--table-zebra,var(--surface-2))]'
-                      } ${isExpanded ? 'bg-indigo-500/10' : ''}`}
+                      } ${isExpanded ? 'bg-rose-500/5' : ''}`}
                     >
                       {/* Sıra */}
                       <td className="px-5 py-3 text-center border-r border-[var(--border-1)]">
@@ -360,65 +362,64 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
 
                     {/* Genişletilmiş Detay Satırı */}
                     {isExpanded && indicatorDetail && (
-                      <tr style={{ background: 'var(--g-surface-sunken)' }}>
+                      <tr className="bg-[var(--surface-2)]">
                         <td colSpan={10} className="p-0">
-                          <div className="g-detail-panel">
+                          <div className="px-6 py-5">
                             {/* Başlık */}
                             <div className="flex items-start justify-between mb-6">
                               <div>
-                                <h4 className="text-lg font-bold flex items-center gap-2" style={{ color: 'var(--text-1)' }}>
-                                  <span className="text-indigo-600 dark:text-indigo-400">{indicatorDetail.code}</span>
-                                  <span>—</span>
-                                  <span>{indicatorDetail.name}</span>
-                                </h4>
-                                <div className="flex items-center gap-4 mt-2 text-sm" style={{ color: 'var(--text-3)' }}>
-                                  <span>Birim: <span style={{ color: 'var(--text-2)' }}>{indicatorDetail.unit}</span></span>
+                                <div className="flex items-center gap-2">
+                                  <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                                  <h4 className="text-base font-semibold text-[var(--text-1)]">
+                                    {indicatorDetail.code} — {indicatorDetail.name}
+                                  </h4>
+                                </div>
+                                <div className="flex items-center gap-4 mt-2 text-[13px] text-[var(--text-3)]">
+                                  <span>Birim: <span className="text-[var(--text-2)]">{indicatorDetail.unit}</span></span>
                                   <span>•</span>
-                                  <span>Kaynak: <span style={{ color: 'var(--text-2)' }}>{indicatorDetail.source}</span></span>
+                                  <span>Kaynak: <span className="text-[var(--text-2)]">{indicatorDetail.source}</span></span>
                                   <span>•</span>
-                                  <span>HBYS Hesaplayabilir: <span className={indicatorDetail.hbysCalculable ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}>{indicatorDetail.hbysCalculable ? 'Evet' : 'Hayır'}</span></span>
+                                  <span>HBYS Hesaplayabilir: <span className="font-semibold text-[var(--text-1)]">{indicatorDetail.hbysCalculable ? 'Evet' : 'Hayır'}</span></span>
                                   <span>•</span>
-                                  <span>Maksimum Puan: <span className="text-amber-600 dark:text-amber-400 font-bold">{indicatorDetail.maxPoints}</span></span>
+                                  <span>Maksimum Puan: <span className="font-semibold text-[var(--text-1)]">{indicatorDetail.maxPoints}</span></span>
                                 </div>
                               </div>
-                              <span className="text-xs" style={{ color: 'var(--text-muted)' }}>Kabul Tarihi: {indicatorDetail.acceptedDate}</span>
+                              <span className="text-xs text-[var(--text-3)]">Kabul Tarihi: {indicatorDetail.acceptedDate}</span>
                             </div>
 
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                               {/* Parametreler */}
                               <div className="space-y-4">
                                 {indicatorDetail.parameters.map((param, pIdx) => (
-                                  <div key={pIdx} className="rounded-xl p-4" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-1)' }}>
+                                  <div key={pIdx} className="rounded-xl p-4 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)]">
                                     <div className="flex items-center gap-2 mb-2">
-                                      <span className="w-8 h-8 flex items-center justify-center rounded-lg bg-indigo-200 dark:bg-indigo-500/30 text-indigo-800 dark:text-indigo-300 font-bold text-lg border border-indigo-300 dark:border-indigo-500/40">
+                                      <span className="w-7 h-7 flex items-center justify-center rounded-lg bg-[var(--surface-2)] text-[var(--text-1)] font-bold text-sm border border-[var(--border-1)]">
                                         {param.key}
                                       </span>
-                                      <span className="font-semibold" style={{ color: 'var(--text-1)' }}>{param.name}</span>
+                                      <span className="text-[13px] font-semibold text-[var(--text-1)]">{param.name}</span>
                                     </div>
-                                    <p className="text-sm mb-2" style={{ color: 'var(--text-3)' }}>
-                                      <span style={{ color: 'var(--text-muted)' }}>Tanım: </span>
+                                    <p className="text-[13px] mb-2 text-[var(--text-3)]">
+                                      <span className="text-[var(--text-3)] opacity-60">Tanım: </span>
                                       {param.description}
                                     </p>
-                                    <p className="text-sm" style={{ color: 'var(--text-3)' }}>
-                                      <span style={{ color: 'var(--text-muted)' }}>Hesaplama: </span>
+                                    <p className="text-[13px] text-[var(--text-3)]">
+                                      <span className="text-[var(--text-3)] opacity-60">Hesaplama: </span>
                                       {param.calculation}
                                     </p>
                                   </div>
                                 ))}
 
                                 {/* Gösterge Değeri Formülü */}
-                                <div className="bg-gradient-to-br from-emerald-100 to-teal-50 dark:from-emerald-500/20 dark:to-teal-500/10 rounded-xl p-4 border-2 border-emerald-300 dark:border-emerald-500/35 shadow-sm">
-                                  <h5 className="text-emerald-800 dark:text-emerald-300 font-bold mb-2 flex items-center gap-2">
-                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                                    </svg>
-                                    Gösterge Değeri (GD)
-                                  </h5>
-                                  <p className="font-mono text-lg rounded-lg px-4 py-2 inline-block" style={{ color: 'var(--text-1)', background: 'var(--surface-1)' }}>
+                                <div className="rounded-xl p-4 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)]">
+                                  <div className="flex items-center gap-2 mb-3">
+                                    <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                                    <h5 className="text-[13px] font-semibold text-[var(--text-1)]">Gösterge Değeri (GD)</h5>
+                                  </div>
+                                  <p className="font-mono text-lg rounded-lg px-4 py-2 inline-block bg-[var(--surface-2)] text-[var(--text-1)]">
                                     {indicatorDetail.gdFormula}
                                   </p>
                                   {indicatorDetail.gdDescription && (
-                                    <p className="text-emerald-600/70 dark:text-emerald-300/70 text-sm mt-2 italic">
+                                    <p className="text-[13px] text-[var(--text-3)] mt-2 italic">
                                       {indicatorDetail.gdDescription}
                                     </p>
                                   )}
@@ -427,27 +428,24 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
 
                               {/* Puanlama Tablosu */}
                               <div>
-                                <div className="bg-gradient-to-br from-amber-100 to-yellow-50 dark:from-amber-500/20 dark:to-yellow-500/10 rounded-xl p-4 border-2 border-amber-300 dark:border-amber-500/35 shadow-sm">
-                                  <h5 className="text-amber-800 dark:text-amber-300 font-bold mb-3 flex items-center gap-2">
-                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
-                                    </svg>
-                                    Puanlama (GP)
-                                  </h5>
+                                <div className="rounded-xl p-4 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)]">
+                                  <div className="flex items-center gap-2 mb-3">
+                                    <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                                    <h5 className="text-[13px] font-semibold text-[var(--text-1)]">Puanlama (GP)</h5>
+                                  </div>
                                   <div className="space-y-2">
                                     {indicatorDetail.scoringRules.map((rule, rIdx) => (
                                       <div
                                         key={rIdx}
-                                        className="flex items-center justify-between rounded-lg px-4 py-2"
-                                        style={{ background: 'var(--surface-1)' }}
+                                        className="flex items-center justify-between gap-3 rounded-lg px-4 py-2.5 bg-[var(--surface-2)]"
                                       >
-                                        <span className="text-sm font-mono" style={{ color: 'var(--text-2)' }}>{rule.condition}</span>
-                                        <span className={`font-bold text-lg px-3 py-1 rounded-lg shadow-sm ${
+                                        <span className="text-[13px] font-semibold text-[var(--text-2)]">{rule.condition}</span>
+                                        <span className={`text-[13px] font-bold px-3 py-1 rounded-lg shrink-0 ${
                                           rule.points === indicatorDetail.maxPoints
-                                            ? 'bg-emerald-200 dark:bg-emerald-500/30 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40'
+                                            ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
                                             : rule.points === 0
-                                              ? 'bg-rose-200 dark:bg-rose-500/30 text-rose-800 dark:text-rose-300 border border-rose-300 dark:border-rose-500/40'
-                                              : 'bg-amber-200 dark:bg-amber-500/30 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/40'
+                                              ? 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300'
+                                              : 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300'
                                         }`}>
                                           GP = {rule.points}
                                         </span>
@@ -458,34 +456,32 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
 
                                 {/* Notlar */}
                                 {indicatorDetail.notes && (
-                                  <div className="mt-4 rounded-xl p-4" style={{ background: 'var(--surface-2)', border: '1px solid var(--border-1)' }}>
-                                    <h5 className="font-semibold mb-2 flex items-center gap-2" style={{ color: 'var(--text-3)' }}>
-                                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                  <div className="mt-4 rounded-xl p-4 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)]">
+                                    <div className="flex items-center gap-2 mb-2">
+                                      <svg className="w-4 h-4 text-[var(--text-3)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                       </svg>
-                                      Not
-                                    </h5>
-                                    <p className="text-sm" style={{ color: 'var(--text-3)' }}>{indicatorDetail.notes}</p>
+                                      <h5 className="text-[13px] font-semibold text-[var(--text-2)]">Not</h5>
+                                    </div>
+                                    <p className="text-[13px] text-[var(--text-3)]">{indicatorDetail.notes}</p>
                                   </div>
                                 )}
 
                                 {/* EK Referansları */}
                                 {indicatorDetail.appendix && indicatorDetail.appendix.length > 0 && (
-                                  <div className="mt-4 bg-gradient-to-br from-indigo-100 to-blue-50 dark:from-indigo-500/20 dark:to-blue-500/10 rounded-xl p-4 border-2 border-indigo-300 dark:border-indigo-500/35 shadow-sm">
-                                    <h5 className="text-indigo-800 dark:text-indigo-300 font-bold mb-3 flex items-center gap-2">
-                                      <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                                      </svg>
-                                      Ekler
-                                    </h5>
+                                  <div className="mt-4 rounded-xl p-4 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)]">
+                                    <div className="flex items-center gap-2 mb-3">
+                                      <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                                      <h5 className="text-[13px] font-semibold text-[var(--text-1)]">Ekler</h5>
+                                    </div>
                                     <div className="flex flex-wrap gap-2">
                                       {indicatorDetail.appendix.map((ekId) => (
                                         <button
                                           key={ekId}
                                           onClick={(e) => handleAppendixClick(ekId, e)}
-                                          className="px-4 py-2 bg-indigo-200 dark:bg-indigo-500/30 hover:bg-indigo-300 dark:hover:bg-indigo-500/40 text-indigo-800 dark:text-indigo-200 hover:text-indigo-900 dark:hover:text-white rounded-lg font-semibold text-sm transition-all flex items-center gap-2 border border-indigo-300 dark:border-indigo-500/40 shadow-sm"
+                                          className="px-4 py-2 bg-[var(--surface-2)] hover:bg-[var(--surface-hover)] text-[var(--text-1)] rounded-lg font-semibold text-[13px] transition-all flex items-center gap-2 border border-[var(--border-1)]"
                                         >
-                                          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                          <svg className="w-4 h-4 text-[var(--text-3)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                           </svg>
@@ -503,73 +499,67 @@ export const GorenBHTable: React.FC<GorenBHTableProps> = ({
                               const rec = recommendations.find(r => r.sira === row.sira);
                               if (!rec || rec.pointsGainable <= 0) return null;
 
-                              const priorityColors: Record<string, { bg: string; border: string; text: string; label: string }> = {
-                                critical: { bg: 'bg-gradient-to-br from-rose-100 to-pink-100 dark:from-rose-500/20 dark:to-pink-500/15', border: 'border-rose-400 dark:border-rose-500/40', text: 'text-rose-700 dark:text-rose-300', label: 'Kritik' },
-                                high: { bg: 'bg-gradient-to-br from-orange-100 to-amber-100 dark:from-orange-500/20 dark:to-amber-500/15', border: 'border-orange-400 dark:border-orange-500/40', text: 'text-orange-700 dark:text-orange-300', label: 'Yüksek' },
-                                medium: { bg: 'bg-gradient-to-br from-amber-100 to-yellow-100 dark:from-amber-500/20 dark:to-yellow-500/15', border: 'border-amber-400 dark:border-amber-500/40', text: 'text-amber-700 dark:text-amber-300', label: 'Orta' },
-                                low: { bg: 'bg-gradient-to-br from-slate-100 to-gray-100 dark:from-slate-500/20 dark:to-gray-500/15', border: 'border-slate-400 dark:border-slate-500/40', text: 'text-slate-700 dark:text-slate-300', label: 'Düşük' }
+                              const priorityLabels: Record<string, string> = {
+                                critical: 'Kritik',
+                                high: 'Yüksek',
+                                medium: 'Orta',
+                                low: 'Düşük'
                               };
-                              const pStyle = priorityColors[rec.priority] || priorityColors.medium;
 
                               return (
-                                <div className={`mt-6 ${pStyle.bg} rounded-xl p-4 border-2 ${pStyle.border} shadow-md`}>
-                                  <h5 className={`${pStyle.text} font-semibold mb-3 flex items-center gap-2`}>
-                                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                                    </svg>
-                                    Puan İyileştirme Önerisi
-                                    <span className={`ml-2 text-xs px-2 py-0.5 rounded-full ${pStyle.bg} ${pStyle.text} border ${pStyle.border}`}>
-                                      {pStyle.label} Öncelik
+                                <div className="mt-6 rounded-xl p-4 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)]">
+                                  <div className="flex items-center gap-2 mb-3">
+                                    <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                                    <h5 className="text-[13px] font-semibold text-[var(--text-1)]">Puan İyileştirme Önerisi</h5>
+                                    <span className="ml-2 text-[11px] px-2 py-0.5 rounded-full bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border-1)]">
+                                      {priorityLabels[rec.priority] || 'Orta'} Öncelik
                                     </span>
-                                  </h5>
+                                  </div>
 
                                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
-                                    {/* Mevcut Durum */}
-                                    <div className="rounded-lg p-3" style={{ background: 'var(--surface-1)' }}>
-                                      <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Mevcut Puan</span>
-                                      <span className="text-lg font-bold" style={{ color: 'var(--text-1)' }}>{rec.currentGP} <span className="text-sm" style={{ color: 'var(--text-3)' }}>/ {rec.maxPoints}</span></span>
+                                    <div className="rounded-lg p-3 bg-[var(--surface-2)]">
+                                      <span className="text-[11px] block mb-1 text-[var(--text-3)]">Mevcut Puan</span>
+                                      <span className="text-lg font-bold text-[var(--text-1)]">{rec.currentGP} <span className="text-[13px] text-[var(--text-3)]">/ {rec.maxPoints}</span></span>
                                     </div>
-                                    {/* Kazanılacak Puan */}
-                                    <div className="rounded-lg p-3" style={{ background: 'var(--surface-1)' }}>
-                                      <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Kazanılacak Puan</span>
-                                      <span className={`text-lg font-bold ${pStyle.text}`}>+{rec.pointsGainable}</span>
+                                    <div className="rounded-lg p-3 bg-[var(--surface-2)]">
+                                      <span className="text-[11px] block mb-1 text-[var(--text-3)]">Kazanılacak Puan</span>
+                                      <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">+{rec.pointsGainable}</span>
                                     </div>
-                                    {/* Hedef Puan */}
-                                    <div className="rounded-lg p-3" style={{ background: 'var(--surface-1)' }}>
-                                      <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Hedef Puan</span>
-                                      <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{rec.targetGP} <span className="text-sm" style={{ color: 'var(--text-3)' }}>/ {rec.maxPoints}</span></span>
+                                    <div className="rounded-lg p-3 bg-[var(--surface-2)]">
+                                      <span className="text-[11px] block mb-1 text-[var(--text-3)]">Hedef Puan</span>
+                                      <span className="text-lg font-bold text-emerald-600 dark:text-emerald-400">{rec.targetGP} <span className="text-[13px] text-[var(--text-3)]">/ {rec.maxPoints}</span></span>
                                     </div>
                                   </div>
 
                                   {/* GD Bilgileri */}
                                   {rec.currentGD !== null && rec.targetGD !== null && (
-                                    <div className="rounded-lg p-3 mb-3 flex items-center gap-3" style={{ background: 'var(--surface-1)' }}>
-                                      <span className="text-sm" style={{ color: 'var(--text-3)' }}>GD:</span>
-                                      <span className="text-sm font-mono" style={{ color: 'var(--text-1)' }}>{rec.currentGD.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
-                                      <svg className="w-4 h-4" style={{ color: 'var(--text-muted)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <div className="rounded-lg p-3 mb-3 flex items-center gap-3 bg-[var(--surface-2)]">
+                                      <span className="text-[13px] text-[var(--text-3)]">GD:</span>
+                                      <span className="text-[13px] font-mono text-[var(--text-1)]">{rec.currentGD.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
+                                      <svg className="w-4 h-4 text-[var(--text-3)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
                                       </svg>
-                                      <span className={`text-sm font-mono font-bold ${pStyle.text}`}>{rec.targetGD.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
-                                      <span className="text-xs ml-1" style={{ color: 'var(--text-muted)' }}>(fark: {Math.abs(rec.gdGap!).toLocaleString('tr-TR', { maximumFractionDigits: 2 })})</span>
+                                      <span className="text-[13px] font-mono font-bold text-emerald-600 dark:text-emerald-400">{rec.targetGD.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}</span>
+                                      <span className="text-[11px] ml-1 text-[var(--text-3)]">(fark: {Math.abs(rec.gdGap!).toLocaleString('tr-TR', { maximumFractionDigits: 2 })})</span>
                                     </div>
                                   )}
 
                                   {/* Koşul */}
-                                  <div className="rounded-lg p-3 mb-3" style={{ background: 'var(--surface-1)' }}>
-                                    <span className="text-xs block mb-1" style={{ color: 'var(--text-muted)' }}>Bir Sonraki Kademe</span>
-                                    <span className="text-sm font-medium" style={{ color: 'var(--text-1)' }}>{rec.nextTierCondition}</span>
+                                  <div className="rounded-lg p-3 mb-3 bg-[var(--surface-2)]">
+                                    <span className="text-[11px] block mb-1 text-[var(--text-3)]">Bir Sonraki Kademe</span>
+                                    <span className="text-[13px] font-semibold text-[var(--text-1)]">{rec.nextTierCondition}</span>
                                   </div>
 
                                   {/* Aksiyon Önerisi */}
                                   {rec.actionHint && (
-                                    <div className="bg-gradient-to-r from-cyan-100 to-sky-50 dark:from-cyan-500/15 dark:to-sky-500/10 border-2 border-cyan-300 dark:border-cyan-500/35 rounded-lg p-3 shadow-sm">
+                                    <div className="rounded-lg p-3 bg-[var(--surface-2)] border border-[var(--border-1)]">
                                       <div className="flex items-start gap-2">
-                                        <svg className="w-5 h-5 text-cyan-700 dark:text-cyan-300 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <svg className="w-4 h-4 text-[var(--text-3)] mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                                         </svg>
                                         <div>
-                                          <span className="text-xs text-cyan-700 dark:text-cyan-400 font-semibold block mb-0.5">Ne Yapılmalı?</span>
-                                          <span className="text-sm font-medium text-cyan-800 dark:text-cyan-200">{rec.actionHint}</span>
+                                          <span className="text-[11px] text-[var(--text-3)] font-semibold block mb-0.5">Ne Yapılmalı?</span>
+                                          <span className="text-[13px] font-semibold text-[var(--text-1)]">{rec.actionHint}</span>
                                         </div>
                                       </div>
                                     </div>

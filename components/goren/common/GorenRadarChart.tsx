@@ -464,11 +464,11 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
       {/* Başlık ve Karşılaştırma Filtresi */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
         <div>
-          <h3 className="g-title-section flex items-center gap-2">
-            <span>🕸️</span>
-            Gösterge Dağılım Haritası
-          </h3>
-          <p className="g-text-small mt-1">
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+            <h3 className="text-base font-semibold text-[var(--text-1)]">Gösterge Dağılım Haritası</h3>
+          </div>
+          <p className="text-[11px] text-[var(--text-3)] mt-0.5">
             {getCategoryCountForModule(moduleType)} kategori, {getIndicatorCountForModule(moduleType)} gösterge - Ağırlıklandırılmış performans analizi
           </p>
         </div>
@@ -614,15 +614,15 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
       {/* Skor Kartları */}
       <div className="flex items-center justify-center gap-8 mb-4">
         <div className="text-center">
-          <p className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--g-text-muted)' }}>{currentInstitutionName || 'Mevcut Kurum'}</p>
-          <p className="text-3xl font-black text-emerald-400">%{Math.round(overallScore)}</p>
+          <p className="text-[13px] font-semibold" style={{ color: 'var(--g-text-muted)' }}>{currentInstitutionName || 'Mevcut Kurum'}</p>
+          <p className="text-3xl font-black text-[var(--text-1)]">%{Math.round(overallScore)}</p>
         </div>
         {compareOverallScore !== null && (
           <>
             <div className="text-2xl" style={{ color: 'var(--g-text-muted)' }}>vs</div>
             <div className="text-center">
-              <p className="text-[10px] uppercase tracking-wider" style={{ color: 'var(--g-text-muted)' }}>{compareHospitalName}</p>
-              <p className="text-3xl font-black text-orange-400">%{Math.round(compareOverallScore)}</p>
+              <p className="text-[13px] font-semibold" style={{ color: 'var(--g-text-muted)' }}>{compareHospitalName}</p>
+              <p className="text-3xl font-black text-[var(--text-1)]">%{Math.round(compareOverallScore)}</p>
             </div>
           </>
         )}
@@ -720,75 +720,45 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
 
       {/* Kategori Kartları */}
       <div className="mt-4 grid grid-cols-2 md:grid-cols-4 gap-3">
-        {combinedData.map((item, idx) => {
-          const scoreColor = item.score >= 70 ? 'text-emerald-400'
-            : item.score >= 50 ? 'text-amber-400'
-            : item.score >= 30 ? 'text-orange-400'
-            : 'text-rose-400';
-          const barColor = item.score >= 70 ? '#10b981'
-            : item.score >= 50 ? '#fbbf24'
-            : item.score >= 30 ? '#f97316'
-            : '#f43f5e';
-
-          return (
-            <div
-              key={idx}
-              onClick={() => setSelectedCategory(item)}
-              className={`rounded-xl p-3 border transition-all cursor-pointer ${
-                item.score < 30 ? 'border-rose-500/30'
-                : item.score < 50 ? 'border-orange-500/30'
-                : item.score < 70 ? 'border-amber-500/30'
-                : ''
-              }`}
-              style={{
-                backgroundColor: 'var(--g-surface)',
-                ...(item.score >= 70 ? { borderColor: 'var(--g-border)' } : {})
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.backgroundColor = 'var(--g-surface-raised)'; }}
-              onMouseLeave={(e) => { e.currentTarget.style.backgroundColor = 'var(--g-surface)'; }}
-            >
-              <div className="flex items-center gap-2 mb-2">
-                <span className="text-lg">{item.icon}</span>
-                <span className="text-xs truncate" style={{ color: 'var(--g-text-tertiary)' }}>{item.category}</span>
-              </div>
-              <div className="flex items-end justify-between">
-                <div className="flex items-baseline gap-2">
-                  <span className={`text-2xl font-bold ${scoreColor}`}>
-                    %{item.score}
-                  </span>
-                  {item.compareScore !== undefined && (
-                    <span className={`text-sm font-medium ${item.compareScore < 50 ? 'text-rose-400' : 'text-orange-400'}`}>
-                      vs %{item.compareScore}
-                    </span>
-                  )}
-                </div>
-                <span className="text-[10px]" style={{ color: 'var(--g-text-muted)' }}>
-                  {item.indicatorCount}/{item.totalIndicators}
+        {combinedData.map((item, idx) => (
+          <div
+            key={idx}
+            onClick={() => setSelectedCategory(item)}
+            className="rounded-xl p-3 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_4px_16px_rgba(0,0,0,0.10),0_1px_4px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_24px_rgba(0,0,0,0.14),0_2px_6px_rgba(0,0,0,0.08)] transition-all cursor-pointer"
+          >
+            <div className="flex items-center gap-2 mb-2">
+              <span className="text-[13px] font-semibold text-[var(--text-2)] truncate">{item.category}</span>
+            </div>
+            <div className="flex items-end justify-between">
+              <div className="flex items-baseline gap-2">
+                <span className="text-2xl font-bold text-[var(--text-1)]">
+                  %{item.score}
                 </span>
+                {item.compareScore !== undefined && (
+                  <span className="text-[13px] font-medium text-[var(--text-3)]">
+                    vs %{item.compareScore}
+                  </span>
+                )}
               </div>
-              {/* Mini progress bar */}
-              <div className="mt-2 h-1 rounded-full overflow-hidden relative" style={{ backgroundColor: 'var(--g-border)' }}>
-                <div
-                  className="absolute h-full rounded-full transition-all duration-500"
-                  style={{
-                    width: `${item.score}%`,
-                    backgroundColor: barColor
-                  }}
-                />
+              <span className="text-[11px] text-[var(--text-3)]">
+                {item.indicatorCount}/{item.totalIndicators}
+              </span>
+            </div>
+            {/* Mini progress bar */}
+            <div className="mt-2 h-1 rounded-full overflow-hidden relative bg-rose-500/15">
+              <div
+                className="absolute h-full rounded-full transition-all duration-500 bg-rose-500"
+                style={{ width: `${item.score}%` }}
+              />
               {item.compareScore !== undefined && (
                 <div
-                  className="absolute h-full rounded-full transition-all duration-500 opacity-60"
-                  style={{
-                    width: `${item.compareScore}%`,
-                    backgroundColor: item.compareScore < 50 ? '#f43f5e' : '#f97316',
-                    top: 0
-                  }}
+                  className="absolute h-full rounded-full transition-all duration-500 bg-orange-400 opacity-60"
+                  style={{ width: `${item.compareScore}%`, top: 0 }}
                 />
               )}
-              </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
 
       {/* Alt bilgi */}
@@ -817,123 +787,44 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
       {/* Kategori Detay Modal - Portal ile document.body'ye render edilir */}
       {selectedCategory && ReactDOM.createPortal(
         <div
-          className="fixed inset-0 flex items-center justify-center z-50 p-4"
-          style={{
-            background: 'linear-gradient(135deg, rgba(15,23,42,0.6) 0%, rgba(30,41,59,0.7) 100%)',
-            backdropFilter: 'blur(12px)',
-            WebkitBackdropFilter: 'blur(12px)'
-          }}
+          className="fixed inset-0 flex items-center justify-center z-[9999] p-4 bg-black/70 backdrop-blur-sm"
           onClick={() => setSelectedCategory(null)}
         >
           <div
-            className="w-full max-w-2xl max-h-[80vh] overflow-hidden"
-            style={{
-              background: 'linear-gradient(145deg, rgba(255,255,255,0.95) 0%, rgba(248,250,252,0.98) 100%)',
-              borderRadius: '24px',
-              border: '1px solid rgba(148,163,184,0.2)',
-              boxShadow: '0 25px 60px -12px rgba(0,0,0,0.25), 0 0 0 1px rgba(255,255,255,0.1), inset 0 1px 0 rgba(255,255,255,0.8)'
-            }}
+            className="w-full max-w-2xl max-h-[80vh] overflow-hidden rounded-[20px] shadow-2xl"
+            style={{ background: 'var(--surface-1)', border: '1px solid var(--border-1)' }}
             onClick={(e) => e.stopPropagation()}
           >
-            {/* Modal Header - Gradient accent bar */}
-            <div style={{
-              background: 'linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #6d28d9 100%)',
-              padding: '24px 28px',
-              borderRadius: '24px 24px 0 0',
-              position: 'relative',
-              overflow: 'hidden'
-            }}>
-              {/* Dekoratif ışık efekti */}
-              <div style={{
-                position: 'absolute',
-                top: '-50%',
-                right: '-20%',
-                width: '300px',
-                height: '300px',
-                background: 'radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%)',
-                borderRadius: '50%',
-                pointerEvents: 'none'
-              }} />
-              <div className="flex items-center justify-between" style={{ position: 'relative', zIndex: 1 }}>
-                <div className="flex items-center gap-4">
-                  <div style={{
-                    width: '48px',
-                    height: '48px',
-                    borderRadius: '14px',
-                    background: 'rgba(255,255,255,0.2)',
-                    backdropFilter: 'blur(8px)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    fontSize: '24px'
-                  }}>
-                    {selectedCategory.icon}
-                  </div>
-                  <div>
-                    <h3 style={{ color: '#fff', fontWeight: 800, fontSize: '20px', letterSpacing: '-0.02em' }}>{selectedCategory.fullName}</h3>
-                    <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '13px', marginTop: '2px' }}>{selectedCategory.indicatorCount}/{selectedCategory.totalIndicators} gösterge hesaplandı</p>
-                  </div>
+            {/* Modal Header */}
+            <div className="flex items-center justify-between px-6 py-4 border-b" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
+              <div>
+                <div className="flex items-center gap-2">
+                  <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                  <h3 className="text-[15px] font-semibold text-[var(--text-1)]">{selectedCategory.fullName}</h3>
                 </div>
-                <button
-                  onClick={() => setSelectedCategory(null)}
-                  style={{
-                    width: '36px',
-                    height: '36px',
-                    borderRadius: '10px',
-                    background: 'rgba(255,255,255,0.15)',
-                    border: 'none',
-                    cursor: 'pointer',
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'center',
-                    transition: 'all 0.2s'
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.3)'; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.background = 'rgba(255,255,255,0.15)'; }}
-                >
-                  <svg className="w-5 h-5" style={{ color: '#fff' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+                <p className="text-[11px] text-[var(--text-3)] mt-1 ml-[14px]">{selectedCategory.indicatorCount}/{selectedCategory.totalIndicators} gösterge hesaplandı</p>
               </div>
+              <button
+                onClick={() => setSelectedCategory(null)}
+                className="p-2 rounded-xl hover:bg-[var(--surface-hover)] transition-colors"
+              >
+                <svg className="w-5 h-5 text-[var(--text-3)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
             </div>
 
-            {/* Kategori Skoru - Premium card */}
-            <div className="flex items-center justify-between" style={{
-              padding: '20px 28px',
-              background: 'linear-gradient(135deg, rgba(248,250,252,1) 0%, rgba(241,245,249,1) 100%)',
-              borderBottom: '1px solid rgba(226,232,240,0.6)'
-            }}>
-              <span style={{ color: '#64748b', fontWeight: 600, fontSize: '14px', letterSpacing: '0.05em', textTransform: 'uppercase' as const }}>Kategori Skoru</span>
+            {/* Kategori Skoru */}
+            <div className="flex items-center justify-between px-6 py-4 border-b" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-1)' }}>
+              <span className="text-[13px] font-semibold text-[var(--text-2)]">Kategori Skoru</span>
               <div className="flex items-center gap-3">
-                <span style={{
-                  fontSize: '36px',
-                  fontWeight: 900,
-                  letterSpacing: '-0.03em',
-                  background: selectedCategory.score >= 70
-                    ? 'linear-gradient(135deg, #059669, #10b981)'
-                    : selectedCategory.score >= 50
-                    ? 'linear-gradient(135deg, #d97706, #f59e0b)'
-                    : selectedCategory.score >= 30
-                    ? 'linear-gradient(135deg, #ea580c, #f97316)'
-                    : 'linear-gradient(135deg, #dc2626, #f43f5e)',
-                  WebkitBackgroundClip: 'text',
-                  WebkitTextFillColor: 'transparent',
-                  backgroundClip: 'text'
-                }}>
+                <span className="text-3xl font-black text-[var(--text-1)]">
                   %{selectedCategory.score}
                 </span>
                 {selectedCategory.compareScore !== undefined && (
                   <>
-                    <span style={{ color: '#cbd5e1', fontSize: '20px' }}>vs</span>
-                    <span style={{
-                      fontSize: '24px',
-                      fontWeight: 800,
-                      background: 'linear-gradient(135deg, #ea580c, #f97316)',
-                      WebkitBackgroundClip: 'text',
-                      WebkitTextFillColor: 'transparent',
-                      backgroundClip: 'text'
-                    }}>
+                    <span className="text-[var(--text-3)]">vs</span>
+                    <span className="text-xl font-bold text-[var(--text-1)]">
                       %{selectedCategory.compareScore}
                     </span>
                   </>
@@ -942,17 +833,17 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
             </div>
 
             {/* Göstergeler Listesi */}
-            <div className="overflow-y-auto" style={{ padding: '20px 28px', maxHeight: 'calc(80vh - 220px)' }}>
+            <div className="overflow-y-auto px-6 py-5" style={{ maxHeight: 'calc(80vh - 180px)' }}>
               {/* Kurum başlıkları - karşılaştırma varsa göster */}
               {selectedCategory.compareDetails && selectedCategory.compareDetails.length > 0 && (
-                <div className="flex items-center justify-end gap-5 mb-5 pr-1">
+                <div className="flex items-center justify-end gap-5 mb-4 pr-1">
                   <div className="flex items-center gap-2">
-                    <div style={{ width: '10px', height: '10px', borderRadius: '3px', background: 'linear-gradient(135deg, #059669, #10b981)' }} />
-                    <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 500 }}>{currentInstitutionName || 'Mevcut'}</span>
+                    <div className="w-2.5 h-2.5 rounded bg-emerald-500" />
+                    <span className="text-[11px] text-[var(--text-3)]">{currentInstitutionName || 'Mevcut'}</span>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div style={{ width: '10px', height: '10px', borderRadius: '3px', background: 'linear-gradient(135deg, #ea580c, #f97316)' }} />
-                    <span style={{ fontSize: '12px', color: '#64748b', fontWeight: 500 }}>{compareHospitalName}</span>
+                    <div className="w-2.5 h-2.5 rounded bg-orange-500" />
+                    <span className="text-[11px] text-[var(--text-3)]">{compareHospitalName}</span>
                   </div>
                 </div>
               )}
@@ -960,108 +851,46 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
               {selectedCategory.details.length > 0 ? (
                 <div className="space-y-3">
                   {selectedCategory.details.map((detail, idx) => {
-                    // Karşılaştırma kurumunun aynı göstergesi
                     const compareDetail = selectedCategory.compareDetails?.find(
                       cd => cd.name === detail.name
                     );
 
                     const ratio = detail.maxScore > 0 ? detail.score / detail.maxScore : 0;
-                    const badgeGradient = ratio >= 1 ? 'linear-gradient(135deg, #059669, #10b981)'
-                      : ratio >= 0.7 ? 'linear-gradient(135deg, #10b981, #34d399)'
-                      : ratio >= 0.4 ? 'linear-gradient(135deg, #d97706, #f59e0b)'
-                      : ratio > 0 ? 'linear-gradient(135deg, #ea580c, #f97316)'
-                      : 'linear-gradient(135deg, #dc2626, #ef4444)';
+                    const badgeClass = ratio >= 1 ? 'bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300'
+                      : ratio >= 0.5 ? 'bg-amber-100 dark:bg-amber-500/20 text-amber-700 dark:text-amber-300'
+                      : 'bg-rose-100 dark:bg-rose-500/20 text-rose-700 dark:text-rose-300';
 
                     return (
                       <div
                         key={idx}
-                        style={{
-                          padding: '16px 20px',
-                          borderRadius: '16px',
-                          background: '#fff',
-                          border: '1px solid rgba(226,232,240,0.7)',
-                          boxShadow: '0 1px 3px rgba(0,0,0,0.04)',
-                          transition: 'all 0.2s ease'
-                        }}
-                        onMouseEnter={(e) => {
-                          e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.08)';
-                          e.currentTarget.style.borderColor = 'rgba(99,102,241,0.3)';
-                          e.currentTarget.style.transform = 'translateY(-1px)';
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.style.boxShadow = '0 1px 3px rgba(0,0,0,0.04)';
-                          e.currentTarget.style.borderColor = 'rgba(226,232,240,0.7)';
-                          e.currentTarget.style.transform = 'translateY(0)';
-                        }}
+                        className="rounded-xl p-4 bg-white/90 dark:bg-slate-800/70 border border-black/[0.10] dark:border-white/[0.14] shadow-[0_2px_8px_rgba(0,0,0,0.06)]"
                       >
                         <div className="flex items-center justify-between gap-4">
-                          <span style={{ fontSize: '14px', lineHeight: 1.5, flex: 1, color: '#334155', fontWeight: 500 }}>
+                          <span className="text-[13px] font-semibold text-[var(--text-1)] flex-1">
                             {detail.name}
                           </span>
-                          <div className="flex items-center gap-3">
-                            {/* Ana kurum puanı - Premium gradient badge */}
-                            <div className="flex flex-col items-center gap-1.5">
-                              <span
-                                style={{
-                                  color: '#fff',
-                                  fontWeight: 700,
-                                  fontSize: '13px',
-                                  padding: '6px 14px',
-                                  borderRadius: '10px',
-                                  background: badgeGradient,
-                                  boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-                                  letterSpacing: '0.02em'
-                                }}
-                              >
-                                {detail.score}/{detail.maxScore}
+                          <div className="flex items-center gap-2">
+                            <span className={`text-[13px] font-bold px-3 py-1 rounded-lg shrink-0 ${badgeClass}`}>
+                              {detail.score}/{detail.maxScore}
+                            </span>
+                            {compareDetail && (
+                              <span className="text-[13px] font-bold px-3 py-1 rounded-lg shrink-0 bg-orange-100 dark:bg-orange-500/20 text-orange-700 dark:text-orange-300">
+                                {compareDetail.score}/{compareDetail.maxScore}
                               </span>
-                            </div>
-
-                            {/* Karşılaştırma kurumu puanı */}
-                            {compareDetail && (() => {
-                              const cRatio = compareDetail.maxScore > 0 ? compareDetail.score / compareDetail.maxScore : 0;
-                              const cGradient = cRatio >= 1 ? 'linear-gradient(135deg, #ea580c, #f97316)'
-                                : cRatio >= 0.7 ? 'linear-gradient(135deg, #f97316, #fb923c)'
-                                : cRatio >= 0.4 ? 'linear-gradient(135deg, #d97706, #f59e0b)'
-                                : cRatio > 0 ? 'linear-gradient(135deg, #ca8a04, #eab308)'
-                                : 'linear-gradient(135deg, #dc2626, #ef4444)';
-                              return (
-                                <div className="flex flex-col items-center gap-1.5">
-                                  <span
-                                    style={{
-                                      color: '#fff',
-                                      fontWeight: 700,
-                                      fontSize: '13px',
-                                      padding: '6px 14px',
-                                      borderRadius: '10px',
-                                      background: cGradient,
-                                      boxShadow: '0 2px 8px rgba(0,0,0,0.12)',
-                                      letterSpacing: '0.02em'
-                                    }}
-                                  >
-                                    {compareDetail.score}/{compareDetail.maxScore}
-                                  </span>
-                                </div>
-                              );
-                            })()}
+                            )}
                           </div>
                         </div>
 
                         {/* İlerleme çubuğu */}
                         {!compareDetail && (
-                          <div className="flex items-center gap-3" style={{ marginTop: '12px' }}>
-                            <div style={{ flex: 1, height: '6px', borderRadius: '3px', background: '#f1f5f9', overflow: 'hidden' }}>
+                          <div className="flex items-center gap-3 mt-3">
+                            <div className="flex-1 h-1.5 rounded-full overflow-hidden bg-rose-500/15">
                               <div
-                                style={{
-                                  width: `${detail.normalized}%`,
-                                  height: '100%',
-                                  borderRadius: '3px',
-                                  background: badgeGradient,
-                                  transition: 'width 0.5s ease'
-                                }}
+                                className="h-full rounded-full bg-rose-500 transition-all duration-500"
+                                style={{ width: `${detail.normalized}%` }}
                               />
                             </div>
-                            <span style={{ fontSize: '12px', fontWeight: 600, color: '#64748b', minWidth: '40px', textAlign: 'right' as const }}>
+                            <span className="text-[11px] font-semibold text-[var(--text-3)] min-w-[40px] text-right">
                               %{Math.round(detail.normalized)}
                             </span>
                           </div>
@@ -1069,34 +898,24 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
 
                         {/* Karşılaştırma çubukları */}
                         {compareDetail && (
-                          <div style={{ marginTop: '12px' }}>
+                          <div className="mt-3 space-y-1.5">
                             <div className="flex items-center gap-3">
-                              <div style={{ flex: 1, height: '6px', borderRadius: '3px', background: '#f1f5f9', overflow: 'hidden' }}>
+                              <div className="flex-1 h-1.5 rounded-full overflow-hidden bg-emerald-500/15">
                                 <div
-                                  style={{
-                                    width: `${detail.normalized}%`,
-                                    height: '100%',
-                                    borderRadius: '3px',
-                                    background: 'linear-gradient(135deg, #059669, #10b981)',
-                                    transition: 'width 0.5s ease'
-                                  }}
+                                  className="h-full rounded-full bg-emerald-500 transition-all duration-500"
+                                  style={{ width: `${detail.normalized}%` }}
                                 />
                               </div>
-                              <span style={{ fontSize: '11px', fontWeight: 600, color: '#10b981', minWidth: '40px', textAlign: 'right' as const }}>%{Math.round(detail.normalized)}</span>
+                              <span className="text-[11px] font-semibold text-[var(--text-3)] min-w-[40px] text-right">%{Math.round(detail.normalized)}</span>
                             </div>
-                            <div className="flex items-center gap-3" style={{ marginTop: '6px' }}>
-                              <div style={{ flex: 1, height: '6px', borderRadius: '3px', background: '#f1f5f9', overflow: 'hidden' }}>
+                            <div className="flex items-center gap-3">
+                              <div className="flex-1 h-1.5 rounded-full overflow-hidden bg-orange-500/15">
                                 <div
-                                  style={{
-                                    width: `${compareDetail.normalized}%`,
-                                    height: '100%',
-                                    borderRadius: '3px',
-                                    background: 'linear-gradient(135deg, #ea580c, #f97316)',
-                                    transition: 'width 0.5s ease'
-                                  }}
+                                  className="h-full rounded-full bg-orange-500 transition-all duration-500"
+                                  style={{ width: `${compareDetail.normalized}%` }}
                                 />
                               </div>
-                              <span style={{ fontSize: '11px', fontWeight: 600, color: '#f97316', minWidth: '40px', textAlign: 'right' as const }}>%{Math.round(compareDetail.normalized)}</span>
+                              <span className="text-[11px] font-semibold text-[var(--text-3)] min-w-[40px] text-right">%{Math.round(compareDetail.normalized)}</span>
                             </div>
                           </div>
                         )}
@@ -1105,11 +924,11 @@ export const GorenRadarChart: React.FC<GorenRadarChartProps> = ({
                   })}
                 </div>
               ) : (
-                <div className="text-center" style={{ padding: '40px 0' }}>
-                  <svg className="w-12 h-12 mx-auto mb-3" style={{ color: '#cbd5e1' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <div className="text-center py-10">
+                  <svg className="w-12 h-12 mx-auto mb-3 text-[var(--text-3)] opacity-50" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                   </svg>
-                  <p style={{ fontSize: '14px', color: '#94a3b8', fontWeight: 500 }}>Bu kategoride hesaplanmış gösterge yok</p>
+                  <p className="text-[13px] text-[var(--text-3)]">Bu kategoride hesaplanmış gösterge yok</p>
                 </div>
               )}
             </div>

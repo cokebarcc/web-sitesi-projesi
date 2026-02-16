@@ -78,7 +78,13 @@
       "Bash(__NEW_LINE_e6759be20560236d__ done)",
       "Bash(for file in GorenModule.tsx common/GorenSummaryCards.tsx)",
       "Bash(__NEW_LINE_647fb3ee9f218ace__ head -50 \"$file\")",
-      "Bash(__NEW_LINE_c6dc241fe1d5416d__ done)"
+      "Bash(__NEW_LINE_c6dc241fe1d5416d__ done)",
+      "Bash(powershell -File -:*)",
+      "Bash(dir:*)",
+      "Bash(del:*)",
+      "Bash(netstat:*)",
+      "Bash(wmic process:*)",
+      "Bash(wmic:*)"
     ]
   }
 }

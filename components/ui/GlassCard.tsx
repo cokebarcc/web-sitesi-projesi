@@ -4,7 +4,7 @@ type CardVariant = 'default' | 'elevated' | 'flat' | 'outlined';
 
 interface GlassCardProps {
   children?: React.ReactNode;
-  isDark: boolean;
+  isDark?: boolean;
   /** Kart stili: default (premium), elevated (daha güçlü gölge), flat (düz), outlined (sadece border) */
   variant?: CardVariant;
   className?: string;
@@ -76,7 +76,7 @@ const getVariantHover = (variant: CardVariant, isDark: boolean): string => {
  */
 const GlassCard: React.FC<GlassCardProps> = ({
   children,
-  isDark,
+  isDark: isDarkProp,
   variant = 'default',
   className = '',
   hover = true,
@@ -85,6 +85,7 @@ const GlassCard: React.FC<GlassCardProps> = ({
   style,
   overflowVisible = false,
 }) => {
+  const isDark = isDarkProp ?? (typeof document !== 'undefined' && document.documentElement.getAttribute('data-theme') === 'dark');
   const showInnerEffects = variant === 'default' || variant === 'elevated';
 
   return (

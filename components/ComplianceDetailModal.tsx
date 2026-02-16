@@ -66,7 +66,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
 
           {/* İşlem Bilgileri */}
           <section>
-            <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <h4 className="text-[13px] font-semibold mb-3" style={{ color: 'var(--text-2)' }}>
               İşlem Bilgileri
             </h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -89,7 +89,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
                   .map(([key, value]) => ({ label: key, value: String(value ?? '') })),
               ].map(item => (
                 <div key={item.label} className="rounded-xl px-3 py-2" style={{ background: 'var(--surface-2)' }}>
-                  <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>{item.label}</p>
+                  <p className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>{item.label}</p>
                   <p className="text-sm font-medium mt-0.5" style={{ color: 'var(--text-2)' }}>{item.value || '—'}</p>
                 </div>
               ))}
@@ -98,18 +98,18 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
 
           {/* Eşleşme & Güven */}
           <section>
-            <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+            <h4 className="text-[13px] font-semibold mb-3" style={{ color: 'var(--text-2)' }}>
               Eşleşme Bilgileri
             </h4>
             <div className="grid grid-cols-3 gap-3">
               <div className="rounded-xl px-3 py-2" style={{ background: 'var(--surface-2)' }}>
-                <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Eşleşme</p>
+                <p className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Eşleşme</p>
                 <p className={`text-sm font-bold mt-0.5 ${result.eslesmeDurumu === 'ESLESTI' ? 'status-success' : 'status-danger'}`}>
                   {result.eslesmeDurumu === 'ESLESTI' ? 'Eşleşti' : 'Eşleşemedi'}
                 </p>
               </div>
               <div className="rounded-xl px-3 py-2" style={{ background: 'var(--surface-2)' }}>
-                <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Güven</p>
+                <p className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Güven</p>
                 <p className={`text-sm font-bold mt-0.5 ${
                   result.eslesme_guveni === 'Yüksek' ? 'status-success' :
                   result.eslesme_guveni === 'Orta' ? 'status-warning' : 'status-danger'
@@ -121,7 +121,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
                 )}
               </div>
               <div className="rounded-xl px-3 py-2" style={{ background: 'var(--surface-2)' }}>
-                <p className="text-[10px] font-bold uppercase tracking-wider" style={{ color: 'var(--text-muted)' }}>Kaynak</p>
+                <p className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Kaynak</p>
                 <p className="text-sm font-bold mt-0.5" style={{ color: 'var(--text-2)' }}>
                   {kural?.kaynak || '—'}
                 </p>
@@ -132,7 +132,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* Puan Karşılaştırması */}
           {kural && kural.islem_puani > 0 && (
             <section>
-              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-[13px] font-semibold mb-3" style={{ color: 'var(--text-2)' }}>
                 Puan Karşılaştırması
               </h4>
               {(() => {
@@ -141,7 +141,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
                 return (
                   <div className="rounded-xl px-4 py-3" style={{ background: 'var(--surface-2)' }}>
                     <div className="flex justify-between items-center mb-2">
-                      <span className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Puan</span>
+                      <span className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Puan</span>
                     </div>
                     <div className="flex justify-between text-sm">
                       <span style={{ color: 'var(--text-3)' }}>Hastane Hekim Puanı:</span>
@@ -168,17 +168,17 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* İhlaller */}
           {result.ihlaller.length > 0 && (
             <section>
-              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-[13px] font-semibold mb-3" style={{ color: 'var(--text-2)' }}>
                 İhlaller ({result.ihlaller.length})
               </h4>
               <div className="space-y-2">
                 {result.ihlaller.map((ihlal, idx) => (
-                  <div key={idx} className="bg-red-500/5 border border-red-500/20 rounded-xl px-4 py-3">
+                  <div key={idx} className="rounded-xl px-4 py-3 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
                     <div className="flex items-center gap-2 mb-1.5">
-                      <span className="text-[10px] font-black text-red-400 bg-red-500/10 px-2 py-0.5 rounded">
+                      <span className="text-[10px] font-bold text-rose-500 bg-rose-500/10 px-2 py-0.5 rounded">
                         {ihlal.ihlal_kodu}
                       </span>
-                      <span className="text-[10px] font-bold" style={{ color: 'var(--text-muted)' }}>
+                      <span className="text-[10px] font-semibold" style={{ color: 'var(--text-3)' }}>
                         {kuralTipiLabels[ihlal.kural_tipi] || ihlal.kural_tipi}
                       </span>
                     </div>
@@ -188,9 +188,9 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
                       const matchingRule = kural?.parsed_rules.find(r => r.type === ihlal.kural_tipi);
                       return matchingRule?.extractionMethod === 'ai' ? (
                         <div className="mt-2 flex items-start gap-2">
-                          <span className="text-[9px] font-black text-blue-400 bg-blue-500/10 border border-blue-500/20 px-1.5 py-0.5 rounded shrink-0">AI</span>
+                          <span className="text-[9px] font-bold text-[var(--text-2)] bg-[var(--surface-3)] border border-[var(--border-1)] px-1.5 py-0.5 rounded shrink-0">AI</span>
                           {matchingRule.aiExplanation && (
-                            <p className="text-[11px] text-blue-300/70">{matchingRule.aiExplanation}</p>
+                            <p className="text-[11px] text-[var(--text-3)]">{matchingRule.aiExplanation}</p>
                           )}
                           {matchingRule.confidence != null && (
                             <span className="text-[9px] shrink-0 ml-auto" style={{ color: 'var(--text-muted)' }}>%{Math.round(matchingRule.confidence * 100)}</span>
@@ -201,9 +201,9 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
                     {ihlal.referans_kural_metni && (
                       <div className="mt-2 pt-2 border-t border-red-500/10">
                         <div className="flex items-center gap-2 mb-1">
-                          <p className="text-[10px] font-bold uppercase" style={{ color: 'var(--text-muted)' }}>Referans Kural Metni</p>
+                          <p className="text-[11px] font-semibold" style={{ color: 'var(--text-3)' }}>Referans Kural Metni</p>
                           {ihlal.kaynak && (
-                            <span className="text-[9px] font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-1.5 py-0.5 rounded">
+                            <span className="text-[9px] font-semibold text-[var(--text-2)] bg-[var(--surface-3)] border border-[var(--border-1)] px-1.5 py-0.5 rounded">
                               {ihlal.kaynak}
                             </span>
                           )}
@@ -219,14 +219,14 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
                     {/* Çakışan İşlemler */}
                     {ihlal.cakisanIslemler && ihlal.cakisanIslemler.length > 0 && (
                       <div className="mt-3 pt-3 border-t border-red-500/10">
-                        <p className="text-[10px] font-bold text-orange-400 uppercase tracking-wider mb-2">
+                        <p className="text-[11px] font-semibold text-[var(--text-2)] mb-2">
                           {ihlal.kural_tipi === 'BIRLIKTE_YAPILAMAZ' ? 'Çakışan İşlemler' : 'İlgili İşlemler'} ({ihlal.cakisanIslemler.length})
                         </p>
                         <div className="space-y-1.5">
                           {ihlal.cakisanIslemler.map((ci, ciIdx) => (
-                            <div key={ciIdx} className="bg-orange-500/5 border border-orange-500/15 rounded-xl px-3 py-2">
+                            <div key={ciIdx} className="rounded-xl px-3 py-2 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
                               <div className="flex items-center gap-2 mb-1">
-                                <span className="text-[10px] font-black text-orange-300 bg-orange-500/10 px-1.5 py-0.5 rounded">
+                                <span className="text-[10px] font-bold text-[var(--text-1)] bg-[var(--surface-3)] px-1.5 py-0.5 rounded">
                                   {ci.gilKodu}
                                 </span>
                                 <span className="text-[11px] truncate flex-1" style={{ color: 'var(--text-3)' }}>
@@ -277,11 +277,11 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* Bölüm Başlığı (Miras) */}
           {kural?.section_header && (
             <section>
-              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-[13px] font-semibold mb-3" style={{ color: 'var(--text-2)' }}>
                 Bölüm Başlığı Kuralı
               </h4>
-              <div className="bg-amber-500/5 border border-amber-500/20 rounded-xl px-4 py-3">
-                <p className="text-xs text-amber-300 leading-relaxed whitespace-pre-wrap">{kural.section_header}</p>
+              <div className="rounded-xl px-4 py-3 border" style={{ background: 'var(--surface-2)', borderColor: 'var(--border-2)' }}>
+                <p className="text-xs leading-relaxed whitespace-pre-wrap" style={{ color: 'var(--text-3)' }}>{kural.section_header}</p>
               </div>
             </section>
           )}
@@ -289,7 +289,7 @@ const ComplianceDetailModal: React.FC<ComplianceDetailModalProps> = ({ isOpen, o
           {/* Mevzuat Açıklaması */}
           {kural?.aciklama_raw && (
             <section>
-              <h4 className="text-xs font-bold tracking-wider mb-3" style={{ color: 'var(--text-muted)' }}>
+              <h4 className="text-[13px] font-semibold mb-3" style={{ color: 'var(--text-2)' }}>
                 Mevzuat Açıklaması (Ham Metin)
               </h4>
               <div className="rounded-xl px-4 py-3" style={{ background: 'var(--surface-2)' }}>

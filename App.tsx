@@ -1294,10 +1294,16 @@ const App: React.FC = () => {
   // Show loading screen while checking authentication
   if (authLoading) {
     return (
-      <div className="fixed inset-0 bg-[#0f1729] flex items-center justify-center">
+      <div className={`fixed inset-0 flex items-center justify-center ${
+        theme === 'dark' ? 'bg-[#0f1729]' : 'bg-gradient-to-br from-slate-50 to-slate-100'
+      }`}>
         <div className="flex flex-col items-center gap-4">
-          <div className="w-16 h-16 border-4 border-[#5b9cff] border-t-transparent rounded-full animate-spin"></div>
-          <p className="text-white font-black text-lg">Yükleniyor...</p>
+          <div className={`w-16 h-16 border-4 border-t-transparent rounded-full animate-spin ${
+            theme === 'dark' ? 'border-[#5b9cff]' : 'border-rose-500'
+          }`}></div>
+          <p className={`font-black text-lg ${
+            theme === 'dark' ? 'text-white' : 'text-slate-700'
+          }`}>Yükleniyor...</p>
         </div>
       </div>
     );
@@ -1458,15 +1464,21 @@ const App: React.FC = () => {
       )}
 
       {isLoading && (
-        <div className="fixed inset-0 bg-[#0f1729]/70 backdrop-blur-sm z-[250] flex items-center justify-center">
-          <div className="bg-[#131d33] border border-[#2d4163]/50 p-10 rounded-[32px] shadow-2xl flex flex-col items-center gap-6 animate-in zoom-in-95 min-w-[400px]">
+        <div className={`fixed inset-0 backdrop-blur-sm z-[250] flex items-center justify-center ${
+          theme === 'dark' ? 'bg-[#0f1729]/70' : 'bg-white/60'
+        }`}>
+          <div className={`p-10 rounded-[32px] shadow-2xl flex flex-col items-center gap-6 animate-in zoom-in-95 min-w-[400px] border ${
+            theme === 'dark'
+              ? 'bg-[#131d33] border-[#2d4163]/50'
+              : 'bg-white border-slate-200'
+          }`}>
              {/* ECG Kalp Ritmi Animasyonu */}
              <div className="relative w-full h-24 flex items-center justify-center overflow-hidden">
                <svg className="w-full h-full" viewBox="0 0 200 60" preserveAspectRatio="none">
                  <defs>
                    <linearGradient id="ecgGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                     <stop offset="0%" style={{stopColor: '#5b9cff', stopOpacity: 0.8}} />
-                     <stop offset="100%" style={{stopColor: '#38bdf8', stopOpacity: 0.4}} />
+                     <stop offset="0%" style={{stopColor: theme === 'dark' ? '#5b9cff' : '#f43f5e', stopOpacity: 0.8}} />
+                     <stop offset="100%" style={{stopColor: theme === 'dark' ? '#38bdf8' : '#fb7185', stopOpacity: 0.4}} />
                    </linearGradient>
                  </defs>
                  {/* ECG Çizgisi */}
@@ -1487,12 +1499,14 @@ const App: React.FC = () => {
                  </svg>
                </div>
              </div>
-             <p className="font-bold text-slate-200 text-center text-sm">{loadingText}</p>
+             <p className={`font-bold text-center text-sm ${
+               theme === 'dark' ? 'text-slate-200' : 'text-slate-700'
+             }`}>{loadingText}</p>
              {/* Progress indicator dots */}
              <div className="flex items-center gap-1.5">
-               <div className="w-2 h-2 rounded-full bg-[#5b9cff] animate-bounce" style={{ animationDelay: '0ms' }} />
-               <div className="w-2 h-2 rounded-full bg-[#5b9cff] animate-bounce" style={{ animationDelay: '150ms' }} />
-               <div className="w-2 h-2 rounded-full bg-[#5b9cff] animate-bounce" style={{ animationDelay: '300ms' }} />
+               <div className={`w-2 h-2 rounded-full animate-bounce ${theme === 'dark' ? 'bg-[#5b9cff]' : 'bg-rose-500'}`} style={{ animationDelay: '0ms' }} />
+               <div className={`w-2 h-2 rounded-full animate-bounce ${theme === 'dark' ? 'bg-[#5b9cff]' : 'bg-rose-500'}`} style={{ animationDelay: '150ms' }} />
+               <div className={`w-2 h-2 rounded-full animate-bounce ${theme === 'dark' ? 'bg-[#5b9cff]' : 'bg-rose-500'}`} style={{ animationDelay: '300ms' }} />
              </div>
           </div>
         </div>
