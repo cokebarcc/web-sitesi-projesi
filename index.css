@@ -974,3 +974,443 @@ body::after {
 [data-theme="light"] .hero-vignette {
   background: radial-gradient(ellipse at center, transparent 60%, rgba(120,130,160,0.03) 100%);
 }
+
+/* ═══════════════════════════════════════════════════════ */
+/* MEDİS Login — Right Hero Panel (Colorful Blob Style)  */
+/* ═══════════════════════════════════════════════════════ */
+
+/* --- Wrapper --- */
+.medis-login-hero {
+  position: relative;
+  overflow: hidden;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  margin: 10px;
+  border-radius: 26px;
+  background: #F5F0F8;
+}
+@media (min-width: 1024px) {
+  .medis-login-hero { display: flex; }
+}
+
+/* --- Colorful gradient blobs --- */
+.medis-blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform;
+}
+.medis-blob--pink {
+  width: 420px; height: 420px;
+  top: -12%; right: -8%;
+  background: radial-gradient(circle, rgba(236,72,153,0.55) 0%, rgba(236,72,153,0.15) 50%, transparent 70%);
+  filter: blur(50px);
+  animation: medis-drift1 16s ease-in-out infinite;
+}
+.medis-blob--cyan {
+  width: 380px; height: 380px;
+  bottom: -15%; left: -10%;
+  background: radial-gradient(circle, rgba(56,189,248,0.50) 0%, rgba(56,189,248,0.12) 50%, transparent 70%);
+  filter: blur(55px);
+  animation: medis-drift2 18s ease-in-out infinite;
+}
+.medis-blob--purple {
+  width: 300px; height: 300px;
+  top: 25%; left: 15%;
+  background: radial-gradient(circle, rgba(168,85,247,0.40) 0%, rgba(168,85,247,0.08) 55%, transparent 70%);
+  filter: blur(45px);
+  animation: medis-drift3 14s ease-in-out infinite;
+}
+.medis-blob--peach {
+  width: 220px; height: 220px;
+  bottom: 10%; right: 15%;
+  background: radial-gradient(circle, rgba(251,146,60,0.28) 0%, transparent 65%);
+  filter: blur(40px);
+  animation: medis-drift1 20s ease-in-out infinite reverse;
+}
+
+/* --- White overlay to soften blobs --- */
+.medis-hero-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255,255,255,0.25);
+}
+
+/* --- Noise overlay --- */
+.medis-hero-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+/* --- Logo container (animated) --- */
+.medis-hero-logo-wrap {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Spinning ring behind logo */
+.medis-logo-ring {
+  position: absolute;
+  top: -24px; left: 50%;
+  width: 180px; height: 180px;
+  margin-left: -90px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: rgba(168,85,247,0.35);
+  border-right-color: rgba(236,72,153,0.25);
+  animation: medis-spin 8s linear infinite;
+  pointer-events: none;
+}
+.medis-logo-ring::after {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  border-bottom-color: rgba(56,189,248,0.30);
+  border-left-color: rgba(168,85,247,0.20);
+  animation: medis-spin 12s linear infinite reverse;
+}
+
+/* Logo icon box */
+.medis-hero-icon {
+  width: 130px; height: 130px;
+  border-radius: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32px;
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(30px) saturate(1.6);
+  -webkit-backdrop-filter: blur(30px) saturate(1.6);
+  border: 1px solid rgba(255,255,255,0.90);
+  box-shadow:
+    0 24px 64px -12px rgba(168,85,247,0.18),
+    0 8px 20px rgba(0,0,0,0.04),
+    inset 0 1px 0 rgba(255,255,255,0.95);
+  animation: medis-float-logo 6s ease-in-out infinite;
+}
+
+/* Logo pulse glow */
+.medis-hero-icon::before {
+  content: '';
+  position: absolute;
+  width: 130px; height: 130px;
+  border-radius: 36px;
+  background: radial-gradient(circle, rgba(168,85,247,0.20) 0%, transparent 70%);
+  filter: blur(20px);
+  animation: medis-pulse-glow 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* --- Glass card behind content --- */
+.medis-hero-card {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 44px 40px 36px;
+  max-width: 400px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.60);
+  border: 1px solid rgba(255,255,255,0.85);
+  backdrop-filter: blur(28px) saturate(1.3);
+  -webkit-backdrop-filter: blur(28px) saturate(1.3);
+  box-shadow:
+    0 30px 80px -10px rgba(0,0,0,0.08),
+    0 4px 12px rgba(0,0,0,0.03),
+    inset 0 1px 0 rgba(255,255,255,0.98);
+}
+
+/* --- Title & subtitle --- */
+.medis-hero-title {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+  text-align: center;
+  color: #1A1A2E;
+  margin-bottom: 6px;
+}
+.medis-hero-subtitle {
+  font-size: 14px;
+  text-align: center;
+  color: #6B7280;
+  margin-bottom: 28px;
+}
+
+/* --- Feature badges --- */
+.medis-hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+.medis-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 16px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(255,255,255,0.80);
+  color: #4B5563;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  user-select: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.medis-hero-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+.medis-badge-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+.medis-badge-dot--ai     { background: #A855F7; }
+.medis-badge-dot--voice  { background: #EC4899; }
+.medis-badge-dot--report { background: #38BDF8; }
+
+/* --- SSL --- */
+.medis-hero-ssl {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 28px;
+  font-size: 11px;
+  color: #9CA3AF;
+}
+
+/* --- Decorative floating shapes --- */
+.medis-shape {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 20px;
+  opacity: 0.35;
+}
+.medis-shape--1 {
+  width: 60px; height: 60px;
+  top: 8%; left: 10%;
+  background: rgba(168,85,247,0.20);
+  border: 1px solid rgba(168,85,247,0.15);
+  transform: rotate(15deg);
+  animation: medis-drift3 10s ease-in-out infinite;
+}
+.medis-shape--2 {
+  width: 40px; height: 40px;
+  bottom: 12%; right: 8%;
+  background: rgba(236,72,153,0.18);
+  border: 1px solid rgba(236,72,153,0.12);
+  border-radius: 50%;
+  animation: medis-drift1 12s ease-in-out infinite;
+}
+.medis-shape--3 {
+  width: 28px; height: 28px;
+  top: 55%; right: 18%;
+  background: rgba(56,189,248,0.15);
+  border: 1px solid rgba(56,189,248,0.10);
+  transform: rotate(45deg);
+  animation: medis-drift2 11s ease-in-out infinite reverse;
+}
+
+/* ─── Keyframes ─── */
+@keyframes medis-drift1 {
+  0%, 100% { transform: translate(0, 0); }
+  33%      { transform: translate(18px, -22px); }
+  66%      { transform: translate(-10px, 14px); }
+}
+@keyframes medis-drift2 {
+  0%, 100% { transform: translate(0, 0); }
+  40%      { transform: translate(-20px, 16px); }
+  75%      { transform: translate(14px, -18px); }
+}
+@keyframes medis-drift3 {
+  0%, 100% { transform: translate(0, 0) rotate(15deg); }
+  50%      { transform: translate(12px, -16px) rotate(25deg); }
+}
+@keyframes medis-spin {
+  0%   { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+@keyframes medis-float-logo {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes medis-pulse-glow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.15); }
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* MEDİS Login — Left Panel Brand Logo                    */
+/* ═══════════════════════════════════════════════════════ */
+
+/* Logo container */
+.medis-brand-logo {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(168,85,247,0.10) 0%, rgba(236,72,153,0.08) 50%, rgba(56,189,248,0.06) 100%);
+  border: 1px solid rgba(168,85,247,0.15);
+  flex-shrink: 0;
+}
+
+[data-theme="dark"] .medis-brand-logo {
+  background: linear-gradient(135deg, rgba(168,85,247,0.15) 0%, rgba(236,72,153,0.12) 50%, rgba(56,189,248,0.08) 100%);
+  border-color: rgba(168,85,247,0.25);
+}
+
+/* Animated pulse ring behind logo */
+.medis-brand-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 18px;
+  border: 2px solid rgba(168,85,247,0.20);
+  animation: medis-brand-ring 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+[data-theme="dark"] .medis-brand-pulse {
+  border-color: rgba(168,85,247,0.30);
+}
+
+/* SVG logo */
+.medis-brand-svg {
+  position: relative;
+  z-index: 1;
+  filter: drop-shadow(0 1px 3px rgba(168,85,247,0.20));
+}
+
+/* Heartbeat line draw animation — nabız M harfi */
+.medis-brand-heartbeat {
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  animation: medis-heartbeat-draw 3s ease-in-out infinite;
+}
+
+/* ─── Brand keyframes ─── */
+@keyframes medis-brand-ring {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.2;
+  }
+}
+
+@keyframes medis-heartbeat-draw {
+  0%   { stroke-dashoffset: 140; opacity: 0.5; }
+  50%  { stroke-dashoffset: 0; opacity: 1; }
+  50.1% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: -140; opacity: 0.5; }
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* MEDİS Login — Left Panel Enrichment                    */
+/* ═══════════════════════════════════════════════════════ */
+
+/* Sol panel dekoratif arka plan */
+.medis-left-panel {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Sol panel — üst köşede hafif mor glow */
+.medis-left-panel::before {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  top: -80px;
+  right: -60px;
+  background: radial-gradient(circle, rgba(168,85,247,0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* Sol panel — alt köşede hafif pembe glow */
+.medis-left-panel::after {
+  content: '';
+  position: absolute;
+  width: 250px;
+  height: 250px;
+  bottom: -60px;
+  left: -40px;
+  background: radial-gradient(circle, rgba(236,72,153,0.05) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+[data-theme="dark"] .medis-left-panel::before {
+  background: radial-gradient(circle, rgba(168,85,247,0.08) 0%, transparent 70%);
+}
+[data-theme="dark"] .medis-left-panel::after {
+  background: radial-gradient(circle, rgba(236,72,153,0.06) 0%, transparent 70%);
+}
+
+/* ═══════════════════════════════════════════════════════ */
+/* MEDİS Map Dashboard — EKG Title                        */
+/* ═══════════════════════════════════════════════════════ */
+
+/* Her harf ayrı — stroke-dash ile çizilir */
+.medis-ekg-letter {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: medis-ekg-draw 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Sıralı gecikme: M → E → D → İ → S */
+.medis-ekg-letter-1 { animation-delay: 0.15s; }
+.medis-ekg-letter-2 { animation-delay: 0.45s; }
+.medis-ekg-letter-3 { animation-delay: 0.75s; }
+.medis-ekg-letter-4 { animation-delay: 1.05s; }
+.medis-ekg-letter-5 { animation-delay: 1.35s; }
+
+/* İ noktası — İ harfi çizildikten sonra belirir */
+.medis-ekg-dot {
+  opacity: 0;
+  animation: medis-ekg-dot-appear 0.4s ease-out 1.3s forwards;
+}
+
+/* Alt nabız baseline — harflerle birlikte belirir */
+.medis-ekg-baseline {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: medis-ekg-baseline-draw 2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes medis-ekg-draw {
+  0%   { stroke-dashoffset: 300; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes medis-ekg-dot-appear {
+  0%   { opacity: 0; transform: scale(0); }
+  50%  { transform: scale(1.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes medis-ekg-baseline-draw {
+  0%   { stroke-dashoffset: 600; }
+  100% { stroke-dashoffset: 0; }
+}

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { MedisLogo } from './ui';
 
 interface SidebarItem {
   id: string;
@@ -213,9 +214,7 @@ const DarkSidebar: React.FC<DarkSidebarProps> = ({
           onClick={() => onNavigate('welcome')}
           className="flex items-center gap-3 group"
         >
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:shadow-blue-500/40 transition-shadow">
-            <span className="text-white font-bold text-lg">M</span>
-          </div>
+          <MedisLogo size={40} />
           {!isCollapsed && (
             <div className="flex flex-col">
               <span className="text-lg font-bold tracking-tight" style={{ color: 'var(--text-1)' }}>MEDİS</span>
