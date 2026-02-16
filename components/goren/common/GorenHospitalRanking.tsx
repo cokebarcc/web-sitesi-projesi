@@ -595,14 +595,12 @@ export const GorenHospitalRanking: React.FC<GorenHospitalRankingProps> = ({
             onClick={() => setIsCollapsed(!isCollapsed)}
             className="flex items-center gap-4 hover:opacity-80 transition-opacity"
           >
-            <div className="flex items-center justify-center" style={{ width: '48px', height: '48px', borderRadius: 'var(--g-radius-lg)', background: 'var(--g-accent-muted)', border: '1px solid var(--g-accent)' }}>
-              <svg className="w-6 h-6" style={{ color: 'var(--g-accent)' }} fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-              </svg>
-            </div>
             <div className="text-left">
-              <h3 className="g-title-section">{moduleLabel} Başarı Sıralaması</h3>
-              <p className="g-text-small" style={{ color: 'var(--g-accent-text)', marginTop: '2px', fontWeight: 500 }}>
+              <div className="flex items-center gap-2">
+                <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+                <h3 className="text-base font-semibold text-[var(--text-1)]">{moduleLabel} Başarı Sıralaması</h3>
+              </div>
+              <p className="text-[11px] text-[var(--text-3)] mt-0.5">
                 {MONTHS[month - 1]} {year} &middot; {moduleLabel} &middot; {hospitalsWithData}/{rankings.length} kurum
               </p>
             </div>

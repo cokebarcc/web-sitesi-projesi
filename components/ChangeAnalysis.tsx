@@ -710,7 +710,7 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
             <GlassCard isDark={isDark} hover={false} padding="p-6" className="flex flex-col">
               <div className="relative z-10 flex items-center justify-between mb-6 px-2">
                 <h3 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2">
-                  <div className="w-1.5 h-4 bg-indigo-500 rounded-full"></div>
+                  <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
                   Branş Bazlı Kapasite Değişimi
                 </h3>
                 <span className="text-[10px] font-black text-[var(--text-muted)] uppercase tracking-widest">TOP 5</span>
@@ -828,7 +828,7 @@ const ChangeAnalysis: React.FC<ChangeAnalysisProps> = ({
                               <div className="space-y-8">
                                 <div className="bg-[var(--surface-1)] p-8 rounded-[20px] border border-[var(--border-1)]">
                                   <h5 className="text-[11px] font-black text-[var(--text-1)] tracking-[0.2em] mb-6 flex items-center gap-2">
-                                    <div className="w-1 h-3 bg-indigo-500 rounded-full"></div>
+                                    <div className="w-1 h-3 bg-rose-500 rounded-full"></div>
                                     Aksiyon Kıyas Tablosu
                                   </h5>
                                   <table className="w-full text-left">

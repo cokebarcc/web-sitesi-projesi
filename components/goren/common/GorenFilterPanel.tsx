@@ -192,8 +192,8 @@ export const GorenFilterPanel: React.FC<GorenFilterPanelProps> = ({
         <button
           onClick={onApply}
           disabled={isLoading || !filterState.institutionId}
-          className="g-btn g-btn-primary rounded-full"
-          style={{ height: '38px', background: 'var(--g-success)', borderColor: 'var(--g-success)' }}
+          className="px-5 py-2 rounded-xl font-semibold text-[13px] bg-rose-500 text-white hover:bg-rose-400 transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+          style={{ height: '38px' }}
         >
           {isLoading ? (
             <>

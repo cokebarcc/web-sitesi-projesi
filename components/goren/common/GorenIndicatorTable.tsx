@@ -171,40 +171,40 @@ export const GorenIndicatorTable: React.FC<GorenIndicatorTableProps> = ({
             <tr style={{ background: 'var(--surface-1)', backdropFilter: 'blur(16px)' }}>
               <th
                 onClick={() => handleSort('code')}
-                className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
+                className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
               >
                 <span className="flex items-center gap-1">
                   Kod
                   <SortIcon active={sortField === 'code'} direction={sortDirection} />
                 </span>
               </th>
-              <th className="px-5 py-3 text-left text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
+              <th className="px-5 py-3 text-left text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 Gösterge Adı
               </th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 A
               </th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 B
               </th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 GD
               </th>
               <th
                 onClick={() => handleSort('gp')}
-                className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
+                className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
               >
                 <span className="flex items-center justify-center gap-1">
                   GP
                   <SortIcon active={sortField === 'gp'} direction={sortDirection} />
                 </span>
               </th>
-              <th className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)]">
+              <th className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)]">
                 Maks
               </th>
               <th
                 onClick={() => handleSort('achievement')}
-                className="px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
+                className="px-5 py-3 text-center text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] cursor-pointer hover:text-[var(--text-1)]"
               >
                 <span className="flex items-center justify-center gap-1">
                   Durum

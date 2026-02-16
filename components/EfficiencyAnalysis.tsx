@@ -656,10 +656,10 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
         </>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
         <KpiCard title="Toplam Kapasite Sayısı" value={isPeriodSelected ? stats.totalCapacityCount : null} source="Detaylı Cetveller" accent="capacity" isEmpty={!isPeriodSelected} isDark={isDark} />
         <KpiCard title="Toplam Muayene Sayısı" value={isPeriodSelected ? stats.totalExamsCount : null} source="Hekim Verileri" accent="visits" isEmpty={!isPeriodSelected} isDark={isDark} />
-        <KpiCard title="Randevulu Muayene Oranı" value={appointmentRate !== null ? `${appointmentRate.toFixed(1).replace('.', ',')}%` : null} source="Hekim Verileri" accent="ratio" subtitle="(MHRS / TOPLAM)" isEmpty={!isPeriodSelected || stats.totalExamsCount === 0} isDark={isDark} />
+        <KpiCard title="Randevulu Muayene Oranı" value={appointmentRate !== null ? `${appointmentRate.toFixed(1).replace('.', ',')}%` : null} source="Hekim Verileri" accent="ratio" isEmpty={!isPeriodSelected || stats.totalExamsCount === 0} isDark={isDark} />
         <KpiCard title="MHRS'de Planlanan Ameliyat Gün Sayısı" value={isPeriodSelected ? stats.totalSurgeryDays : null} source="Detaylı Cetveller" accent="surgeryDay" isEmpty={!isPeriodSelected} isDark={isDark} />
         <KpiCard title="Yapılan Toplam A+B+C Grubu Ameliyat Sayısı" value={isPeriodSelected ? stats.totalAbcSurgeriesCount : null} source="Hekim Verileri" accent="surgeryCount" isEmpty={!isPeriodSelected} isDark={isDark} />
         <KpiCard title="Ameliyat Başına Düşen Saat" value={isPeriodSelected ? avgHoursPerSurgery.toFixed(2).replace('.', ',') : null} source="Cetvel + Hekim Verileri" accent="surgeryHour" subtitle="SAAT / AMELİYAT" isEmpty={!isPeriodSelected || stats.totalAbcSurgeriesCount === 0} isDark={isDark} />
@@ -667,7 +667,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Kapasite Kullanım Grafiği</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Hekim bazında kapasite ve muayene karşılaştırması</p></div>
+          <div><h3 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Kapasite Kullanım Grafiği</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Hekim bazında kapasite ve muayene karşılaştırması</p></div>
           {isPeriodSelected && <LocalFilters value={chartBranchFilter} onChange={setChartBranchFilter} limit={viewLimit} onLimitChange={setViewLimit} currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} branches={availableBranches} />}
         </div>
         {!isPeriodSelected ? <EmptyState /> : <CapacityUsageChart data={paginatedChartData} onClick={handleBarClick} />}
@@ -675,7 +675,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Cerrahi Verimlilik Grafiği</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Planlanan ameliyat günleri ve gerçekleşen vaka sayısı</p></div>
+          <div><h3 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Cerrahi Verimlilik Grafiği</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Planlanan ameliyat günleri ve gerçekleşen vaka sayısı</p></div>
           {isPeriodSelected && <LocalFilters value={surgBranchFilter} onChange={setSurgBranchFilter} limit={surgViewLimit} onLimitChange={setSurgViewLimit} currentPage={surgCurrentPage} totalPages={totalSurgPages} onPageChange={setSurgCurrentPage} branches={eligibleSurgicalBranches} />}
         </div>
         {!isPeriodSelected ? <EmptyState /> : <SurgicalEfficiencyChart data={paginatedSurgData} />}
@@ -683,7 +683,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Ameliyat Başına Düşen Cetvel Süresi</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Vaka başına düşen ortalama cetvel saati</p></div>
+          <div><h3 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Ameliyat Başına Düşen Cetvel Süresi</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Vaka başına düşen ortalama cetvel saati</p></div>
           {isPeriodSelected && <LocalFilters value={hoursBranchFilter} onChange={setHoursBranchFilter} limit={hoursViewLimit} onLimitChange={setHoursViewLimit} currentPage={hoursCurrentPage} totalPages={totalHoursPages} onPageChange={setHoursCurrentPage} branches={availableBranches} />}
         </div>
         {!isPeriodSelected ? <EmptyState /> : <SurgHoursChart data={paginatedHoursData} />}
@@ -691,7 +691,7 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
 
       <GlassCard isDark={isDark} hover={false} padding="p-6" className="space-y-8">
         <div className="flex flex-col xl:flex-row justify-between items-start xl:items-center gap-6">
-          <div><h3 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Aksiyon Gün Dağılımı</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Hastane genelinde aksiyonların toplam gün sayısı (AM/PM yarım gün esaslı)</p></div>
+          <div><h3 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>Aksiyon Gün Dağılımı</h3><p className="text-[10px] mt-1 text-[var(--text-muted)]">Hastane genelinde aksiyonların toplam gün sayısı (AM/PM yarım gün esaslı)</p></div>
           {isPeriodSelected && (
             <div className="flex flex-wrap items-center gap-3 bg-[var(--surface-2)] p-2 rounded-2xl border border-[var(--border-1)]">
               <div className="flex items-center gap-2 px-3"><span className="text-[9px] font-black text-[var(--text-muted)] uppercase">BRANŞ:</span><select value={actionDaysBranchFilter} onChange={(e) => setActionDaysBranchFilter(e.target.value)} className="bg-[var(--surface-2)] border border-[var(--border-1)] text-[var(--text-1)] rounded-xl px-3 py-1.5 text-[10px] font-black outline-none min-w-[140px]"><option value="ALL">Tüm Hastane</option>{availableBranches.map((br:string) => <option key={br} value={br}>{br}</option>)}</select></div>
@@ -707,28 +707,30 @@ const EfficiencyAnalysis: React.FC<EfficiencyAnalysisProps> = ({
             </div>
           )}
         </div>
-        {!isPeriodSelected ? <EmptyState /> : actionDaysChartData.length === 0 ? <NoResults text="Seçili filtrelere uygun aksiyon bulunamadı." /> : <>
+        {!isPeriodSelected ? <EmptyState /> : actionDaysChartData.length === 0 ? <NoResults text="Seçili filtrelere uygun aksiyon bulunamadı." /> : (
           <ActionDaysChart data={actionDaysChartData} hasPrevData={actionDaysChartData.some(d => d.prevDays !== null)} />
-          {branchActionChangeData.length > 0 && (() => {
-            const allBranchActions = Array.from(new Set(branchActionChangeData.flatMap(r => Object.keys(r.actions)))).sort((a, b) => {
-              const totalA = branchActionChangeData.map(r => r.actions[a]?.current || 0).reduce((x, y) => x + y, 0);
-              const totalB = branchActionChangeData.map(r => r.actions[b]?.current || 0).reduce((x, y) => x + y, 0);
-              return totalB - totalA;
-            });
-            const hasPrev = branchActionChangeData.some(r => r.totalPrev > 0);
-            return <ActionChangeTable title="BRANŞ BAZLI AKSİYON DEĞİŞİM TABLOSU" subtitle={`Branş bazında aksiyon gün dağılımı${hasPrev ? ' ve bir önceki ayla karşılaştırma' : ''}`} rows={branchActionChangeData} labelKey="branch" hasPrevData={hasPrev} allActions={allBranchActions} />;
-          })()}
-          {doctorActionChangeData.length > 0 && (() => {
-            const allDoctorActions = Array.from(new Set(doctorActionChangeData.flatMap(r => Object.keys(r.actions)))).sort((a, b) => {
-              const totalA = doctorActionChangeData.map(r => r.actions[a]?.current || 0).reduce((x, y) => x + y, 0);
-              const totalB = doctorActionChangeData.map(r => r.actions[b]?.current || 0).reduce((x, y) => x + y, 0);
-              return totalB - totalA;
-            });
-            const hasPrev = doctorActionChangeData.some(r => r.totalPrev > 0);
-            return <ActionChangeTable title="HEKİM BAZLI AKSİYON DEĞİŞİM TABLOSU" subtitle={`Hekim bazında aksiyon gün dağılımı${hasPrev ? ' ve bir önceki ayla karşılaştırma' : ''}`} rows={doctorActionChangeData} labelKey="doctorName" hasPrevData={hasPrev} allActions={allDoctorActions} />;
-          })()}
-        </>}
+        )}
       </GlassCard>
+
+      {isPeriodSelected && actionDaysChartData.length > 0 && branchActionChangeData.length > 0 && (() => {
+        const allBranchActions = Array.from(new Set(branchActionChangeData.flatMap(r => Object.keys(r.actions)))).sort((a, b) => {
+          const totalA = branchActionChangeData.map(r => r.actions[a]?.current || 0).reduce((x, y) => x + y, 0);
+          const totalB = branchActionChangeData.map(r => r.actions[b]?.current || 0).reduce((x, y) => x + y, 0);
+          return totalB - totalA;
+        });
+        const hasPrev = branchActionChangeData.some(r => r.totalPrev > 0);
+        return <ActionChangeTable title="Branş Bazlı Aksiyon Değişim Tablosu" subtitle={`Branş bazında aksiyon gün dağılımı${hasPrev ? ' ve bir önceki ayla karşılaştırma' : ''}`} rows={branchActionChangeData} labelKey="branch" hasPrevData={hasPrev} allActions={allBranchActions} />;
+      })()}
+
+      {isPeriodSelected && actionDaysChartData.length > 0 && doctorActionChangeData.length > 0 && (() => {
+        const allDoctorActions = Array.from(new Set(doctorActionChangeData.flatMap(r => Object.keys(r.actions)))).sort((a, b) => {
+          const totalA = doctorActionChangeData.map(r => r.actions[a]?.current || 0).reduce((x, y) => x + y, 0);
+          const totalB = doctorActionChangeData.map(r => r.actions[b]?.current || 0).reduce((x, y) => x + y, 0);
+          return totalB - totalA;
+        });
+        const hasPrev = doctorActionChangeData.some(r => r.totalPrev > 0);
+        return <ActionChangeTable title="Hekim Bazlı Aksiyon Değişim Tablosu" subtitle={`Hekim bazında aksiyon gün dağılımı${hasPrev ? ' ve bir önceki ayla karşılaştırma' : ''}`} rows={doctorActionChangeData} labelKey="doctorName" hasPrevData={hasPrev} allActions={allDoctorActions} />;
+      })()}
 
       {isDetailModalOpen && createPortal(
         <DoctorDetailModal
@@ -760,8 +762,7 @@ export const CapacityUsageChart = ({ data, onClick }: any) => {
 
   return (
   <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
-    <div className="flex items-center justify-between mb-4">
-      <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Kapasite Kullanım Grafiği</h3>
+    <div className="flex items-center justify-end mb-4">
       <div className="flex items-center gap-4">
         <LegendItem color="#818cf8" label="Randevu Kapasitesi" />
         <LegendItem color="#10b981" label="Gerçekleşen (Hedef Üstü)" />
@@ -796,8 +797,7 @@ export const CapacityUsageChart = ({ data, onClick }: any) => {
 
 export const SurgicalEfficiencyChart = ({ data }: any) => (
   <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
-    <div className="flex items-center justify-between mb-4">
-      <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Cerrahi Verimlilik Grafiği</h3>
+    <div className="flex items-center justify-end mb-4">
       <div className="flex items-center gap-4">
         <LegendItem color="#818cf8" label="Planlanan Gün" />
         <LegendItem color="#10b981" label="A+B+C Vaka Sayısı" />
@@ -830,8 +830,7 @@ export const SurgicalEfficiencyChart = ({ data }: any) => (
 
 export const SurgHoursChart = ({ data }: any) => (
   <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
-    <div className="flex items-center justify-between mb-4">
-      <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Cerrahi Süre Grafiği</h3>
+    <div className="flex items-center justify-end mb-4">
       <div className="flex items-center gap-4">
         <LegendItem color="#6366f1" label="Ortalama Cerrahi Süresi (Saat/Vaka)" />
       </div>
@@ -878,8 +877,7 @@ export const ActionDaysChart = ({ data, hasPrevData }: { data: { action: string;
 
   return (
     <div className="bg-[var(--surface-2)] p-8 rounded-[20px] border border-[var(--border-1)] h-[550px]">
-      <div className="flex items-center justify-between mb-4">
-        <h3 className="text-[15px] font-semibold text-[var(--text-1)]">Aksiyon Gün Dağılımı</h3>
+      <div className="flex items-center justify-end mb-4">
         <div className="flex items-center gap-4">
           {hasPrevData && <>
             <div className="flex items-center gap-1.5"><div className="w-2.5 h-2.5 rounded-sm bg-red-500 action-days-pulse-legend"></div><span className="text-[9px] font-black text-[var(--text-muted)] uppercase whitespace-nowrap">Önemli Değişim</span></div>
@@ -926,11 +924,11 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
   if (rows.length === 0) return null;
 
   return (
-    <div className="bg-[var(--surface-2)] p-6 rounded-[20px] border border-[var(--border-1)] mt-6">
+    <div className="bg-[var(--surface-2)] p-6 rounded-[20px] border border-[var(--border-1)] mt-10">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h4 className="text-[15px] font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>{title}</h4>
-          <p className="text-[10px] font-bold text-[var(--text-muted)] uppercase mt-0.5">{subtitle}</p>
+          <h4 className="text-base font-semibold text-[var(--text-1)] flex items-center gap-2"><div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>{title}</h4>
+          <p className="text-[10px] font-medium text-[var(--text-muted)] mt-0.5">{subtitle}</p>
         </div>
         <div className="flex items-center gap-3">
           {hasPrevData && <>
@@ -939,20 +937,20 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
           </>}
         </div>
       </div>
-      <div className="overflow-x-auto custom-scrollbar relative z-10">
+      <div className="overflow-auto max-h-[75vh] relative z-10">
         <table className="w-full text-left min-w-[600px]">
           <thead className="sticky top-0 z-20 backdrop-blur-xl">
             <tr className="border-b border-[var(--table-separator)]">
-              <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] sticky left-0 bg-[var(--surface-2)] z-10 min-w-[160px] min-h-[44px]">
-                {labelKey === 'branch' ? 'BRANŞ' : 'HEKİM'}
+              <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] sticky left-0 bg-[var(--surface-2)] z-10 min-w-[160px] min-h-[44px]">
+                {labelKey === 'branch' ? 'Branş' : 'Hekim'}
               </th>
-              {labelKey === 'doctorName' && <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[120px] min-h-[44px]">BRANŞ</th>}
+              {labelKey === 'doctorName' && <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-w-[120px] min-h-[44px]">Branş</th>}
               {allActions.map(act => (
-                <th key={act} className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-w-[80px] min-h-[44px]">
-                  <span className="block truncate max-w-[80px]" title={act}>{act.length > 12 ? act.substring(0, 10) + '…' : act}</span>
+                <th key={act} className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-w-[80px] min-h-[44px]">
+                  <span className="block truncate max-w-[80px]" title={toTitleCaseTR(act)}>{(() => { const t = toTitleCaseTR(act); return t.length > 12 ? t.substring(0, 10) + '…' : t; })()}</span>
                 </th>
               ))}
-              <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-w-[80px] bg-[var(--surface-2)] min-h-[44px]">TOPLAM</th>
+              <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-w-[80px] bg-[var(--surface-2)] min-h-[44px]">Toplam</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-[var(--table-separator)]">
@@ -970,7 +968,7 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
                         <span className="text-[13px] font-semibold text-[var(--text-1)] truncate" title={label}>{toTitleCaseTR(label)}</span>
                       </div>
                     </td>
-                    {labelKey === 'doctorName' && <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] uppercase">{toTitleCaseTR(row.branch)}</td>}
+                    {labelKey === 'doctorName' && <td className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)]">{toTitleCaseTR(row.branch)}</td>}
                     {allActions.map(act => {
                       const cell = row.actions[act];
                       const val = cell?.current || 0;
@@ -994,7 +992,7 @@ const ActionChangeTable = ({ title, subtitle, rows, labelKey, hasPrevData, allAc
                   {isExpanded && hasPrevData && (
                     <tr className="bg-[var(--surface-1)]">
                       <td className="px-5 py-3 text-[13px] sticky left-0 bg-[var(--surface-1)] z-10">
-                        <span className="text-[13px] font-semibold text-[var(--text-2)] uppercase pl-5 italic">↳ Önceki Ay</span>
+                        <span className="text-[13px] font-semibold text-[var(--text-2)] pl-5 italic">↳ Önceki Ay</span>
                       </td>
                       {labelKey === 'doctorName' && <td className="px-5 py-3 text-[13px]"></td>}
                       {allActions.map(act => {
@@ -1051,19 +1049,41 @@ const CustomizedXAxisTick = ({ x, y, payload, onClick }: any) => {
   return <g transform={`translate(${x},${y})`} className="cursor-pointer group" onClick={() => onClick?.({ doctorName: l })}><text x={0} y={0} dy={16} textAnchor="end" fill="#64748b" fontSize={9} fontWeight={800} transform="rotate(-45)" className="group-hover:fill-blue-600">{t}</text></g>;
 };
 
-const KpiCard = ({ title, value, subtitle, source, accent, isEmpty, isWarning, warningText, isDark = true }: any) => {
-  const colorMap: Record<string, string> = {
-    capacity: 'border-t-sky-400 text-sky-300 bg-sky-400',
-    visits: 'border-t-cyan-400 text-cyan-300 bg-cyan-400',
-    ratio: 'border-t-purple-400 text-purple-300 bg-purple-400',
-    surgery: 'border-t-teal-400 text-teal-300 bg-teal-400',
-    surgeryDay: 'border-t-teal-400 text-teal-300 bg-teal-400',
-    surgeryCount: 'border-t-lime-400 text-lime-300 bg-lime-400',
-    surgeryHour: 'border-t-amber-400 text-amber-300 bg-amber-400'
+const KpiCard = ({ title, value, source, accent, isEmpty, isWarning, warningText, isDark = true }: any) => {
+  const barColors: Record<string, string> = {
+    capacity: 'bg-rose-500',
+    visits: 'bg-rose-500',
+    ratio: 'bg-rose-500',
+    surgery: 'bg-rose-500',
+    surgeryDay: 'bg-rose-500',
+    surgeryCount: 'bg-rose-500',
+    surgeryHour: 'bg-rose-500'
   };
-  const p = colorMap[accent] || colorMap.capacity;
-  const [b, t, d] = p.split(' ');
-  return <GlassCard isDark={isDark} hover={true} padding="p-6" className={`border-t-[3px] ${b} flex flex-col justify-between h-[180px] group`}><div className="space-y-3 relative z-10"><div className="flex justify-between items-center"><span className="text-[11px] font-semibold text-[var(--text-2)] tracking-wide leading-tight">{title}</span>{isWarning && <div className="flex items-center gap-1.5 bg-rose-500/20 px-2 py-0.5 rounded-full border border-rose-500/30"><div className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></div><span className="text-[8px] font-black status-danger uppercase tracking-tighter">{warningText}</span></div>}</div><div><h3 className={`text-3xl lg:text-4xl font-extrabold tabular-nums tracking-tight truncate ${t}`}>{isEmpty || value === null ? '—' : (typeof value === 'number' ? value.toLocaleString('tr-TR') : value)}</h3>{subtitle && <p className="text-[11px] font-medium text-[var(--text-muted)] mt-1 italic uppercase tracking-tighter leading-tight">{subtitle}</p>}</div></div><div className="border-t border-[var(--border-1)] pt-3 relative z-10"><span className="text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-tight">KAYNAK: {source}</span></div><div className={`absolute -bottom-6 -right-6 w-24 h-24 rounded-full ${d} opacity-[0.08] group-hover:opacity-[0.15] transition-opacity blur-2xl`}></div></GlassCard>;
+  const bar = barColors[accent] || 'bg-rose-500';
+  return (
+    <GlassCard isDark={isDark} hover={true} padding="p-5" className="flex flex-col justify-between h-[170px]">
+      <div>
+        <div className="flex items-start gap-2 h-[40px]">
+          <div className={`w-1 h-4 ${bar} rounded-full flex-shrink-0 mt-0.5`}></div>
+          <span className="text-[13px] font-semibold text-[var(--text-2)] leading-tight">{title}</span>
+          {isWarning && (
+            <div className="flex items-center gap-1 bg-rose-500/15 px-2 py-0.5 rounded-full border border-rose-500/25 ml-auto flex-shrink-0">
+              <div className="w-1.5 h-1.5 bg-rose-500 rounded-full animate-pulse"></div>
+              <span className="text-[8px] font-semibold text-rose-500">{warningText}</span>
+            </div>
+          )}
+        </div>
+        <div className="pl-3 mt-2">
+          <h3 className="text-3xl lg:text-4xl font-black tabular-nums tracking-tight truncate text-[var(--text-1)]">
+            {isEmpty || value === null ? '—' : (typeof value === 'number' ? value.toLocaleString('tr-TR') : value)}
+          </h3>
+        </div>
+      </div>
+      <div className="border-t border-[var(--border-1)] pt-3">
+        <span className="text-[10px] font-semibold text-[var(--text-muted)]">Kaynak: {source}</span>
+      </div>
+    </GlassCard>
+  );
 };
 
 const LocalFilters = ({ value, onChange, limit, onLimitChange, currentPage, totalPages, onPageChange, branches }: any) => (
@@ -1211,7 +1231,7 @@ const DoctorDetailModal = ({
       <GlassCard isDark={true} hover={false} padding="p-0" variant="elevated" className="relative z-10 w-full max-w-[1200px] max-h-[90vh] flex flex-col overflow-hidden">
         <div className="p-10 border-b border-[var(--border-1)] flex justify-between items-start bg-[var(--surface-2)]">
           <div>
-            <h3 className="text-[15px] font-semibold text-[var(--text-1)]">{toTitleCaseTR(doctor.doctorName)}</h3>
+            <h3 className="text-base font-semibold text-[var(--text-1)]">{toTitleCaseTR(doctor.doctorName)}</h3>
             <div className="flex items-center gap-3 mt-1">
               <p className="text-sm font-bold text-[var(--text-muted)] uppercase tracking-widest">{toTitleCaseTR(doctor.branchName)}</p>
               <div className="w-1.5 h-1.5 rounded-full bg-[var(--border-2)]"></div>
@@ -1336,10 +1356,10 @@ const DoctorDetailModal = ({
                       <table className="w-full text-left">
                         <thead className="sticky top-0 z-20 backdrop-blur-xl">
                           <tr className="border-b border-[var(--table-separator)]">
-                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">Aksiyon</th>
-                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Eski Gün</th>
-                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Yeni Gün</th>
-                            <th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Fark</th>
+                            <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">Aksiyon</th>
+                            <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Eski Gün</th>
+                            <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Yeni Gün</th>
+                            <th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">Fark</th>
                           </tr>
                         </thead>
                         <tbody className="divide-y divide-[var(--table-separator)]">
@@ -1375,7 +1395,7 @@ const DoctorDetailModal = ({
                         <p className="text-[10px] font-black text-[var(--text-muted)] uppercase mb-4 tracking-widest">ESKİ OTURUMLAR (İLK CETVEL)</p>
                         <div className="max-h-48 overflow-y-auto custom-scrollbar border border-[var(--border-1)] rounded-xl relative z-10">
                           <table className="w-full text-left">
-                            <thead className="bg-[var(--surface-2)] sticky top-0 backdrop-blur-xl"><tr className="border-b border-[var(--table-separator)]"><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">TARİH</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">AKSİYON</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">KAP</th></tr></thead>
+                            <thead className="bg-[var(--surface-2)] sticky top-0 backdrop-blur-xl"><tr className="border-b border-[var(--table-separator)]"><th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">TARİH</th><th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] min-h-[44px]">AKSİYON</th><th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-[var(--table-separator)] text-center min-h-[44px]">KAP</th></tr></thead>
                             <tbody className="divide-y divide-[var(--table-separator)]">
                               {physicianChangeData.bPhys?.rawRows?.map((r: any, rowIdx: number) => (
                                 <tr key={rowIdx} className={`hover:bg-[var(--surface-hover)] ${rowIdx % 2 === 1 ? 'bg-[var(--table-zebra)]' : ''}`}>
@@ -1392,7 +1412,7 @@ const DoctorDetailModal = ({
                         <p className="text-[10px] font-black status-danger uppercase mb-4 tracking-widest">YENİ OTURUMLAR (SON CETVEL)</p>
                         <div className="max-h-48 overflow-y-auto custom-scrollbar border border-rose-500/20 rounded-xl relative z-10">
                           <table className="w-full text-left">
-                            <thead className="bg-rose-500/10 sticky top-0 backdrop-blur-xl"><tr className="border-b border-rose-500/20"><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-rose-500/20 min-h-[44px]">TARİH</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-rose-500/20 min-h-[44px]">AKSİYON</th><th className="px-5 py-3 text-[10px] font-semibold uppercase tracking-wider text-[var(--text-2)] border-b border-rose-500/20 text-center min-h-[44px]">KAP</th></tr></thead>
+                            <thead className="bg-rose-500/10 sticky top-0 backdrop-blur-xl"><tr className="border-b border-rose-500/20"><th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-rose-500/20 min-h-[44px]">TARİH</th><th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-rose-500/20 min-h-[44px]">AKSİYON</th><th className="px-5 py-3 text-[13px] font-semibold text-[var(--text-2)] border-b border-rose-500/20 text-center min-h-[44px]">KAP</th></tr></thead>
                             <tbody className="divide-y divide-rose-500/10">
                               {physicianChangeData.uPhys?.rawRows?.map((r: any, rowIdx: number) => (
                                 <tr key={rowIdx} className={`hover:bg-rose-500/5 ${rowIdx % 2 === 1 ? 'bg-rose-500/[0.03]' : ''}`}>

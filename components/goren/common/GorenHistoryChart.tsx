@@ -198,8 +198,11 @@ export const GorenHistoryChart: React.FC<GorenHistoryChartProps> = ({
       {/* Başlık ve Stil Seçici */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h3 className="g-title-section">Performans Trendi</h3>
-          <p className="g-text-small" style={{ marginTop: '4px' }}>
+          <div className="flex items-center gap-2">
+            <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+            <h3 className="text-base font-semibold text-[var(--text-1)]">Performans Trendi</h3>
+          </div>
+          <p className="text-[11px] text-[var(--text-3)] mt-0.5">
             {institutionName ? `${institutionName} - ` : ''}Son {data.length} aylık performans
           </p>
         </div>

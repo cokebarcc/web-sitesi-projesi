@@ -174,7 +174,7 @@ const DataFilterPanel: React.FC<DataFilterPanelProps> = ({
           <button
             onClick={onApply}
             disabled={isLoading || applyDisabled}
-            className="px-5 py-2 h-[38px] bg-emerald-600 text-white rounded-xl font-semibold text-sm hover:bg-emerald-500 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 shadow-lg shadow-emerald-500/20"
+            className="px-5 py-2 h-[38px] bg-rose-500 text-white rounded-xl font-semibold text-[13px] hover:bg-rose-400 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {isLoading ? (
               <>

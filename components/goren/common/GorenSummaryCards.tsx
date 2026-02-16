@@ -82,7 +82,7 @@ export const GorenSummaryCards: React.FC<GorenSummaryCardsProps> = ({
     return (
       <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
         <SummaryCard
-          title="TOPLAM PUAN"
+          title="Toplam Puan"
           value="-"
           subtitle="Hesaplama için veri girin"
           color="indigo"
@@ -98,13 +98,13 @@ export const GorenSummaryCards: React.FC<GorenSummaryCardsProps> = ({
           onTempValueChange={setTempTrRolValue}
         />
         <SummaryCard
-          title="BAŞARI ORANI"
+          title="Başarı Oranı"
           value="-"
           subtitle="Performans yüzdesi"
           color="emerald"
         />
         <SummaryCard
-          title="MUAF"
+          title="Muaf"
           value="-"
           subtitle="Muaf gösterge sayısı"
           color="violet"
@@ -125,7 +125,7 @@ export const GorenSummaryCards: React.FC<GorenSummaryCardsProps> = ({
     <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
       {/* Toplam Puan */}
       <SummaryCard
-        title="TOPLAM PUAN"
+        title="Toplam Puan"
         value={summary.totalGP.toLocaleString('tr-TR', { maximumFractionDigits: 2 })}
         subtitle={`${summary.completedIndicators} göstergeden`}
         color="indigo"
@@ -146,7 +146,7 @@ export const GorenSummaryCards: React.FC<GorenSummaryCardsProps> = ({
 
       {/* Başarı Oranı */}
       <SummaryCard
-        title="BAŞARI ORANI"
+        title="Başarı Oranı"
         value={`%${summary.achievementRate.toLocaleString('tr-TR', { maximumFractionDigits: 1 })}`}
         subtitle={getAchievementLabel(summary.achievementRate)}
         color={getAchievementColor(summary.achievementRate)}
@@ -156,7 +156,7 @@ export const GorenSummaryCards: React.FC<GorenSummaryCardsProps> = ({
 
       {/* Muaf Gösterge */}
       <SummaryCard
-        title="MUAF"
+        title="Muaf"
         value={`${muafCount}/${totalIndicators || summary.totalIndicators}`}
         subtitle={muafCount > 0
           ? `${muafCount} gösterge muaf tutuldu`
@@ -201,14 +201,16 @@ const TrRolOrtalamasiCard: React.FC<TrRolOrtalamasiCardProps> = ({
   onTempValueChange
 }) => {
   return (
-    <div className="g-kpi-card rounded-[20px] backdrop-blur-xl g-kpi-card--purple">
-      <div className="flex items-start justify-between">
-        <p className="g-text-meta">TR ROL ORTALAMASI</p>
+    <GlassCard className="h-[170px] flex flex-col justify-between">
+      <div className="h-[40px] flex items-center justify-between">
+        <div className="flex items-center gap-2">
+          <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+          <span className="text-[13px] font-semibold text-[var(--text-2)]">TR Rol Ortalaması</span>
+        </div>
         {isAdmin && !isEditing && (
           <button
             onClick={onStartEdit}
-            style={{ color: 'var(--g-accent)' }}
-            className="hover:opacity-80 transition-opacity"
+            className="text-[var(--text-3)] hover:text-[var(--text-1)] transition-colors"
             title="Düzenle"
           >
             <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -219,23 +221,12 @@ const TrRolOrtalamasiCard: React.FC<TrRolOrtalamasiCardProps> = ({
       </div>
 
       {isEditing ? (
-        <div style={{ marginTop: 'var(--g-space-2)' }}>
+        <div className="flex-1 flex flex-col justify-center">
           <input
             type="number"
             value={tempValue}
             onChange={(e) => onTempValueChange(e.target.value)}
-            className="g-num"
-            style={{
-              width: '100%',
-              background: 'var(--g-surface-sunken)',
-              border: '2px solid var(--g-accent)',
-              borderRadius: 'var(--g-radius-md)',
-              padding: 'var(--g-space-2) var(--g-space-3)',
-              fontSize: '24px',
-              fontWeight: 900,
-              color: 'var(--g-text)',
-              outline: 'none'
-            }}
+            className="w-full rounded-lg px-3 py-2 text-2xl font-black text-[var(--text-1)] bg-[var(--surface-2)] border border-[var(--border-1)] outline-none focus:border-rose-500"
             placeholder="0"
             autoFocus
             onKeyDown={(e) => {
@@ -243,34 +234,32 @@ const TrRolOrtalamasiCard: React.FC<TrRolOrtalamasiCardProps> = ({
               if (e.key === 'Escape') onCancel();
             }}
           />
-          <div className="flex gap-2" style={{ marginTop: 'var(--g-space-2)' }}>
+          <div className="flex gap-2 mt-2">
             <button
               onClick={onSave}
-              className="g-btn g-btn-primary"
-              style={{ flex: 1, height: '32px', fontSize: '12px' }}
+              className="flex-1 h-[32px] text-xs font-bold rounded-lg bg-rose-500 text-white hover:bg-rose-600 transition-colors"
             >
               Kaydet
             </button>
             <button
               onClick={onCancel}
-              className="g-btn g-btn-secondary"
-              style={{ flex: 1, height: '32px', fontSize: '12px' }}
+              className="flex-1 h-[32px] text-xs font-bold rounded-lg bg-[var(--surface-2)] text-[var(--text-2)] border border-[var(--border-1)] hover:bg-[var(--surface-hover)] transition-colors"
             >
               İptal
             </button>
           </div>
         </div>
       ) : (
-        <>
-          <h3 className="g-num" style={{ fontSize: '30px', fontWeight: 900, color: 'var(--g-text)', marginTop: 'var(--g-space-2)' }}>
+        <div className="flex-1 flex flex-col justify-center">
+          <span className="text-3xl lg:text-4xl font-black tabular-nums text-[var(--text-1)]">
             {value !== null ? value.toLocaleString('tr-TR', { maximumFractionDigits: 2 }) : '-'}
-          </h3>
-          <p className="g-text-small" style={{ marginTop: 'var(--g-space-2)', color: 'var(--g-text-muted)' }}>
+          </span>
+          <span className="text-[11px] text-[var(--text-3)] mt-1">
             {value !== null ? 'Türkiye rol ortalaması' : 'Henüz belirlenmedi'}
-          </p>
-        </>
+          </span>
+        </div>
       )}
-    </div>
+    </GlassCard>
   );
 };
 
@@ -279,8 +268,8 @@ interface SummaryCardProps {
   title: string;
   value: string;
   subtitle: string;
-  color: 'indigo' | 'purple' | 'emerald' | 'amber' | 'rose' | 'orange' | 'violet';
-  trend?: 'up' | 'down' | 'stable';
+  color?: string;
+  trend?: string;
   showProgress?: boolean;
   progressValue?: number;
 }
@@ -289,81 +278,30 @@ const SummaryCard: React.FC<SummaryCardProps> = ({
   title,
   value,
   subtitle,
-  color,
-  trend,
   showProgress,
   progressValue = 0
 }) => {
-  // Map color to the g-kpi-card accent class
-  const kpiAccentClass = `g-kpi-card--${color}`;
-
-  // Progress bar gradient colors
-  const progressColors: Record<string, string> = {
-    indigo: 'linear-gradient(to right, #6366f1, #4f46e5)',
-    purple: 'linear-gradient(to right, #7c3aed, #6d28d9)',
-    emerald: 'linear-gradient(to right, #059669, #047857)',
-    amber: 'linear-gradient(to right, #d97706, #b45309)',
-    rose: 'linear-gradient(to right, #e11d48, #be123c)',
-    orange: 'linear-gradient(to right, #ea580c, #c2410c)',
-    violet: 'linear-gradient(to right, #8b5cf6, #7c3aed)'
-  };
-
-  // Value accent color
-  const valueColors: Record<string, string> = {
-    indigo: 'var(--g-accent)',
-    purple: '#7c3aed',
-    emerald: 'var(--g-success)',
-    amber: 'var(--g-warning)',
-    rose: 'var(--g-danger)',
-    orange: '#ea580c',
-    violet: '#8b5cf6'
-  };
-
   return (
-    <div className={`g-kpi-card rounded-[20px] backdrop-blur-xl ${kpiAccentClass}`}>
-      <div className="flex items-start justify-between">
-        <p className="g-text-meta">{title}</p>
-        {trend && (
-          <span style={{ color: trend === 'up' ? 'var(--g-success)' : trend === 'down' ? 'var(--g-danger)' : 'var(--g-text-muted)' }}>
-            {trend === 'up' && (
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
-              </svg>
-            )}
-            {trend === 'down' && (
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-              </svg>
-            )}
-            {trend === 'stable' && (
-              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 12h14" />
-              </svg>
-            )}
-          </span>
-        )}
+    <GlassCard className="h-[170px] flex flex-col justify-between">
+      <div className="h-[40px] flex items-center gap-2">
+        <div className="w-1.5 h-4 bg-rose-500 rounded-full"></div>
+        <span className="text-[13px] font-semibold text-[var(--text-2)]">{title}</span>
       </div>
-
-      <h3 className="g-num" style={{ fontSize: '30px', fontWeight: 900, color: valueColors[color], marginTop: 'var(--g-space-2)' }}>
-        {value}
-      </h3>
-
-      <p className="g-text-small" style={{ marginTop: 'var(--g-space-2)', color: 'var(--g-text-muted)' }}>
-        {subtitle}
-      </p>
-
-      {/* İlerleme çubuğu */}
-      {showProgress && (
-        <div style={{ marginTop: 'var(--g-space-3)' }}>
-          <div className="g-progress">
+      <div className="flex-1 flex flex-col justify-center">
+        <span className="text-3xl lg:text-4xl font-black tabular-nums text-[var(--text-1)]">
+          {value}
+        </span>
+        <span className="text-[11px] text-[var(--text-3)] mt-1">{subtitle}</span>
+        {showProgress && (
+          <div className="mt-2 h-1.5 rounded-full bg-[var(--surface-2)] overflow-hidden">
             <div
-              className="g-progress-bar"
-              style={{ width: `${Math.min(progressValue, 100)}%`, background: progressColors[color] }}
+              className="h-full rounded-full bg-rose-500 transition-all duration-500"
+              style={{ width: `${Math.min(progressValue, 100)}%` }}
             />
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </GlassCard>
   );
 };
 
