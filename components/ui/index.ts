@@ -16,6 +16,7 @@ export { default as PageShell } from './PageShell';
 export { default as SectionHeader } from './SectionHeader';
 export { default as PillButton } from './PillButton';
 export { default as FilterChip } from './FilterChip';
+export { default as MedisLogo } from './MedisLogo';
 
 // ── Design Tokens ──
 export {

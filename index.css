@@ -1367,3 +1367,50 @@ body::after {
 [data-theme="dark"] .medis-left-panel::after {
   background: radial-gradient(circle, rgba(236,72,153,0.06) 0%, transparent 70%);
 }
+
+/* ═══════════════════════════════════════════════════════ */
+/* MEDİS Map Dashboard — EKG Title                        */
+/* ═══════════════════════════════════════════════════════ */
+
+/* Her harf ayrı — stroke-dash ile çizilir */
+.medis-ekg-letter {
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  animation: medis-ekg-draw 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Sıralı gecikme: M → E → D → İ → S */
+.medis-ekg-letter-1 { animation-delay: 0.15s; }
+.medis-ekg-letter-2 { animation-delay: 0.45s; }
+.medis-ekg-letter-3 { animation-delay: 0.75s; }
+.medis-ekg-letter-4 { animation-delay: 1.05s; }
+.medis-ekg-letter-5 { animation-delay: 1.35s; }
+
+/* İ noktası — İ harfi çizildikten sonra belirir */
+.medis-ekg-dot {
+  opacity: 0;
+  animation: medis-ekg-dot-appear 0.4s ease-out 1.3s forwards;
+}
+
+/* Alt nabız baseline — harflerle birlikte belirir */
+.medis-ekg-baseline {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: medis-ekg-baseline-draw 2s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+}
+
+@keyframes medis-ekg-draw {
+  0%   { stroke-dashoffset: 300; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes medis-ekg-dot-appear {
+  0%   { opacity: 0; transform: scale(0); }
+  50%  { transform: scale(1.4); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes medis-ekg-baseline-draw {
+  0%   { stroke-dashoffset: 600; }
+  100% { stroke-dashoffset: 0; }
+}

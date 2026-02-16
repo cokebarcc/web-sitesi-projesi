@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { MedisLogo } from './ui';
 
 interface FloatingSidebarProps {
   currentView: string;
@@ -194,15 +195,7 @@ const FloatingSidebar: React.FC<FloatingSidebarProps> = ({
         {/* ── Logo ── */}
         <div className="p-4">
           <button onClick={() => onNavigate('welcome')} className="flex items-center gap-3 group w-full">
-            <div
-              className="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-[1.02]"
-              style={{
-                background: `linear-gradient(135deg, ${isDark ? '#6366f1' : '#4f46e5'}, ${isDark ? '#8b5cf6' : '#7c3aed'})`,
-                boxShadow: isDark ? '0 4px 12px rgba(99,102,241,0.25)' : '0 4px 12px rgba(79,70,229,0.2)',
-              }}
-            >
-              <span className="text-white font-bold text-lg">M</span>
-            </div>
+            <MedisLogo size={40} />
             {isExpanded && (
               <div className="flex flex-col overflow-hidden">
                 <span className="text-[15px] font-semibold tracking-tight whitespace-nowrap" style={{ color: 'var(--text-1)' }}>MEDİS</span>

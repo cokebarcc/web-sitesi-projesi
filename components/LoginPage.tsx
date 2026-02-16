@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { signInWithEmailAndPassword, sendPasswordResetEmail, fetchSignInMethodsForEmail } from 'firebase/auth';
 import { auth } from '../firebase';
+import { MedisLogo } from './ui';
 
 interface LoginPageProps {
   onLoginSuccess: () => void;
@@ -192,30 +193,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ onLoginSuccess }) => {
 
           {/* Brand — MEDİS animated logo (M harfi) */}
           <div className="flex items-center gap-3.5 mb-14" style={entrance(0.08)}>
-            <div className="medis-brand-logo">
-              {/* Animated pulse ring */}
-              <div className="medis-brand-pulse" />
-              {/* Nabız çizgisi şeklinde M harfi — EKG + Marka */}
-              <svg width="28" height="28" viewBox="0 0 40 32" fill="none" className="medis-brand-svg">
-                <defs>
-                  <linearGradient id="brand-m-grad" x1="0" y1="16" x2="40" y2="16">
-                    <stop offset="0%" stopColor="#A855F7" />
-                    <stop offset="50%" stopColor="#EC4899" />
-                    <stop offset="100%" stopColor="#38BDF8" />
-                  </linearGradient>
-                </defs>
-                {/* Düz çizgi → M şeklinde nabız vuruşu → düz çizgi */}
-                <path
-                  d="M0 18 H8 L12 26 L16 4 L20 28 L24 6 L28 26 L32 18 H40"
-                  stroke="url(#brand-m-grad)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  fill="none"
-                  className="medis-brand-heartbeat"
-                />
-              </svg>
-            </div>
+            <MedisLogo size={48} />
             <div className="flex flex-col">
               <span className="text-[20px] font-extrabold tracking-tight leading-none" style={{ color: t.text }}>
                 MEDİS

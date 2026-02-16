@@ -10,6 +10,7 @@ import SanliurfaSvgMap from './SanliurfaSvgMap';
 import PinEditorPanel from './PinEditorPanel';
 import { useWeather, getWeatherInfo } from '../../src/hooks/useWeather';
 import GlassCard from '../ui/GlassCard';
+import MedisLogo from '../ui/MedisLogo';
 
 interface MapDashboardProps {
   theme: 'dark' | 'light';
@@ -427,21 +428,17 @@ const MapDashboard: React.FC<MapDashboardProps> = ({ theme, userName, userEmail,
         <section className="flex-none flex items-center justify-center py-1">
           {/* Brand label — premium glass badge */}
           <div className={[
-            'mx-auto px-10 py-5 rounded-3xl backdrop-blur-xl border text-center',
+            'mx-auto px-8 py-4 rounded-3xl backdrop-blur-xl border flex items-center gap-4',
             isDark
               ? 'bg-slate-900/70 border-white/[0.12] shadow-[0_12px_40px_rgba(0,0,0,0.35)]'
               : 'bg-white/95 border-black/[0.06] shadow-[0_12px_40px_rgba(15,23,42,0.12)]',
           ].join(' ')}>
-            <h1 className={`text-5xl font-bold leading-none tracking-[0.22em] ${
+            <MedisLogo size={52} />
+            <span className={`text-4xl font-bold tracking-[0.18em] ${
               isDark ? 'text-white/90' : 'text-slate-800'
             }`}>
               MEDİS
-            </h1>
-            <p className={`mt-2 text-xs tracking-[0.35em] uppercase font-medium ${
-              isDark ? 'text-white/35' : 'text-slate-400'
-            }`}>
-              Merkezi Dijital Sağlık Sistemi
-            </p>
+            </span>
           </div>
         </section>
 
