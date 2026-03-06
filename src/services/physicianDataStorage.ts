@@ -54,6 +54,16 @@ export async function uploadMuayeneFile(
     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
     const jsonData = XLSX.utils.sheet_to_json(firstSheet) as any[];
 
+    console.log('📊 [MUAYENE] Satır sayısı:', jsonData.length);
+
+    if (!jsonData.length) {
+      console.error('❌ [MUAYENE] Excel dosyası boş!');
+      return { success: false, error: 'Excel dosyası boş veya okunamadı' };
+    }
+
+    const excelColumns = Object.keys(jsonData[0]);
+    console.log('📊 [MUAYENE] Excel sütunları:', excelColumns);
+
     const normalizeDoctorName = (name: string): string => {
       return String(name || "")
         .toLocaleUpperCase('tr-TR')
@@ -81,13 +91,17 @@ export async function uploadMuayeneFile(
       return isNaN(num) ? 0 : num;
     };
 
-    const colName = findColumn(jsonData[0], ['Hekim Ad Soyad', 'Hekim']);
-    const colMhrs = findColumn(jsonData[0], ['MHRS Muayene Sayısı', 'MHRS Muayene']);
-    const colAyaktan = findColumn(jsonData[0], ['Ayaktan Muayene Sayısı', 'Ayaktan Muayene']);
-    const colToplam = findColumn(jsonData[0], ['Toplam Muayene Sayısı', 'Toplam Muayene']);
+    const colName = findColumn(jsonData[0], ['Hekim Ad Soyad', 'Hekim Adı', 'Hekim', 'Ad Soyad', 'Adı Soyadı', 'Doktor']);
+    const colMhrs = findColumn(jsonData[0], ['MHRS Muayene Sayısı', 'MHRS Muayene', 'MHRS']);
+    const colAyaktan = findColumn(jsonData[0], ['Ayaktan Muayene Sayısı', 'Ayaktan Muayene', 'Ayaktan']);
+    const colToplam = findColumn(jsonData[0], ['Toplam Muayene Sayısı', 'Toplam Muayene', 'Toplam']);
+
+    console.log('📊 [MUAYENE] Sütun eşleşme:', { colName, colMhrs, colAyaktan, colToplam });
 
     if (!colName || (!colMhrs && !colAyaktan && !colToplam)) {
-      return { success: false, error: 'Gerekli sütunlar bulunamadı' };
+      const errorMsg = `Gerekli sütunlar bulunamadı. Excel sütunları: [${excelColumns.join(', ')}]`;
+      console.error('❌ [MUAYENE]', errorMsg);
+      return { success: false, error: errorMsg };
     }
 
     const agg: Record<string, MuayeneMetrics> = {};
@@ -342,6 +356,14 @@ async function loadMuayeneDataFromUrl(fileUrl: string): Promise<Record<string, M
     const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
     const jsonData = XLSX.utils.sheet_to_json(firstSheet) as any[];
 
+    if (!jsonData.length) {
+      console.warn('⚠️ [MUAYENE-LOAD] Excel dosyası boş:', storagePath);
+      return {};
+    }
+
+    const excelColumns = Object.keys(jsonData[0]);
+    console.log('📊 [MUAYENE-LOAD] Excel sütunları:', excelColumns);
+
     const normalizeDoctorName = (name: string): string => {
       return String(name || "")
         .toLocaleUpperCase('tr-TR')
@@ -369,19 +391,26 @@ async function loadMuayeneDataFromUrl(fileUrl: string): Promise<Record<string, M
       return isNaN(num) ? 0 : num;
     };
 
-    const colName = findColumn(jsonData[0], ['Hekim Ad Soyad', 'Hekim']);
-    const colMhrs = findColumn(jsonData[0], ['MHRS Muayene Sayısı', 'MHRS Muayene']);
-    const colAyaktan = findColumn(jsonData[0], ['Ayaktan Muayene Sayısı', 'Ayaktan Muayene']);
-    const colToplam = findColumn(jsonData[0], ['Toplam Muayene Sayısı', 'Toplam Muayene']);
+    const colName = findColumn(jsonData[0], ['Hekim Ad Soyad', 'Hekim Adı', 'Hekim', 'Ad Soyad', 'Adı Soyadı', 'Doktor']);
+    const colMhrs = findColumn(jsonData[0], ['MHRS Muayene Sayısı', 'MHRS Muayene', 'MHRS']);
+    const colAyaktan = findColumn(jsonData[0], ['Ayaktan Muayene Sayısı', 'Ayaktan Muayene', 'Ayaktan']);
+    const colToplam = findColumn(jsonData[0], ['Toplam Muayene Sayısı', 'Toplam Muayene', 'Toplam']);
+
+    console.log('📊 [MUAYENE-LOAD] Sütun eşleşme:', { colName, colMhrs, colAyaktan, colToplam });
+
+    if (!colName) {
+      console.error('❌ [MUAYENE-LOAD] Hekim adı sütunu bulunamadı! Sütunlar:', excelColumns);
+      return {};
+    }
 
     const agg: Record<string, MuayeneMetrics> = {};
     jsonData.forEach(row => {
-      const docName = normalizeDoctorName(row[colName!]);
+      const docName = normalizeDoctorName(row[colName]);
       if (!docName) return;
       if (!agg[docName]) agg[docName] = { mhrs: 0, ayaktan: 0, toplam: 0 };
-      agg[docName].mhrs += parseNum(row[colMhrs!]);
-      agg[docName].ayaktan += parseNum(row[colAyaktan!]);
-      agg[docName].toplam += parseNum(row[colToplam!]);
+      if (colMhrs) agg[docName].mhrs += parseNum(row[colMhrs]);
+      if (colAyaktan) agg[docName].ayaktan += parseNum(row[colAyaktan]);
+      if (colToplam) agg[docName].toplam += parseNum(row[colToplam]);
     });
 
     return agg;
