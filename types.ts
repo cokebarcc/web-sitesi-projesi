@@ -217,6 +217,7 @@ export type ViewType =
   | 'pdf-viewer'             // PDF Yükle ve Oku
   | 'comparison-wizard'      // Veri Karşılaştırma Wizard'ı
   | 'goren-manuel'           // GÖREN - Manuel Hesaplama
+  | 'faceapp'               // FaceApp - AI Yüz Dönüşümü modülü
   | 'admin'
   | 'session-management';   // Oturum Yönetimi (admin alt modülü)
 

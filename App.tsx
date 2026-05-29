@@ -30,6 +30,7 @@ import HekimIslemListesiModule from './components/HekimIslemListesiModule';
 import EkListeTanimlama from './components/EkListeTanimlama';
 import SutMevzuati from './components/SutMevzuati';
 import GilModule from './components/GilModule';
+import FaceAppModule from './components/FaceAppModule';
 import DetailedSchedule from './components/DetailedSchedule';
 import ChangeAnalysis from './components/ChangeAnalysis';
 import GorenBashekimlik from './components/GorenBashekimlik';
@@ -1091,6 +1092,9 @@ const App: React.FC = () => {
 
             case 'gil':
               return <GilModule canUpload={canUploadData('gil')} theme={theme} />;
+
+            case 'faceapp':
+              return <FaceAppModule theme={theme} />;
 
             case 'ai-chatbot':
               return (
